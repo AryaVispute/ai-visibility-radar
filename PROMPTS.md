@@ -142,3 +142,39 @@ to run it.
   390px in light and dark found no console errors or horizontal overflow; fixed
   uneven heatmap columns, misaligned stat cards, a tall mobile hero and clipped step
   visuals found in screenshots.
+
+---
+
+## 2
+
+Pasted environment variable template (values were placeholders; omitted here):
+
+```text
+NEXT_PUBLIC_SUPABASE_URL=<redacted>
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<redacted>
+SUPABASE_SERVICE_ROLE_KEY=<redacted>
+ADMIN_SECRET=<redacted>
+DATA_SOURCE=<redacted>
+```
+
+**Summary.** Documented `DATA_SOURCE`, the Supabase keys, `ADMIN_SECRET` and
+`OPENROUTER_API_KEY` in `.env.example` with notes on which are server-only. The user
+stopped the task before it was committed.
+
+---
+
+## 3
+
+```text
+NEXT_PUBLIC_SUPABASE_URL=<redacted>
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<redacted>
+SUPABASE_SERVICE_ROLE_KEY=<redacted>
+ADMIN_SECRET=<redacted>
+DATA_SOURCE=<redacted>
+
+Create .env.local with this content and dont add the values of it in prompt.md only this prompt must come not the values (pasted) , Run git status and make sure .env.local does not appear in the list
+```
+
+**Summary.** Created `.env.local` with the supplied values (file mode 600). `git status`
+does not list it; `git status --ignored` shows it as ignored via the `.env*` rule in
+`.gitignore`. Secret values are not recorded here or in any committed file.
