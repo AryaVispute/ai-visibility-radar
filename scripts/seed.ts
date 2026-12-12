@@ -5,6 +5,7 @@
  * Uses its own client because lib/supabase/server.ts is "server-only" (Next.js only).
  */
 import { createClient } from "@supabase/supabase-js";
+import { BRAND_DEFS } from "../lib/brands";
 import { PROMPT_SEEDS } from "../lib/mock-data";
 import { FREE_MODELS, LEGACY_PAID_MODELS, MANUAL_MODELS } from "../lib/models";
 import { ACTIVE_PROMPT_TEXTS } from "../lib/prompt-selection";
@@ -40,7 +41,7 @@ async function main() {
     .from("models")
     .upsert(
       [...FREE_MODELS, ...MANUAL_MODELS].map((m) =>
-        fromModelInput({ apiModelId: m.apiModelId, displayName: m.displayName, provider: m.provider, hasWebSearch: m.hasWebSearch, isFree: m.isFree, dailyLimit: m.dailyLimit, maxOutputTokens: m.maxOutputTokens, reasoningEffort: m.reasoningEffort, active: m.active }),
+        fromModelInput({ apiModelId: m.apiModelId, displayName: m.displayName, provider: m.provider, hasWebSearch: m.hasWebSearch, isFree: m.isFree, dailyLimit: m.dailyLimit, maxOutputTokens: m.maxOutputTokens, reasoningEffort: m.reasoningEffort, maxContinuations: m.maxContinuations, active: m.active }),
       ),
       { onConflict: "api_model_id" },
     )
@@ -55,6 +56,16 @@ async function main() {
     .select("id");
   if (legacy.error) throw new Error(`legacy models: ${legacy.error.message}`);
 
+  // Tracked brands (migration 0004): upsert by name so alias and domain edits in lib/brands.ts apply.
+  const brands = await db
+    .from("brands")
+    .upsert(
+      BRAND_DEFS.map((b) => ({ name: b.name, aliases: b.aliases, domains: b.domains, is_tracked: true, is_target: b.isTarget })),
+      { onConflict: "name" },
+    )
+    .select("id");
+  if (brands.error) throw new Error(`brands: ${brands.error.message} (run migration 0004_analysis.sql first)`);
+
   const [promptTotal, activeTotal, modelTotal] = await Promise.all([
     db.from("prompts").select("id", { count: "exact", head: true }),
     db.from("prompts").select("id", { count: "exact", head: true }).eq("active", true),
@@ -63,6 +74,7 @@ async function main() {
 
   console.log(`Prompts: ${prompts.data.length} new, ${promptTotal.count ?? "?"} total, ${activeTotal.count ?? "?"} active`);
   console.log(`Models: ${models.data.length} free/manual upserted, ${legacy.data.length} paid set inactive, ${modelTotal.count ?? "?"} active`);
+  console.log(`Brands: ${brands.data.length} tracked (AeroLeads is the target)`);
 }
 
 main().catch((err: unknown) => {

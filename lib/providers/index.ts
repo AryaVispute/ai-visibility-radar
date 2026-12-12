@@ -21,10 +21,11 @@ export function refusalReason(model: AskModel): string | null {
   return null;
 }
 
-export async function ask(model: AskModel, question: string): Promise<AskResult> {
+/** overrides: analysis calls set temperature 0, JSON output and their own token cap. */
+export async function ask(model: AskModel, question: string, overrides: Partial<AskOptions> = {}): Promise<AskResult> {
   const refusal = refusalReason(model);
   if (refusal) throw new ProviderError("other", refusal);
-  const options: AskOptions = { maxOutputTokens: model.maxOutputTokens ?? DEFAULT_MAX_OUTPUT_TOKENS, reasoningEffort: model.reasoningEffort };
+  const options: AskOptions = { maxOutputTokens: model.maxOutputTokens ?? DEFAULT_MAX_OUTPUT_TOKENS, reasoningEffort: model.reasoningEffort, ...overrides };
   switch (model.provider) {
     case "openrouter":
       return askOpenRouter(model.apiModelId, question, options);

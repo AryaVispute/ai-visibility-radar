@@ -10,7 +10,11 @@
  */
 import "server-only";
 import { CALL_TIMEOUT_MS, MAX_TRIES, PROVIDER_PACING } from "./models";
-import { ask, ProviderError, refusalReason, type AskResult } from "./providers";
+import { refusalReason } from "./providers";
+import { mergeUrls, urlsInText } from "./providers/http";
+import { CONTINUE_PROMPT, joinContinuation } from "./providers/continue";
+import { askWithRetry } from "./providers/retry";
+import { requestsToday } from "./usage";
 import { openRouterFreeRequestsLeft } from "./providers/openrouter";
 import { getServerClient } from "./supabase/server";
 import {
@@ -93,35 +97,14 @@ function fail(what: string, error: { message: string }): never {
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Midnight in the given time zone, as a UTC instant. Daily quotas reset then. */
-export function startOfDayIn(timeZone: string, now = new Date()): Date {
-  const parts = Object.fromEntries(
-    new Intl.DateTimeFormat("en-US", { timeZone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
-      .formatToParts(now)
-      .map((p) => [p.type, Number(p.value)]),
-  );
-  const wallAsUtc = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
-  const offset = Math.round((wallAsUtc - now.getTime()) / 60_000) * 60_000;
-  return new Date(Date.UTC(parts.year, parts.month - 1, parts.day) - offset);
+function urlsInAnswer(text: string, first: string[]): string[] {
+  return mergeUrls(first, urlsInText(text));
 }
+
+export { requestsToday };
 
 function pacingFor(provider: Provider) {
   return provider === "manual" ? null : PROVIDER_PACING[provider];
-}
-
-/** API requests this model has used since its provider's daily reset. */
-export async function requestsToday(model: Model): Promise<number> {
-  const pacing = pacingFor(model.provider);
-  if (!pacing) return 0;
-  const { count, error } = await db()
-    .from("responses")
-    .select("id", { count: "exact", head: true })
-    .eq("model_id", model.id)
-    .eq("source", "api")
-    .neq("status", "skipped")
-    .gte("created_at", startOfDayIn(pacing.dayResetZone).toISOString());
-  if (error) fail("count today's requests", error);
-  return count ?? 0;
 }
 
 async function loadRun(runId: string): Promise<Run & { lockedUntil: string | null }> {
@@ -193,7 +176,8 @@ async function anyRunLocked(): Promise<boolean> {
  * Creates a run of all active prompts x active free API models
  * (dry run: 2 prompts x 2 models from different providers).
  */
-export async function createRun({ dryRun }: { dryRun: boolean }): Promise<RunProgress> {
+/** allModels: a dry run that asks 2 prompts of every active model (to check caps and truncation). */
+export async function createRun({ dryRun, allModels = false }: { dryRun: boolean; allModels?: boolean }): Promise<RunProgress> {
   if (await anyRunLocked()) throw new RunBusyError("A run is being processed right now. Wait for it to finish.");
 
   const models = (await loadModels()).filter((m) => m.active && m.provider !== "manual" && refusalReason(m) === null);
@@ -202,7 +186,9 @@ export async function createRun({ dryRun }: { dryRun: boolean }): Promise<RunPro
   if (prompts.length === 0) throw new Error("No active prompts. Turn some on in the prompt bank.");
 
   let chosen = models;
-  if (dryRun) {
+  if (dryRun && allModels) {
+    prompts = prompts.slice(0, DRY_RUN_SIZE);
+  } else if (dryRun) {
     prompts = prompts.slice(0, DRY_RUN_SIZE);
     chosen = [];
     for (const provider of DRY_RUN_PROVIDER_ORDER) {
@@ -230,10 +216,15 @@ export async function createRun({ dryRun }: { dryRun: boolean }): Promise<RunPro
 }
 
 /** Deletes a run's skipped tasks so the next processRun retries them. */
-export async function resumeSkipped(runId: string): Promise<number> {
+export function resumeSkipped(runId: string): Promise<number> {
+  return requeueTasks(runId, ["skipped"]);
+}
+
+/** Deletes a run's skipped and/or failed API tasks so the next processRun sends them again. */
+export async function requeueTasks(runId: string, statuses: ("skipped" | "error")[]): Promise<number> {
   const run = await loadRun(runId);
   if (run.error === PAID_USAGE_ERROR) throw new Error("This run stopped because paid usage was detected. Start a new run instead.");
-  const { data, error } = await db().from("responses").delete().eq("run_id", runId).eq("status", "skipped").select("id");
+  const { data, error } = await db().from("responses").delete().eq("run_id", runId).eq("source", "api").in("status", statuses).select("id");
   if (error) fail("reset skipped tasks", error);
   const reset = (data ?? []).length;
   if (reset > 0) {
@@ -241,35 +232,6 @@ export async function resumeSkipped(runId: string): Promise<number> {
     if (update.error) fail("reopen the run", update.error);
   }
   return reset;
-}
-
-type CallOutcome =
-  | { kind: "ok"; result: AskResult; attempts: number }
-  | { kind: "error"; message: string; attempts: number }
-  | { kind: "daily"; message: string; attempts: number }
-  /** A per-minute wait would pass the deadline: leave the task for the next chunk. */
-  | { kind: "deferred"; attempts: number };
-
-/** One task with retries: per-minute 429s, 5xx and timeouts, max MAX_TRIES tries, honoring Retry-After. */
-async function callWithRetry(model: Model, question: string, deadline: number): Promise<CallOutcome> {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return { kind: "ok", result: await ask(model, question), attempts: attempt };
-    } catch (e) {
-      const err = e instanceof ProviderError ? e : new ProviderError("other", e instanceof Error ? e.message : String(e));
-      if (err.kind === "daily_limit") return { kind: "daily", message: err.message, attempts: attempt };
-      if (!err.retryable || attempt >= MAX_TRIES) {
-        return { kind: "error", message: attempt > 1 ? `${err.message} (after ${attempt} tries)` : err.message, attempts: attempt };
-      }
-      const backoff = (err.kind === "rate_limit" ? 10_000 : 2_000) * 2 ** (attempt - 1);
-      const wait = Math.min(60_000, err.retryAfterMs ?? backoff);
-      if (Date.now() + wait > deadline) {
-        if (err.kind === "rate_limit") return { kind: "deferred", attempts: attempt };
-        return { kind: "error", message: `${err.message} (no time left to retry)`, attempts: attempt };
-      }
-      await sleep(wait);
-    }
-  }
 }
 
 /**
@@ -379,7 +341,7 @@ export async function processRun(runId: string, options: ProcessOptions): Promis
           lastCall = Date.now();
           calls += 1;
 
-          const outcome = await callWithRetry(model, prompt.text, deadline);
+          const outcome = await askWithRetry(model, prompt.text, deadline);
           budget.set(model.id, (budget.get(model.id) ?? 0) - outcome.attempts);
           if (provider === "openrouter") openRouterBudget -= outcome.attempts;
 
@@ -397,12 +359,42 @@ export async function processRun(runId: string, options: ProcessOptions): Promis
           }
 
           const { result } = outcome;
+          // Answer cut off at the cap: ask the model to continue (paced, budgeted), then join the parts.
+          let text = result.text;
+          let truncated = result.truncated;
+          let tokensIn = result.tokensIn;
+          let tokensOut = result.tokensOut;
+          let latencyMs = result.latencyMs;
+          let continuations = 0;
+          let cost = result.cost ?? 0;
+          while (truncated && continuations < model.maxContinuations && (budget.get(model.id) ?? 0) > 0 && !paidUsage) {
+            const pause = lastCall + gapMs - Date.now();
+            if (Date.now() + Math.max(0, pause) >= deadline) break;
+            if (pause > 0) await sleep(pause);
+            lastCall = Date.now();
+            const more = await askWithRetry(model, prompt.text, deadline, {
+              priorTurns: [
+                { role: "assistant", content: text },
+                { role: "user", content: CONTINUE_PROMPT },
+              ],
+            });
+            budget.set(model.id, (budget.get(model.id) ?? 0) - more.attempts);
+            if (provider === "openrouter") openRouterBudget -= more.attempts;
+            if (more.kind !== "ok") break;
+            continuations += 1;
+            text = joinContinuation(text, more.result.text);
+            truncated = more.result.truncated;
+            tokensIn = (tokensIn ?? 0) + (more.result.tokensIn ?? 0);
+            tokensOut = (tokensOut ?? 0) + (more.result.tokensOut ?? 0);
+            latencyMs += more.result.latencyMs;
+            cost += more.result.cost ?? 0;
+          }
           await record(
-            { ...base, status: "ok", error: null, rawText: result.text, citedUrls: result.citedUrls, latencyMs: result.latencyMs, tokensIn: result.tokensIn, tokensOut: result.tokensOut, truncated: result.truncated },
+            { ...base, status: "ok", error: null, rawText: text, citedUrls: urlsInAnswer(text, result.citedUrls), latencyMs, tokensIn, tokensOut, truncated, continuations },
             model.displayName,
             prompt.text,
           );
-          if (result.cost !== null && result.cost > 0) {
+          if (cost > 0) {
             // Free-only guard: stop everything and never call this model again.
             paidUsage = true;
             await db().from("models").update({ is_free: false, active: false }).eq("id", model.id);
@@ -444,6 +436,8 @@ export interface ModelRunSummary {
   ok: number;
   /** Answers that stopped at the output-token cap. */
   truncated: number;
+  /** Answers that needed "continue" requests. */
+  continued: number;
   error: number;
   skipped: number;
   avgLatencyMs: number | null;
@@ -456,10 +450,10 @@ export async function summarizeRun(runId: string): Promise<ModelRunSummary[]> {
   const run = await loadRun(runId);
   const [models, { data, error }] = await Promise.all([
     loadModels(run.modelIds),
-    db().from("responses").select("model_id, status, latency_ms, truncated").eq("run_id", runId).eq("source", "api"),
+    db().from("responses").select("model_id, status, latency_ms, truncated, continuations").eq("run_id", runId).eq("source", "api"),
   ]);
   if (error) fail("load responses", error);
-  const rows = (data ?? []) as { model_id: string; status: ResponseStatus; latency_ms: number | null; truncated: boolean }[];
+  const rows = (data ?? []) as { model_id: string; status: ResponseStatus; latency_ms: number | null; truncated: boolean; continuations: number }[];
   return Promise.all(
     models.map(async (m) => {
       const mine = rows.filter((r) => r.model_id === m.id);
@@ -469,6 +463,7 @@ export async function summarizeRun(runId: string): Promise<ModelRunSummary[]> {
         provider: m.provider,
         ok: mine.filter((r) => r.status === "ok").length,
         truncated: mine.filter((r) => r.truncated).length,
+        continued: mine.filter((r) => r.continuations > 0).length,
         error: mine.filter((r) => r.status === "error").length,
         skipped: mine.filter((r) => r.status === "skipped").length,
         avgLatencyMs: latencies.length ? Math.round(latencies.reduce((a, b) => a + b, 0) / latencies.length) : null,

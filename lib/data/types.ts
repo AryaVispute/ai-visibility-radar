@@ -1,26 +1,46 @@
 /** Return types shared by every data source. UI components depend only on these. */
-import type { GapItem, MatrixCell, ModelRate, ShareOfVoiceRow } from "../metrics";
+import type { GapItem, MatrixCell, Measured, ModelRate, ShareOfVoiceRow, SourceComparison } from "../metrics";
+import type { ReviewStats } from "../review";
+import type { ReviewInput } from "../validation";
 import type { SourceKind, SourceMeta } from "../sources";
-import type { Brand, DataFilter, Mention, Model, Prompt, PromptCategory, Response, Run } from "../types";
+import type { Brand, DataFilter, DiscoveredBrand, Insight, Mention, Model, Prompt, PromptCategory, Response, Review, Run } from "../types";
 
-export type { GapItem, MatrixCell, ModelRate, ShareOfVoiceRow, SourceKind, SourceMeta };
+export type { GapItem, MatrixCell, Measured, ModelRate, ReviewStats, ShareOfVoiceRow, SourceComparison, SourceKind, SourceMeta };
 
 export interface FilterOptions {
   runs: Run[];
   models: Model[];
   selectedRunId: string;
   selectedModelId: string | null;
+  /** The run shown when none is chosen (latest non-pilot run). */
+  defaultRunId: string;
+  /** Manual samples are counted in the metrics. */
+  includeManual: boolean;
+  /** The selected run has manual samples, so the toggle matters. */
+  hasManual: boolean;
 }
 
 export interface DashboardStats {
   run: Run;
   model: Model | null;
   modelCount: number;
+  /** Analyzed answers in scope: the n behind answer-based rates. */
   responseCount: number;
-  ownShare: number;
+  /** AeroLeads' share of recommendations; n is all recommendations of tracked brands. */
+  ownShare: Measured;
   /** Change in share vs the previous run, null for the first run. */
   ownShareDelta: number | null;
-  avgPosition: number | null;
+  /** Mean position when recommended; n is how often AeroLeads was recommended. */
+  avgPosition: Measured;
+  /** Share of answers recommending AeroLeads. */
+  recommendRate: Measured;
+  /** Analyzed answers in scope that hit the output-token cap. */
+  truncatedCount: number;
+  /** Manual samples in scope (0 when excluded). */
+  manualCount: number;
+  /** Answers in this run still waiting for analysis. */
+  pendingAnalysis: number;
+  includeManual: boolean;
   promptsAppearing: number;
   promptsTotal: number;
   /** Best/worst model by AeroLeads mention rate in the selected run (ignores model filter). */
@@ -59,6 +79,13 @@ export interface RunSummary extends Run {
   /** Null until the run is analyzed. */
   ownShare: number | null;
   verifiedRate: number | null;
+  /** Recommended mentions extracted for this run. */
+  recommendedCount: number;
+  /** Answers with text that are analyzed / still waiting (pending or failed). */
+  analysisDone: number;
+  analysisPending: number;
+  /** Stored insight cards for this run. */
+  insightCount: number;
 }
 
 export interface ResponseDetail extends Response {
@@ -100,8 +127,28 @@ export interface Recommendation {
 }
 
 export interface Insights {
+  runId: string;
   domains: DomainStat[];
   recommendations: Recommendation[];
+  /** Insight cards: stored for live runs, computed in memory for the demo. */
+  cards: Insight[];
+  /** True when the cards were generated and stored (includes free-model ideas). */
+  generated: boolean;
+  /** Untracked tools recommended in this run's scope, most answers first. */
+  discovered: (DiscoveredBrand & { inScope: number })[];
+}
+
+export interface ReviewItem {
+  response: ResponseDetail;
+  prompt: Prompt | null;
+  model: Model | null;
+  reviews: Review[];
+}
+
+export interface ReviewData {
+  run: Run;
+  items: ReviewItem[];
+  stats: ReviewStats;
 }
 
 export interface PromptInput {
@@ -145,15 +192,23 @@ export interface DataSource {
   getShareOfVoice(filter?: DataFilter): Promise<ShareOfVoiceRow[] | null>;
   getBrandModelMatrix(filter?: DataFilter): Promise<BrandModelMatrix | null>;
   getGapList(filter?: DataFilter): Promise<GapItem[] | null>;
-  getTrend(filter?: Pick<DataFilter, "modelId">): Promise<TrendPoint[]>;
+  getTrend(filter?: Pick<DataFilter, "modelId" | "includeManual">): Promise<TrendPoint[]>;
   getRuns(): Promise<RunSummary[]>;
   getRunDetail(id: string): Promise<RunDetail | null>;
   getPrompts(): Promise<Prompt[]>;
   getInsights(filter?: DataFilter): Promise<Insights | null>;
+  getSourceComparison(filter?: DataFilter): Promise<SourceComparison | null>;
+  /** The hand-check sample for a run (latest analyzed run by default). */
+  getReview(runId?: string): Promise<ReviewData | null>;
+  /** Extraction accuracy from the latest run with reviews, for the report. */
+  getReviewSummary(): Promise<ReviewStats | null>;
   createPrompt(input: PromptInput): Promise<Prompt>;
   updatePrompt(id: string, input: PromptInput): Promise<Prompt | null>;
   setPromptActive(id: string, active: boolean): Promise<Prompt | null>;
   deletePrompt(id: string): Promise<boolean>;
   /** Saves an answer pasted from a free web app (source "manual"). */
   addManualResponse(input: ManualResponseInput): Promise<void>;
+  /** Saves a hand-check verdict (replacing an earlier one on the same mention). */
+  saveReview(input: ReviewInput): Promise<void>;
+  deleteReview(id: string): Promise<boolean>;
 }

@@ -43,8 +43,9 @@ export async function askOpenRouter(apiModelId: string, question: string, option
   }
   const res = await postJson(`${BASE}/chat/completions`, headers(), {
     model: apiModelId,
-    messages: [{ role: "user", content: question }],
+    messages: [{ role: "user", content: question }, ...(options.priorTurns ?? [])],
     max_tokens: options.maxOutputTokens,
+    ...(options.temperature !== undefined ? { temperature: options.temperature } : {}),
     ...(options.reasoningEffort ? { reasoning: { effort: options.reasoningEffort } } : {}),
   });
 

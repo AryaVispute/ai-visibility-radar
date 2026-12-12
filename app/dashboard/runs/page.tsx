@@ -58,6 +58,7 @@ export default async function RunsPage() {
                     <p className="flex gap-2 text-xs text-muted-foreground">
                       <span className="num">{formatTime(run.startedAt)}</span>
                       {run.isDryRun ? <span className="rounded-sm border px-1">Dry run</span> : null}
+                      {run.isPilot ? <span className="rounded-sm border border-dashed border-foreground px-1">Pilot</span> : null}
                     </p>
                   </TableCell>
                   <TableCell>

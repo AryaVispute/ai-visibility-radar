@@ -123,6 +123,7 @@ const AEROLEADS_AFFINITY: Record<string, number> = {
 
 /** The demo uses the original seven-model lineup; it is illustrative, never run. */
 export const MODELS: Model[] = LEGACY_PAID_MODELS.map((m) => ({
+  maxContinuations: 0,
   id: m.key,
   apiModelId: m.apiModelId,
   displayName: m.displayName,
@@ -320,12 +321,18 @@ function buildDataset() {
         const responseId = `${runId}-${prompt.id}-${model.id}`;
         const lines = list.map((c, i) => {
           const blurb = pick(rand, BLURBS[c.brand]);
+          // Negative blurbs read as warnings; a few late entries are named without a recommendation.
+          const typeRoll = mulberry32(hash(responseId, c.brand, "type"))();
           mentions.push({
             id: `${responseId}-${i + 1}`,
             responseId,
             brand: c.brand,
             position: i + 1,
             sentiment: blurb.sentiment,
+            mentionType: blurb.sentiment === "negative" && typeRoll < 0.5 ? "warned_against" : i >= 3 && typeRoll < 0.3 ? "mentioned" : "recommended",
+            evidence: `${c.brand}: ${blurb.text}.`,
+            charIndex: null,
+            method: "rule",
             verified: rand() > 0.08,
           });
           return `${i + 1}. ${c.brand}: ${blurb.text}.`;
@@ -351,6 +358,9 @@ function buildDataset() {
           tokensIn: Math.round(prompt.text.length / 4),
           tokensOut: Math.round(rawText.length / 4),
           truncated: false,
+          continuations: 0,
+          analysisStatus: "done",
+          analyzedAt: startedAt,
           createdAt: startedAt,
         });
       }
@@ -368,6 +378,8 @@ function buildDataset() {
       totalTasks: PROMPTS.length * MODELS.length,
       doneTasks: PROMPTS.length * MODELS.length,
       isDryRun: false,
+      isPilot: false,
+      label: null,
       promptIds: PROMPTS.map((p) => p.id),
       modelIds: MODELS.map((m) => m.id),
       costEstimate: Math.round((tokens * 0.000012 + 0.85) * 100) / 100,

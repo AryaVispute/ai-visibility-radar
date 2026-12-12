@@ -11,8 +11,14 @@ import { cn } from "@/lib/utils";
 interface ResponseCardProps {
   response: ResponseDetail;
   model: Model;
-  /** Brand mentions have been extracted for this run. */
+  /** Brand mentions have been extracted for this run (each answer also has its own status). */
   analyzed: boolean;
+}
+
+const TYPE_LABEL = { recommended: "Recommended", mentioned: "Named only", warned_against: "Warned against" } as const;
+
+function isAnalyzed(response: ResponseDetail, runAnalyzed: boolean) {
+  return response.analysisStatus === "done" || (runAnalyzed && response.mentions.length > 0);
 }
 
 function Verdict({ response, analyzed }: Omit<ResponseCardProps, "model">) {
@@ -30,24 +36,30 @@ function Verdict({ response, analyzed }: Omit<ResponseCardProps, "model">) {
       </p>
     );
   }
-  if (!analyzed) return <p className="text-sm text-muted-foreground">Not analyzed yet</p>;
+  if (!isAnalyzed(response, analyzed)) {
+    return <p className="text-sm text-muted-foreground">{response.analysisStatus === "error" ? "Analysis failed; retried next time" : "Not analyzed yet"}</p>;
+  }
   const own = response.mentions.find((m) => m.brand === OWN_BRAND);
   return (
-    <p className={cn("text-sm", own ? "font-semibold" : "text-muted-foreground")}>
-      {own ? (
-        <>
-          AeroLeads at <span className="num">#{own.position}</span>
-        </>
-      ) : (
+    <p className={cn("text-sm", own?.mentionType === "recommended" ? "font-semibold" : "text-muted-foreground")}>
+      {!own ? (
         "AeroLeads not mentioned"
+      ) : own.mentionType === "recommended" ? (
+        <>
+          AeroLeads recommended at <span className="num">#{own.position}</span>
+        </>
+      ) : own.mentionType === "warned_against" ? (
+        "AeroLeads warned against"
+      ) : (
+        "AeroLeads named, not recommended"
       )}
     </p>
   );
 }
 
 function Mentions({ response, model, analyzed }: ResponseCardProps) {
-  if (!analyzed) {
-    return <p className="text-muted-foreground">Not analyzed yet. Brand mentions are extracted in the next step.</p>;
+  if (!isAnalyzed(response, analyzed)) {
+    return <p className="text-muted-foreground">Not analyzed yet. Use Analyze run to extract brand mentions.</p>;
   }
   if (response.mentions.length === 0) return <p className="text-muted-foreground">No tracked brands named.</p>;
   return (
@@ -57,6 +69,7 @@ function Mentions({ response, model, analyzed }: ResponseCardProps) {
         <tr>
           <th scope="col">Position</th>
           <th scope="col">Brand</th>
+          <th scope="col">How</th>
           <th scope="col">Sentiment</th>
           <th scope="col">Verification</th>
         </tr>
@@ -65,7 +78,10 @@ function Mentions({ response, model, analyzed }: ResponseCardProps) {
         {response.mentions.map((m) => (
           <tr key={m.id} className={m.brand === OWN_BRAND ? "font-semibold" : undefined}>
             <td className="num w-7 py-1.5 text-muted-foreground">{m.position}</td>
-            <td className="py-1.5">{m.brand}</td>
+            <td className="py-1.5" title={m.evidence ?? undefined}>
+              {m.brand}
+            </td>
+            <td className={cn("py-1.5 text-xs", m.mentionType === "recommended" ? "text-foreground" : "text-muted-foreground")}>{TYPE_LABEL[m.mentionType]}</td>
             <td className="py-1.5 text-xs text-muted-foreground">{capitalize(m.sentiment)}</td>
             <td className="py-1.5 text-right">
               <VerifiedBadge verified={m.verified} />

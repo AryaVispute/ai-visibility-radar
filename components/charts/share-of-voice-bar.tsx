@@ -46,7 +46,9 @@ export function ShareOfVoiceBar({ data, height }: { data: ShareOfVoiceRow[]; hei
               return (
                 <ChartTooltipBox title={row.brand}>
                   <p>{pct(row.share)} share of voice</p>
-                  <p>{row.mentions} mentions</p>
+                  <p>
+                    {row.recommended} of {row.n} recommendations
+                  </p>
                 </ChartTooltipBox>
               );
             }}

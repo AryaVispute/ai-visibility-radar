@@ -2,22 +2,29 @@
  * Builds every page's data from a raw snapshot. Shared by the mock and Supabase
  * sources so view logic exists once; all metrics come from lib/metrics.ts.
  */
+import { buildInsightDrafts, draftsAsInsights } from "../insights-rules";
 import {
   averagePosition,
   brandModelMatrix,
   citedUrlStats,
+  compareSources,
   domainOf,
   gapList,
   indexMentions,
+  isRecommended,
   mentionRate,
+  ownShareOfVoice,
   promptsWithBrand,
   rateByModel,
+  recommendRate,
   shareOfVoice,
   type GapItem,
   type ShareOfVoiceRow,
+  type SourceComparison,
 } from "../metrics";
+import { reviewSample, reviewStats } from "../review";
 import { isOutreachKind, type SourceMeta } from "../sources";
-import { OWN_BRAND, type DataFilter, type Mention, type Model, type Prompt, type Response, type Run } from "../types";
+import type { DataFilter, DiscoveredBrand, Insight, Mention, Model, Prompt, Response, Review, Run } from "../types";
 import type {
   BrandModelMatrix,
   DashboardStats,
@@ -25,10 +32,12 @@ import type {
   FilterOptions,
   Insights,
   Recommendation,
+  ReviewData,
   RunDetail,
   RunSummary,
   TrendPoint,
 } from "./types";
+import type { ReviewStats } from "../review";
 
 /** Raw records a source has loaded. */
 export interface Snapshot {
@@ -37,6 +46,10 @@ export interface Snapshot {
   runs: Run[];
   responses: Response[];
   mentions: Mention[];
+  discovered: DiscoveredBrand[];
+  /** Stored insights (Supabase); empty in mock mode, which computes them. */
+  insights: Insight[];
+  reviews: Review[];
   /** How to describe a cited URL (curated catalog in mock, heuristic in Supabase). */
   sourceMeta: (url: string) => SourceMeta;
 }
@@ -47,16 +60,16 @@ export interface IndexedSnapshot extends Snapshot {
   /** All runs, oldest first. */
   sortedRuns: Run[];
   /**
-   * Runs that feed metrics, oldest first: not dry runs, and brand mentions
-   * already extracted. A run whose answers aren't analyzed yet would otherwise
-   * show zeros that look like real data.
+   * Runs that feed metrics, oldest first: not dry runs, with analyzed answers.
+   * A run whose answers aren't analyzed yet would otherwise show zeros that
+   * look like real data.
    */
   metricRuns: Run[];
 }
 
 export function indexSnapshot(s: Snapshot): IndexedSnapshot {
   const byResponse = indexMentions(s.mentions);
-  const analyzed = new Set(s.responses.filter((r) => byResponse.has(r.id)).map((r) => r.runId));
+  const analyzed = new Set(s.responses.filter((r) => r.analysisStatus === "done").map((r) => r.runId));
   const sortedRuns = [...s.runs].sort((a, b) => a.startedAt.localeCompare(b.startedAt));
   return { ...s, byResponse, sortedRuns, metricRuns: sortedRuns.filter((r) => !r.isDryRun && analyzed.has(r.id)) };
 }
@@ -65,28 +78,56 @@ export function indexSnapshot(s: Snapshot): IndexedSnapshot {
 /* Scoping                                                             */
 /* ------------------------------------------------------------------ */
 
-/** The requested run, else the latest completed run, else the latest run (metric runs only). */
+/**
+ * The requested run, else the latest completed non-pilot run, else the latest
+ * non-pilot run. Pilot runs are only the default when nothing else exists, and
+ * pages then say so.
+ */
 function resolveRun(s: IndexedSnapshot, runId?: string): Run | null {
   const runs = s.metricRuns;
   if (runs.length === 0) return null;
-  return runs.find((r) => r.id === runId) ?? [...runs].reverse().find((r) => r.status === "completed") ?? runs[runs.length - 1];
+  const requested = runs.find((r) => r.id === runId);
+  if (requested) return requested;
+  const official = [...runs].reverse().filter((r) => !r.isPilot);
+  return official.find((r) => r.status === "completed") ?? official[0] ?? runs[runs.length - 1];
+}
+
+/** Runs that feed trends and run-over-run deltas: non-pilot, unless only pilots exist. */
+function trendRuns(s: IndexedSnapshot): Run[] {
+  const official = s.metricRuns.filter((r) => !r.isPilot);
+  return official.length > 0 ? official : s.metricRuns;
 }
 
 function resolveModel(s: IndexedSnapshot, modelId?: string): Model | undefined {
   return s.models.find((m) => m.id === modelId);
 }
 
-/** Answers that count toward metrics: status "ok" only (errors and skips have no text). */
-function responsesFor(s: IndexedSnapshot, runId: string, modelId?: string): Response[] {
-  return s.responses.filter((r) => r.runId === runId && r.status === "ok" && (!modelId || r.modelId === modelId));
+/**
+ * Answers that count toward metrics: analyzed answers with text (errors, skips
+ * and answers still waiting for analysis are left out). Manual samples are
+ * included unless the filter turns them off.
+ */
+function responsesFor(s: IndexedSnapshot, runId: string, modelId?: string, includeManual = true): Response[] {
+  return s.responses.filter(
+    (r) => r.runId === runId && r.status === "ok" && r.analysisStatus === "done" && (includeManual || r.source !== "manual") && (!modelId || r.modelId === modelId),
+  );
+}
+
+function includeManualOf(filter: DataFilter): boolean {
+  return filter.includeManual !== false;
+}
+
+/** Responses for a filter, with the model filter and manual toggle applied. */
+function scoped(s: IndexedSnapshot, run: Run, filter: DataFilter): Response[] {
+  return responsesFor(s, run.id, resolveModel(s, filter.modelId)?.id, includeManualOf(filter));
 }
 
 function mentionsFor(s: IndexedSnapshot, responses: Response[]): Mention[] {
   return responses.flatMap((r) => s.byResponse.get(r.id) ?? []);
 }
 
-function ownShareOf(mentions: Mention[]): number {
-  return shareOfVoice(mentions).find((r) => r.brand === OWN_BRAND)?.share ?? 0;
+function ownShareOf(mentions: Mention[]): number | null {
+  return ownShareOfVoice(mentions).value;
 }
 
 /** Models that answered in this run, in configured order. */
@@ -104,9 +145,12 @@ export function buildFilterOptions(s: IndexedSnapshot, filter: DataFilter): Filt
   if (!run) return null;
   return {
     runs: [...s.metricRuns].reverse(),
-    models: modelsInRun(s, run.id),
+    models: modelsInRun(s, run.id).filter((m) => includeManualOf(filter) || m.provider !== "manual"),
     selectedRunId: run.id,
     selectedModelId: resolveModel(s, filter.modelId)?.id ?? null,
+    defaultRunId: resolveRun(s)?.id ?? run.id,
+    includeManual: includeManualOf(filter),
+    hasManual: s.responses.some((r) => r.runId === run.id && r.source === "manual" && r.status === "ok"),
   };
 }
 
@@ -114,15 +158,18 @@ export function buildDashboardStats(s: IndexedSnapshot, filter: DataFilter): Das
   const run = resolveRun(s, filter.runId);
   if (!run) return null;
   const model = resolveModel(s, filter.modelId) ?? null;
-  const responses = responsesFor(s, run.id, model?.id);
+  const includeManual = includeManualOf(filter);
+  const responses = scoped(s, run, filter);
   const mentions = mentionsFor(s, responses);
-  const ownShare = ownShareOf(mentions);
+  const ownShare = ownShareOfVoice(mentions);
 
-  const prevRun = s.metricRuns[s.metricRuns.findIndex((r) => r.id === run.id) - 1];
-  const ownShareDelta = prevRun ? ownShare - ownShareOf(mentionsFor(s, responsesFor(s, prevRun.id, model?.id))) : null;
+  const series = trendRuns(s);
+  const prevRun = series[series.findIndex((r) => r.id === run.id) - 1];
+  const prevShare = prevRun ? ownShareOf(mentionsFor(s, responsesFor(s, prevRun.id, model?.id, includeManual))) : null;
+  const ownShareDelta = ownShare.value !== null && prevShare !== null ? ownShare.value - prevShare : null;
 
-  const runModels = modelsInRun(s, run.id);
-  const ranked = rateByModel(responsesFor(s, run.id), s.byResponse, runModels);
+  const runModels = modelsInRun(s, run.id).filter((m) => includeManual || m.provider !== "manual");
+  const ranked = rateByModel(responsesFor(s, run.id, undefined, includeManual), s.byResponse, runModels);
 
   return {
     run,
@@ -132,6 +179,11 @@ export function buildDashboardStats(s: IndexedSnapshot, filter: DataFilter): Das
     ownShare,
     ownShareDelta,
     avgPosition: averagePosition(mentions),
+    recommendRate: { value: responses.length ? recommendRate(responses, s.byResponse) : null, n: responses.length },
+    truncatedCount: responses.filter((r) => r.truncated).length,
+    manualCount: responses.filter((r) => r.source === "manual").length,
+    pendingAnalysis: s.responses.filter((r) => r.runId === run.id && r.status === "ok" && r.analysisStatus !== "done").length,
+    includeManual,
     promptsAppearing: promptsWithBrand(responses, s.byResponse).size,
     promptsTotal: new Set(responses.map((r) => r.promptId)).size,
     bestModel: ranked[0] ?? null,
@@ -142,32 +194,38 @@ export function buildDashboardStats(s: IndexedSnapshot, filter: DataFilter): Das
 export function buildShareOfVoice(s: IndexedSnapshot, filter: DataFilter): ShareOfVoiceRow[] | null {
   const run = resolveRun(s, filter.runId);
   if (!run) return null;
-  return shareOfVoice(mentionsFor(s, responsesFor(s, run.id, resolveModel(s, filter.modelId)?.id)));
+  return shareOfVoice(mentionsFor(s, scoped(s, run, filter)));
+}
+
+export function buildSourceComparison(s: IndexedSnapshot, filter: DataFilter): SourceComparison | null {
+  const run = resolveRun(s, filter.runId);
+  if (!run) return null;
+  return compareSources(responsesFor(s, run.id), s.byResponse);
 }
 
 export function buildBrandModelMatrix(s: IndexedSnapshot, filter: DataFilter): BrandModelMatrix | null {
   const run = resolveRun(s, filter.runId);
   if (!run) return null;
   const model = resolveModel(s, filter.modelId);
-  const models = model ? [model] : modelsInRun(s, run.id);
-  return { models, cells: brandModelMatrix(responsesFor(s, run.id), s.byResponse, models) };
+  const models = model ? [model] : modelsInRun(s, run.id).filter((m) => includeManualOf(filter) || m.provider !== "manual");
+  return { models, cells: brandModelMatrix(responsesFor(s, run.id, undefined, includeManualOf(filter)), s.byResponse, models) };
 }
 
 export function buildGapList(s: IndexedSnapshot, filter: DataFilter): GapItem[] | null {
   const run = resolveRun(s, filter.runId);
   if (!run) return null;
-  return gapList(s.prompts, responsesFor(s, run.id, resolveModel(s, filter.modelId)?.id), s.byResponse);
+  return gapList(s.prompts, scoped(s, run, filter), s.byResponse);
 }
 
-export function buildTrend(s: IndexedSnapshot, filter: Pick<DataFilter, "modelId">): TrendPoint[] {
+export function buildTrend(s: IndexedSnapshot, filter: Pick<DataFilter, "modelId" | "includeManual">): TrendPoint[] {
   const modelId = resolveModel(s, filter.modelId)?.id;
-  return s.metricRuns
-    .map((run) => ({ run, responses: responsesFor(s, run.id, modelId) }))
+  return trendRuns(s)
+    .map((run) => ({ run, responses: responsesFor(s, run.id, modelId, includeManualOf(filter)) }))
     .filter(({ responses }) => responses.length > 0)
     .map(({ run, responses }) => ({
       runId: run.id,
       startedAt: run.startedAt,
-      share: ownShareOf(mentionsFor(s, responses)),
+      share: ownShareOf(mentionsFor(s, responses)) ?? 0,
       mentionRate: mentionRate(responses, s.byResponse),
     }));
 }
@@ -180,7 +238,7 @@ export function buildRuns(s: IndexedSnapshot): RunSummary[] {
       const api = all.filter((r) => r.source === "api");
       const responses = responsesFor(s, run.id);
       const mentions = mentionsFor(s, responses);
-      const isAnalyzed = analyzed.has(run.id) || (run.isDryRun && mentions.length > 0);
+      const isAnalyzed = analyzed.has(run.id) || (run.isDryRun && responses.length > 0);
       return {
         ...run,
         number: i + 1,
@@ -195,6 +253,10 @@ export function buildRuns(s: IndexedSnapshot): RunSummary[] {
         analyzed: isAnalyzed,
         ownShare: isAnalyzed ? ownShareOf(mentions) : null,
         verifiedRate: isAnalyzed && mentions.length ? mentions.filter((m) => m.verified).length / mentions.length : null,
+        recommendedCount: mentions.filter(isRecommended).length,
+        analysisDone: responses.length,
+        analysisPending: all.filter((r) => r.status === "ok" && r.analysisStatus !== "done").length,
+        insightCount: s.insights.filter((i) => i.runId === run.id).length,
       };
     })
     .reverse();
@@ -255,7 +317,7 @@ function recommend(gap: GapItem, sources: SourceMeta[], runId: string, pitched: 
 export function buildInsights(s: IndexedSnapshot, filter: DataFilter): Insights | null {
   const run = resolveRun(s, filter.runId);
   if (!run) return null;
-  const responses = responsesFor(s, run.id, resolveModel(s, filter.modelId)?.id);
+  const responses = scoped(s, run, filter);
 
   const byDomain = new Map<string, DomainStat>();
   for (const stat of citedUrlStats(responses)) {
@@ -284,5 +346,44 @@ export function buildInsights(s: IndexedSnapshot, filter: DataFilter): Insights 
     return recommend(gap, sources, run.id, pitched);
   });
 
-  return { domains, recommendations };
+  // Stored insights cover the whole run; with a model filter or manual samples
+  // off, compute rule-based cards for that slice instead so they match the page.
+  const stored = s.insights.filter((i) => i.runId === run.id);
+  const unfiltered = !filter.modelId && includeManualOf(filter);
+  const generated = stored.length > 0 && unfiltered;
+  const cards = generated
+    ? stored
+    : draftsAsInsights(buildInsightDrafts({ runId: run.id, prompts: s.prompts, responses, byResponse: s.byResponse, discovered: s.discovered, sourceMeta: s.sourceMeta }).drafts, run.startedAt);
+
+  const inScope = new Set(responses.map((r) => r.id));
+  const discovered = s.discovered
+    .map((d) => ({ ...d, inScope: d.responseIds.filter((id) => inScope.has(id)).length }))
+    .filter((d) => d.inScope > 0)
+    .sort((a, b) => b.inScope - a.inScope || a.name.localeCompare(b.name));
+
+  return { runId: run.id, domains, recommendations, cards, generated, discovered };
+}
+
+/** Latest analyzed run with answers to review, or the requested one. */
+export function buildReview(s: IndexedSnapshot, runId?: string): ReviewData | null {
+  const run = resolveRun(s, runId);
+  if (!run) return null;
+  const sample = reviewSample(run.id, responsesFor(s, run.id));
+  const items = sample.map((r) => ({
+    response: { ...r, mentions: s.byResponse.get(r.id) ?? [] },
+    prompt: s.prompts.find((p) => p.id === r.promptId) ?? null,
+    model: s.models.find((m) => m.id === r.modelId) ?? null,
+    reviews: s.reviews.filter((v) => v.responseId === r.id),
+  }));
+  return { run, items, stats: reviewStats(sample, s.mentions, s.reviews) };
+}
+
+/** Accuracy from the newest metric run that has reviews. */
+export function buildReviewSummary(s: IndexedSnapshot): ReviewStats | null {
+  for (const run of [...trendRuns(s)].reverse()) {
+    const sample = reviewSample(run.id, responsesFor(s, run.id));
+    const stats = reviewStats(sample, s.mentions, s.reviews);
+    if (stats.reviewedAnswers > 0) return stats;
+  }
+  return null;
 }

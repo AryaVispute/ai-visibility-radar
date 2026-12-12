@@ -11,7 +11,7 @@ import { DemoBadge } from "@/components/shared/demo-badge";
 import { Button } from "@/components/ui/button";
 import { getDashboardStats, getGapList, getInsights, getModels, getPrompts, getRunDetail, getShareOfVoice } from "@/lib/data";
 import { NoRunsYet } from "@/components/shared/no-runs";
-import { ordinalPosition, pct } from "@/lib/format";
+import { ordinalPosition, pctOrDash } from "@/lib/format";
 import { OWN_BRAND } from "@/lib/types";
 
 /** Shown in "How it works" before any run exists. Describes the process, not results. */
@@ -151,8 +151,8 @@ export default async function LandingPage() {
                 </div>
                 <dl className="mb-14 grid grid-cols-2 gap-x-6 gap-y-10 border-y py-10 lg:grid-cols-4">
                   {[
-                    { label: "Share of voice", value: pct(stats.ownShare) },
-                    { label: "Average position", value: ordinalPosition(stats.avgPosition) },
+                    { label: "Share of voice", value: pctOrDash(stats.ownShare.value) },
+                    { label: "Average position", value: ordinalPosition(stats.avgPosition.value) },
                     { label: "Prompts with AeroLeads", value: `${stats.promptsAppearing}/${stats.promptsTotal}` },
                     { label: "Prompts with gaps", value: String(gaps.length) },
                   ].map((f) => (

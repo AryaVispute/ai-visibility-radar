@@ -20,9 +20,10 @@ function isDailyLimit(body: unknown, h: Headers): boolean {
 export async function askGroq(apiModelId: string, question: string, options: AskOptions): Promise<AskResult> {
   const res = await postJson(ENDPOINT, { Authorization: `Bearer ${requireEnv("GROQ_API_KEY")}` }, {
     model: apiModelId,
-    messages: [{ role: "user", content: question }],
+    messages: [{ role: "user", content: question }, ...(options.priorTurns ?? [])],
     max_completion_tokens: options.maxOutputTokens,
-    ...(options.reasoningEffort ? { reasoning_effort: options.reasoningEffort } : {}),
+    ...(options.temperature !== undefined ? { temperature: options.temperature } : {}),
+    ...(options.noReasoning ? { reasoning_effort: "none" } : options.reasoningEffort ? { reasoning_effort: options.reasoningEffort } : {}),
   });
 
   if (res.status >= 400) {

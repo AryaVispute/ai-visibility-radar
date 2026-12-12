@@ -43,6 +43,11 @@ export function formatMs(ms: number): string {
   return `${(ms / 1000).toFixed(1)}s`;
 }
 
+/** A share that may be missing (no observations): "—" instead of 0%. */
+export function pctOrDash(value: number | null, digits = 1): string {
+  return value === null ? "—" : pct(value, digits);
+}
+
 export function ordinalPosition(position: number | null, digits = 1): string {
   return position === null ? "—" : `#${position.toFixed(digits)}`;
 }

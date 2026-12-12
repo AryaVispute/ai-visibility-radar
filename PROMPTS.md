@@ -467,3 +467,274 @@ Then tell me the migration to run and I'll run it before the full run.
   with 2 to spare.
 - **Checks:** typecheck and lint pass, and the mock build renders answers as lists with
   underlines and no console errors.
+
+
+## 8
+
+**Prompt (verbatim):**
+
+```
+Prompt 4+5 — Analyze answers (extract + verify mentions) and generate
+insights. Everything must stay free: use only the free models already set up,
+respect their daily limits, and never call a model not marked free.
+Use the frontend-design skill for new UI and webapp-testing for checks.
+
+PART A — SCHEMA: write /supabase/migrations/0004_analysis.sql (don't run it):
+- brands table: id, name, aliases text[] (e.g. Snov.io / Snovio / Snov),
+  is_tracked boolean, is_target boolean (true only for AeroLeads). Seed the
+  8 tracked brands with realistic aliases.
+- mentions: add mention_type (recommended | mentioned | warned_against),
+  evidence text (the sentence it appeared in), char_index int,
+  method (rule | llm), and brand_id fk → brands.
+- responses: add analyzed_at, analysis_status (pending | done | error).
+- discovered_brands: brands the models recommended that we don't track
+  (name, first_seen_response_id, count), e.g. SalesQL, Prospeo, Findymail.
+- reviews: id, response_id, mention_id nullable, verdict (correct | wrong |
+  missed), note, created_at. For my manual accuracy checks.
+- insights: id, run_id, kind (gap_action | outreach_target |
+  content_idea | new_competitor), title, body, priority int,
+  evidence jsonb (prompt_ids, response_ids, urls), created_at.
+- RLS on every new table, same pattern as before (public read, server writes).
+Update types, mappers and seed.
+
+PART B — EXTRACTION + VERIFICATION (/lib/analysis/):
+1. rule-extract.ts (no AI): for each response, find every occurrence of every
+   tracked brand alias (word-boundary, case-insensitive, ignore occurrences
+   inside URLs only if the brand domain is the link). Record char_index and
+   the evidence sentence. Position = order of FIRST occurrence among
+   tracked brands in the answer.
+2. llm-classify.ts (free model, one call per response): give the model the
+   answer text and the list of brands the rule step found. Ask for strict
+   JSON (validate with Zod; retry once on invalid JSON):
+   - for each found brand: recommended | mentioned | warned_against
+   - sentiment: positive | neutral | negative
+   - other_brands: tools recommended that are NOT in our list
+   Use Groq (Qwen) first, Gemini Flash Lite as fallback, respecting each
+   model's daily limit; if both are exhausted, mark the response pending so
+   it continues tomorrow. Temperature 0.
+3. verify.ts: the LLM may only classify brands the rule step found. Any brand
+   it invents is dropped and logged. Every other_brand must appear literally
+   in the text, or it's dropped. Store method=rule for detection and keep
+   the LLM's classification. Count and report how many LLM claims were
+   rejected.
+4. Truncated answers are analyzed but flagged, and the metrics page shows
+   how many were truncated.
+5. Triggers: `npm run radar:analyze -- --run <id>` (resumable, progress +
+   summary: analyzed, mentions found, LLM claims rejected, new brands
+   discovered, calls used vs daily limits) and an admin "Analyze run" button
+   on the run page with a progress bar.
+
+PART C — METRICS (update /lib/metrics.ts, keep functions pure + unit-tested):
+- Share of voice = AeroLeads' share of all "recommended" mentions of
+  tracked brands. Also mention rate per brand × model, average position
+  (recommended only), and the gap list (prompts where ≥2 competitors are
+  recommended but AeroLeads isn't).
+- Show sample size (n) next to every number. Flag any cell with n < 5 as
+  "low sample".
+- A toggle "Include manual samples" (default ON) and a separate view
+  comparing API models vs manual web apps. Never mix them silently.
+- The dashboard leaves "No runs yet" once a run is analyzed.
+
+PART D — INSIGHTS (/lib/insights.ts, run after analysis):
+1. Deterministic first (no AI): top gaps, which competitors win each gap,
+   discovered brands ranked by count, and domains of any links the models
+   wrote.
+2. Then ONE free-model call per top gap (max 10 calls): suggest one concrete
+   piece of content or outreach AeroLeads should do, and why it would help
+   AI models recommend it. Every insight must reference real prompt_ids and
+   response_ids; verify those IDs exist, otherwise drop the insight.
+3. Outreach targets: since we have no web search, for each gap generate 2-3
+   Google search queries an intern would use to find "best email finder"
+   listicles and directories to pitch (e.g. "best email finder tools for
+   recruiters 2026"). Label them clearly as search queries, not found sites.
+4. Show everything on /dashboard/insights, grouped by kind and priority, each
+   with a link to its evidence (prompt + answers).
+
+PART E — MY ACCURACY CHECK (/dashboard/review, admin only):
+- Shows 15 random analyzed answers (fixed sample per run, so it's
+  repeatable), each with the full answer and the extracted mentions.
+- For each mention I mark correct / wrong, and I can add a "missed" brand.
+- Compute and display: precision, recall, and classification accuracy, with
+  counts. Show this number in the report's Methodology section
+  ("Extraction checked by hand on 15 answers: X% precision, Y% recall").
+
+PART F — CHECKS
+- Unit tests: rule extraction (aliases, word boundaries, a brand inside a
+  URL), verification (an LLM-invented brand gets dropped), and metrics
+  (n and low-sample flags). Use 6 hand-made fixture answers.
+- Lint and build.
+- Then STOP and tell me to run migration 0004 and the seed. After I confirm,
+  run the analysis on my latest full run, show me the summary, the top 5
+  gaps, the discovered brands, and calls used vs limits.
+- Then webapp-testing on /dashboard, /dashboard/insights, /dashboard/review
+  and /report in Supabase mode.
+Plan first.
+```
+
+**Follow-up:** "start full run and yes do everything u mentioned above"
+
+**Summary:**
+- Full run started from the CLI (80 tasks). Groq's free plan allows qwen3.8-27b only 1,000 output tokens a minute and rejected 1,500-token requests ("Request too large"), so Qwen is now capped at 900 tokens and paced 1/min; failed Qwen tasks are retried with `npm run radar:run -- --resume <id> --retry-errors`.
+- Migration `0004_analysis.sql`: `brands` (aliases, domains, is_target), mention_type / evidence / char_index / method / brand_id on mentions, analysis_status / analyzed_at on responses, `discovered_brands` (+ per-answer links), `reviews` (correct / wrong / wrong_type / missed), `insights`, `model_calls`; RLS public read, no write policies. Seed upserts the 8 brands.
+- `lib/analysis/`: rule extraction (whole-word aliases, own-domain links ignored, evidence sentence, position), free-model classification (Groq Qwen with reasoning off, Gemini fallback, temperature 0, Zod-validated JSON with one retry, pending when both are out), verification (invented brands and other names not in the text dropped and counted), resumable `analyzeRun` with a run lease. Daily limits now count `model_calls` too (`lib/usage.ts`).
+- Metrics: share of voice = AeroLeads' share of recommended mentions; average position over recommendations; gaps = ≥2 competitors recommended and AeroLeads not; every number shows n with a "low sample" flag below 5; "Include manual samples" toggle (`?manual=0`) and an API vs manual comparison on shared prompts; truncated and pending counts stated on the dashboard.
+- Insights: deterministic cards (gaps, search queries labelled as searches, discovered brands, linked domains) plus up to 10 free-model ideas whose prompt and answer ids are verified; `/dashboard/insights` grouped by kind and priority with evidence links.
+- `/dashboard/review` (admin only): fixed 15-answer sample per run, verdicts per mention, missed brands, precision / recall / classification accuracy with counts; the report's Methodology shows the hand-check line.
+- `npm run radar:analyze`, `POST /api/runs/[id]/analyze`, an "Analyze run" button with a progress bar; `npm test` (15 tests on 6 fixture answers). Lint, tests and the mock build pass.
+
+
+## 9
+
+Prompt 6 — Final polish before deployment: public report, findings
+write-up, build log, README, weekly schedule, security check, and a full
+website test. Stay free-only and keep the black and white design system.
+Use the frontend-design skill for UI and webapp-testing for all checks.
+
+PART A — FINDINGS (my write-up, backed by live data)
+1. Draft /content/findings.md from my LATEST analyzed run: an executive
+   summary (3 sentences), the 3 most important findings, and "3 experiments
+   I'd run next week" (each with what I'd change, the metric, and how I'd
+   measure it with tagged links). Write it plainly, as a growth intern
+   reporting to a founder. No hype.
+2. NEVER type numbers into the text. Use placeholders filled from live
+   metrics at render time, e.g. {{sov.AeroLeads}}, {{sov.Apollo}},
+   {{n.responses}}, {{gaps.count}}, {{accuracy.precision}}. Define the
+   available placeholders in one typed file.
+3. scripts/check-findings.ts ("findings:check" in package.json): fails if
+   findings.md uses an unknown placeholder, or if any raw percentage or
+   number appears in the text outside a placeholder.
+4. Tell me clearly that this is a DRAFT I must rewrite in my own words.
+
+PART B — PUBLIC REPORT (/report)
+Final long-form report from real data, with ChapterRail. Chapters:
+- Summary: the run date, models, n answers, and the executive summary
+  from findings.md.
+- Share of voice: AeroLeads vs competitors, with n and low-sample flags.
+- By model: brand × model heatmap; API models vs manual web apps shown
+  separately.
+- Gaps: top gaps with the competitors that win each one, linked to the
+  actual answers as evidence.
+- New competitors: discovered brands.
+- Actions: the insights, plus the 3 experiments from findings.md.
+- Methodology: free-only design and why, the exact model list and IDs, the
+  substitutions, the Muse token exception, no web search, manual sampling
+  (which apps, how many questions, incognito), truncation count, my
+  hand-check accuracy (precision/recall with n), and an honest
+  Limitations list (API answers ≠ consumer app answers, small sample, one
+  run per prompt, model answers vary over time).
+- Built with: a short "how I built this with Claude Code" note, with links
+  to the GitHub repo and /build-log.
+Also add:
+- A clear "Data as of <run date>" line, and a "Demo data" banner only in
+  mock mode.
+- Print styles, so the report prints or saves as a clean PDF.
+- Proper metadata: title, description, Open Graph tags, and a simple
+  black and white OG image, so the link previews well when shared.
+
+PART C — BUILD LOG (/build-log)
+A page rendering PROMPTS.md: each prompt numbered, collapsible, with its
+summary. A short intro explaining it's the complete prompt history used to
+build the tool with Claude Code. Linked from the report, the landing page
+and the README.
+
+PART D — WEEKLY SCHEDULE (Vercel Cron)
+- Check Vercel's CURRENT cron limits for the free Hobby plan in their docs.
+- /api/cron/weekly (Mondays): creates a new run.
+- /api/cron/daily: continues any unfinished run, retries skipped tasks
+  (free limits reset daily), then analyzes and generates insights once a
+  run completes. Each invocation fits within the function time limit.
+- Both protected by CRON_SECRET using Vercel's Authorization: Bearer
+  header. Add CRON_SECRET to .env.example.
+- If the Hobby plan can't support this schedule, tell me and propose the
+  closest free alternative.
+
+PART E — README.md (final)
+Sections: what it is and why (one paragraph on AI-search visibility as a
+growth channel for AeroLeads), live demo link placeholder, screenshots,
+key results (using the same placeholders rendered into a static snapshot
+by a script, or written as "see live report"; no hand-typed numbers),
+how it works (a Mermaid diagram: prompts → free models → rule extraction →
+LLM classification → verification → metrics → insights), the free-only
+design and its trade-offs, tech stack, project structure, local setup step
+by step (Supabase, the 3 free API keys, migrations in order, seed, dev),
+environment variables table (names and purpose only), npm scripts,
+methodology and limitations (short, linking to /report), the build log
+link, and what I'd do next.
+Take screenshots with Playwright (landing, dashboard, run detail, insights,
+report; light and dark) and save them to /docs/screenshots for the README.
+
+PART F — SECURITY CHECK BEFORE DEPLOY
+- Scan the working tree AND the full git history for secrets (API keys,
+  Supabase keys, ADMIN_SECRET). Report anything found. Don't rewrite git
+  history without asking me.
+- Confirm .env.local is git-ignored and no secret is used in client code
+  (check that "server-only" imports protect every server-side module).
+- Confirm every write route and server action rejects requests without the
+  admin cookie, and the cron routes reject requests without CRON_SECRET.
+- Confirm the admin cookie is httpOnly, secure in production, and sameSite.
+
+PART G — FULL WEBSITE CHECK
+1. Production build: npm run build && npm start, test against that, not
+   the dev server.
+2. With webapp-testing, visit EVERY route (/, /dashboard and all
+   subpages, a run detail page, /dashboard/review, /admin, /report,
+   /build-log, and a 404 page) at 1440px and 390px, in light and dark mode.
+   Check for: console errors, failed network requests, broken links,
+   layout overflow, unreadable text, missing empty/loading states, and
+   ChapterRail working on / and /report at desktop width.
+3. Test as a visitor (no admin cookie): everything readable, every write
+   control disabled or rejected.
+4. Test DATA_SOURCE=mock still works.
+5. Run lint, unit tests, findings:check, and the build.
+6. Fix what you find, then give me a final checklist table: each route,
+   each check, pass/fail. Plus the exact list of environment variables I
+   must add in Vercel, and anything I must do manually before deploying.
+Plan first.
+
+Follow-up answers:
+
+Answers:
+1. Schedule: GitHub Actions only, skip the Vercel cron jobs. A weekly
+   workflow that runs the CLI end to end: create run → process → analyze →
+   insights. Use repository secrets for all keys, and add a manual "Run
+   workflow" trigger too. Document the required secrets in the README.
+2. Manual-sampling wording: confirmed (ChatGPT, Claude and DeepSeek free web
+   apps, the same 10 prompts in each, logged out or incognito). I'll add
+   them to the OFFICIAL run, not the current one.
+3. Nemotron: yes, 2,500 tokens. Also fix Qwen: 13 of 20 truncated is too
+   many. If Groq lets you disable or reduce Qwen's reasoning, do that;
+   otherwise raise its cap as far as the free limits allow. Same goal for
+   every model: truncation as close to zero as possible.
+
+Then finish everything in this order, without waiting for me unless a step
+needs me:
+1. Let the current analysis finish. Mark this run as a "Pilot (before token
+   fixes)" and exclude pilot runs from headline metrics by default (add an
+   is_pilot flag; new migration if needed — tell me to run it).
+2. Finish Prompt 4+5: report the summary, top 5 gaps, discovered brands,
+   and calls used vs limits for the pilot. Commit and push.
+3. Apply the token fixes, then build all of Prompt 6 (A–G), with GitHub
+   Actions in place of Part D.
+4. Dry run with the new settings: show me the summary table and truncation
+   per model.
+5. Start the OFFICIAL full run. Respect every free daily limit; if a limit
+   is hit, stop cleanly, tell me the exact resume command and when the
+   limits reset, and continue when I say so.
+6. When the run is created, STOP briefly and tell me its run ID, so I can
+   add my 30 manual answers to it while it runs.
+7. After the run completes and my manual answers are in: analyze, generate
+   insights, regenerate the findings draft and README results, take the
+   screenshots, and run the full website check from Part G against the
+   official run.
+8. Final message: the pass/fail table, the official run's key numbers
+   (truncation per model, LLM claims rejected, gaps, discovered brands),
+   the exact GitHub secrets and Vercel environment variables I need, and
+   any manual steps left before deploying.
+Commit and push after each completed step.
+
+**Summary (in progress; updated as steps finish):**
+- Pilot: the first full run (b20f41a6) is marked "Pilot (before token fixes)" via migration 0005 (`runs.is_pilot`, `label`) and excluded from headline metrics and trends once an official run exists. Analyzed: 80/80 answers, 305 mentions, 0 LLM claims rejected, 140 untracked tools, 19 gaps; 8 free-model insight ideas kept, 2 dropped.
+- Token fixes: Nemotron 2,500 tokens, Muse Ember 3,500 (low reasoning; it used up to 2,487 of 2,500), default 2,000, Qwen on Groq 950 with reasoning off and up to 2 automatic continuations (Groq's free 1,000 output tokens/min limit rules out a bigger cap). `responses.continuations` records them.
+- Prompt 6: findings placeholders (`lib/findings/`, `content/findings.md`, `npm run findings:check`); /report rebuilt with Summary, Share of voice, By model (API and manual apart), Gaps (linked to answers), New competitors, Actions, Methodology (free-only design, model ids and caps, manual sampling, truncation count, hand-check, limitations) and Built with; "Data as of" line, demo banner, print styles, Open Graph metadata and a black-and-white OG image; /build-log renders this file; README rewritten with a Mermaid diagram and `npm run readme:results`; weekly GitHub Actions workflow (`scripts/weekly.ts`, manual trigger) instead of Vercel cron.
+- Security: no secrets in the tree or git history; .env.local ignored; server modules guarded by server-only; admin cookie httpOnly, secure, sameSite strict.
+- Lint, 20 tests, findings:check and the build pass.

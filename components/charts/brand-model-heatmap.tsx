@@ -1,3 +1,4 @@
+import { SampleSize } from "@/components/shared/sample-size";
 import { modelName } from "@/lib/format";
 import type { BrandModelMatrix } from "@/lib/data";
 import { BRANDS, OWN_BRAND } from "@/lib/types";
@@ -26,7 +27,8 @@ export function BrandModelHeatmap({ data }: { data: BrandModelMatrix }) {
             </th>
             {data.models.map((m) => (
               <th key={m.id} scope="col" className="pb-2 text-left align-bottom text-xs font-normal text-muted-foreground">
-                {modelName(m)}
+                <span className="block">{modelName(m)}</span>
+                <SampleSize n={lookup.get(`${OWN_BRAND}|${m.id}`)?.total ?? 0} unit="answers" className="mt-1" />
               </th>
             ))}
           </tr>

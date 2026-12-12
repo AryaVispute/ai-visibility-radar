@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { formatDate, modelName } from "@/lib/format";
 import type { Model, Run } from "@/lib/types";
@@ -16,21 +17,43 @@ interface FiltersProps {
   models: Model[];
   selectedRunId: string;
   selectedModelId: string | null;
+  /** The run shown without ?run= (latest non-pilot). */
+  defaultRunId?: string;
   /** Hide the model selector on views that always show every model. */
   showModel?: boolean;
+  /** Manual samples (pasted from free web apps) are counted. */
+  includeManual?: boolean;
+  /** The run has manual samples; without them the toggle is disabled. */
+  hasManual?: boolean;
+  showManual?: boolean;
 }
 
 /** Run + model selectors. State lives in the URL so views are shareable. */
-export function Filters({ basePath, runs, models, selectedRunId, selectedModelId, showModel = true }: FiltersProps) {
+export function Filters({
+  basePath,
+  runs,
+  models,
+  selectedRunId,
+  selectedModelId,
+  defaultRunId,
+  showModel = true,
+  includeManual = true,
+  hasManual = false,
+  showManual = true,
+}: FiltersProps) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 
-  function update(next: { run?: string; model?: string | null }) {
+  function update(next: { run?: string; model?: string | null; manual?: boolean }) {
     const params = new URLSearchParams();
     const run = next.run ?? selectedRunId;
-    const model = next.model === undefined ? selectedModelId : next.model;
-    if (run !== runs[0]?.id) params.set("run", run);
+    const manual = next.manual ?? includeManual;
+    let model = next.model === undefined ? selectedModelId : next.model;
+    // Turning manual samples off also clears a manual model filter.
+    if (!manual && models.find((m) => m.id === model)?.provider === "manual") model = null;
+    if (run !== (defaultRunId ?? runs[0]?.id)) params.set("run", run);
     if (model) params.set("model", model);
+    if (!manual) params.set("manual", "0");
     const qs = params.toString();
     startTransition(() => router.push(qs ? `${basePath}?${qs}` : basePath, { scroll: false }));
   }
@@ -47,7 +70,7 @@ export function Filters({ basePath, runs, models, selectedRunId, selectedModelId
             {runs.map((r, i) => (
               <SelectItem key={r.id} value={r.id}>
                 {formatDate(r.startedAt)}
-                {i === 0 ? " (latest)" : ""}
+                {r.isPilot ? ` (${r.label ?? "pilot"})` : i === 0 ? " (latest)" : ""}
               </SelectItem>
             ))}
           </SelectContent>
@@ -69,6 +92,14 @@ export function Filters({ basePath, runs, models, selectedRunId, selectedModelId
               ))}
             </SelectContent>
           </Select>
+        </div>
+      ) : null}
+      {showManual ? (
+        <div className="flex h-9 items-center gap-2" title={hasManual ? undefined : "This run has no manual samples"}>
+          <Switch id="filter-manual" checked={includeManual} disabled={!hasManual} onCheckedChange={(manual) => update({ manual })} />
+          <Label htmlFor="filter-manual" className="text-sm font-normal">
+            Include manual samples
+          </Label>
         </div>
       ) : null}
     </div>

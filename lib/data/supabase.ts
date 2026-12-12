@@ -12,18 +12,24 @@ import {
   COLUMNS,
   fromPromptInput,
   fromResponseInput,
+  toDiscoveredBrand,
+  toInsight,
   toMention,
   toModel,
+  toReview,
   toPrompt,
   toResponse,
   toRun,
+  type DiscoveredBrandRow,
+  type InsightRow,
   type MentionRow,
+  type ReviewRow,
   type ModelRow,
   type PromptRow,
   type ResponseRow,
   type RunRow,
 } from "../supabase/mappers";
-import type { Mention, Model, Prompt, Response, Run } from "../types";
+import type { DiscoveredBrand, Insight, Mention, Model, Prompt, Response, Review, Run } from "../types";
 import { DuplicateManualResponseError, DuplicatePromptError, type DataSource, type ManualResponseInput, type PromptInput } from "./types";
 import {
   buildBrandModelMatrix,
@@ -31,7 +37,10 @@ import {
   buildFilterOptions,
   buildGapList,
   buildInsights,
+  buildReview,
+  buildReviewSummary,
   buildRunDetail,
+  buildSourceComparison,
   buildRuns,
   buildShareOfVoice,
   buildTrend,
@@ -70,6 +79,9 @@ interface RawData {
   runs: Run[];
   responses: Response[];
   mentions: Mention[];
+  discovered: DiscoveredBrand[];
+  insights: Insight[];
+  reviews: Review[];
 }
 
 /**
@@ -80,14 +92,25 @@ async function loadRaw(): Promise<RawData> {
   "use cache";
   cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
   cacheTag(DATA_TAG);
+  return fetchRaw();
+}
 
-  const [promptRows, modelRows, runRows, responseRows, mentionRows] = await Promise.all([
+/** All rows, uncached. Scripts outside Next.js (README results) use this through freshSnapshot(). */
+async function fetchRaw(): Promise<RawData> {
+
+  const [promptRows, modelRows, runRows, responseRows, mentionRows, discoveredRows, discoveredLinks, insightRows, reviewRows] = await Promise.all([
     selectAll<PromptRow>("prompts", COLUMNS.prompts, "created_at"),
     selectAll<ModelRow>("models", COLUMNS.models, "created_at"),
     selectAll<RunRow>("runs", COLUMNS.runs, "started_at"),
     selectAll<ResponseRow>("responses", COLUMNS.responses, "created_at"),
     selectAll<MentionRow>("mentions", COLUMNS.mentions, "id"),
+    selectAll<DiscoveredBrandRow>("discovered_brands", COLUMNS.discovered, "name"),
+    selectAll<{ discovered_brand_id: string; response_id: string }>("discovered_brand_mentions", COLUMNS.discoveredMentions, "id"),
+    selectAll<InsightRow>("insights", COLUMNS.insights, "created_at"),
+    selectAll<ReviewRow>("reviews", COLUMNS.reviews, "created_at"),
   ]);
+  const linksByBrand = new Map<string, string[]>();
+  for (const l of discoveredLinks) linksByBrand.set(l.discovered_brand_id, [...(linksByBrand.get(l.discovered_brand_id) ?? []), l.response_id]);
 
   return {
     prompts: promptRows.map(toPrompt),
@@ -95,7 +118,15 @@ async function loadRaw(): Promise<RawData> {
     runs: runRows.map(toRun),
     responses: responseRows.map(toResponse).filter((r): r is Response => r !== null),
     mentions: mentionRows.map(toMention).filter((m): m is Mention => m !== null),
+    discovered: discoveredRows.map((row) => toDiscoveredBrand(row, linksByBrand.get(row.id) ?? [])),
+    insights: insightRows.map(toInsight).filter((i): i is Insight => i !== null),
+    reviews: reviewRows.map(toReview).filter((r): r is Review => r !== null),
   };
+}
+
+/** A snapshot read straight from Supabase, for scripts that run outside Next.js. */
+export async function freshSnapshot(): Promise<IndexedSnapshot> {
+  return indexSnapshot({ ...(await fetchRaw()), sourceMeta: classifyUrl });
 }
 
 async function snapshot(): Promise<IndexedSnapshot> {
@@ -141,6 +172,15 @@ export const supabaseSource: DataSource = {
   },
   async getInsights(filter = {}) {
     return buildInsights(await snapshot(), filter);
+  },
+  async getSourceComparison(filter = {}) {
+    return buildSourceComparison(await snapshot(), filter);
+  },
+  async getReview(runId) {
+    return buildReview(await snapshot(), runId && UUID.test(runId) ? runId : undefined);
+  },
+  async getReviewSummary() {
+    return buildReviewSummary(await snapshot());
   },
 
   async createPrompt(input: PromptInput) {
@@ -191,5 +231,35 @@ export const supabaseSource: DataSource = {
       if (isDuplicate(error)) throw new DuplicateManualResponseError();
       fail("save the answer", error);
     }
+  },
+
+  async saveReview(input) {
+    if (!UUID.test(input.responseId)) throw new Error("Unknown answer.");
+    const db = getServerClient();
+    if (input.verdict === "missed") {
+      const found = await db.from("mentions").select("id").eq("response_id", input.responseId).eq("brand", input.brand).maybeSingle();
+      if (found.error) fail("check the mentions", found.error);
+      if (found.data) throw new Error(`${input.brand} was already extracted from this answer. Mark that mention instead.`);
+      const { error } = await db.from("reviews").insert({ response_id: input.responseId, mention_id: null, brand: input.brand, verdict: "missed" });
+      if (error && !isDuplicate(error)) fail("save the review", error);
+      return;
+    }
+    if (!UUID.test(input.mentionId)) throw new Error("Unknown mention.");
+    const mention = await db.from("mentions").select("id, brand").eq("id", input.mentionId).eq("response_id", input.responseId).maybeSingle();
+    if (mention.error) fail("check the mention", mention.error);
+    if (!mention.data) throw new Error("This mention no longer exists. Reload the page.");
+    // One verdict per mention: replace any earlier one.
+    const del = await db.from("reviews").delete().eq("mention_id", input.mentionId);
+    if (del.error) fail("replace the review", del.error);
+    const { error } = await db
+      .from("reviews")
+      .insert({ response_id: input.responseId, mention_id: input.mentionId, brand: (mention.data as { brand: string }).brand, verdict: input.verdict });
+    if (error) fail("save the review", error);
+  },
+  async deleteReview(id) {
+    if (!UUID.test(id)) return false;
+    const { data, error } = await getServerClient().from("reviews").delete().eq("id", id).select("id");
+    if (error) fail("delete the review", error);
+    return (data ?? []).length > 0;
   },
 };

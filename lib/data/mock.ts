@@ -12,7 +12,10 @@ import {
   buildFilterOptions,
   buildGapList,
   buildInsights,
+  buildReview,
+  buildReviewSummary,
   buildRunDetail,
+  buildSourceComparison,
   buildRuns,
   buildShareOfVoice,
   buildTrend,
@@ -28,7 +31,8 @@ function sourceMeta(url: string): SourceMeta {
 }
 
 // Mentions and responses never change in mock mode, so index them once.
-const base = indexSnapshot({ prompts, models: MODELS, runs: RUNS, responses: RESPONSES, mentions: MENTIONS, sourceMeta });
+// No discovered brands, stored insights or hand reviews in the demo; insight cards are computed.
+const base = indexSnapshot({ prompts, models: MODELS, runs: RUNS, responses: RESPONSES, mentions: MENTIONS, discovered: [], insights: [], reviews: [], sourceMeta });
 
 function snapshot(): IndexedSnapshot {
   return { ...base, prompts };
@@ -72,6 +76,15 @@ export const mockSource: DataSource = {
   async getInsights(filter = {}) {
     return buildInsights(snapshot(), filter);
   },
+  async getSourceComparison(filter = {}) {
+    return buildSourceComparison(snapshot(), filter);
+  },
+  async getReview(runId) {
+    return buildReview(snapshot(), runId);
+  },
+  async getReviewSummary() {
+    return buildReviewSummary(snapshot());
+  },
 
   async createPrompt(input: PromptInput) {
     assertUnique(input.text);
@@ -101,5 +114,11 @@ export const mockSource: DataSource = {
   },
   async addManualResponse() {
     throw new Error("Manual answers are saved to Supabase. Set DATA_SOURCE=supabase.");
+  },
+  async saveReview() {
+    throw new Error("Reviews are saved to Supabase. Set DATA_SOURCE=supabase.");
+  },
+  async deleteReview() {
+    throw new Error("Reviews are saved to Supabase. Set DATA_SOURCE=supabase.");
   },
 };

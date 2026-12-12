@@ -196,3 +196,56 @@ html:has(.chapter-page)::-webkit-scrollbar {
     scroll-behavior: auto !important;
   }
 }
+
+/* Print / save as PDF: black on white, no navigation, no fixed chrome, sensible breaks. */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+  :root,
+  .dark {
+    --background: #ffffff;
+    --foreground: #000000;
+    --muted-foreground: #404040;
+    --border: #d4d4d4;
+    --hover: transparent;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .chapter-page {
+    padding-right: 0 !important;
+  }
+  footer nav,
+  button,
+  [role="tooltip"] {
+    display: none !important;
+  }
+  section[data-chapter] {
+    padding-top: 0.5rem !important;
+    padding-bottom: 1.5rem !important;
+    break-inside: auto;
+  }
+  h1,
+  h2,
+  h3,
+  figcaption {
+    break-after: avoid;
+  }
+  figure,
+  table,
+  tr,
+  li,
+  dl > div {
+    break-inside: avoid;
+  }
+  a {
+    text-decoration: underline;
+  }
+  /* Closed <details> print open so nothing is lost on paper. */
+  details > *:not(summary) {
+    display: block !important;
+  }
+}

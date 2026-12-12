@@ -52,4 +52,17 @@ export interface AskModel {
 export interface AskOptions {
   maxOutputTokens: number;
   reasoningEffort: ReasoningEffort | null;
+  /** Omitted for answers (provider default); 0 for analysis. */
+  temperature?: number;
+  /** Ask for a JSON object where the provider supports it (Gemini). */
+  json?: boolean;
+  /** Turn reasoning off where the provider allows it (Groq: reasoning_effort "none"). */
+  noReasoning?: boolean;
+  /** Turns after the question, e.g. a cut-off answer and "continue" (answer continuations). */
+  priorTurns?: ChatTurn[];
+}
+
+export interface ChatTurn {
+  role: "assistant" | "user";
+  content: string;
 }

@@ -1,6 +1,6 @@
 /** Zod schemas for every write. Server actions parse input with these. */
 import { z } from "zod";
-import { PROMPT_CATEGORIES } from "./types";
+import { BRANDS, PROMPT_CATEGORIES } from "./types";
 
 export const PROMPT_MIN = 12;
 export const PROMPT_MAX = 500;
@@ -25,6 +25,23 @@ export const adminLoginSchema = z.object({
 export function firstIssue(error: z.ZodError): string {
   return error.issues[0]?.message ?? "Check the form and try again.";
 }
+
+/* Reviews */
+
+/** A verdict on an extracted mention, or a tracked brand the extraction missed. */
+export const reviewInputSchema = z.discriminatedUnion("verdict", [
+  z.object({
+    verdict: z.enum(["correct", "wrong", "wrong_type"]),
+    responseId: z.string().trim().min(1).max(64),
+    mentionId: z.string().trim().min(1).max(64),
+  }),
+  z.object({
+    verdict: z.literal("missed"),
+    responseId: z.string().trim().min(1).max(64),
+    brand: z.enum(BRANDS, { message: "Choose a tracked brand." }),
+  }),
+]);
+export type ReviewInput = z.infer<typeof reviewInputSchema>;
 
 /* Runs */
 

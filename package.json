@@ -8,7 +8,12 @@
     "start": "next start",
     "lint": "eslint",
     "db:seed": "npx -y tsx --env-file=.env.local scripts/seed.ts",
-    "radar:run": "NODE_OPTIONS=--conditions=react-server npx -y tsx --env-file=.env.local scripts/run.ts"
+    "radar:run": "NODE_OPTIONS=--conditions=react-server npx -y tsx --env-file=.env.local scripts/run.ts",
+    "radar:analyze": "NODE_OPTIONS=--conditions=react-server npx -y tsx --env-file=.env.local scripts/analyze.ts",
+    "test": "NODE_OPTIONS=--conditions=react-server npx -y tsx --test tests/*.test.ts",
+    "radar:weekly": "NODE_OPTIONS=--conditions=react-server npx -y tsx --env-file-if-exists=.env.local scripts/weekly.ts",
+    "findings:check": "npx -y tsx scripts/check-findings.ts",
+    "readme:results": "NODE_OPTIONS=--conditions=react-server npx -y tsx --env-file=.env.local scripts/readme-results.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

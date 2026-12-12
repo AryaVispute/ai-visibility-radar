@@ -37,7 +37,8 @@ export const PROVIDERS = ["openrouter", "google", "groq", "manual"] as const;
 /** Who serves a model. "manual" answers are pasted from free web apps, never called. */
 export type Provider = (typeof PROVIDERS)[number];
 
-export const REASONING_EFFORTS = ["low", "medium", "high"] as const;
+/** "none" turns reasoning off where the provider allows it (Groq Qwen). */
+export const REASONING_EFFORTS = ["none", "low", "medium", "high"] as const;
 export type ReasoningEffort = (typeof REASONING_EFFORTS)[number];
 
 export interface Model {
@@ -55,6 +56,8 @@ export interface Model {
   maxOutputTokens: number | null;
   /** Reasoning effort sent to the provider; null sends none. */
   reasoningEffort: ReasoningEffort | null;
+  /** "Continue" requests sent when an answer stops at the cap (each counts toward dailyLimit). */
+  maxContinuations: number;
   /** Inactive models are kept for history but skipped in new runs. */
   active: boolean;
 }
@@ -79,6 +82,10 @@ export interface Run {
   doneTasks: number;
   /** A 2 x 2 test run, left out of dashboard metrics. */
   isDryRun: boolean;
+  /** Kept and browsable, but left out of headline metrics and trends by default. */
+  isPilot: boolean;
+  /** Optional short name, e.g. "Pilot (before token fixes)". */
+  label: string | null;
   promptIds: string[];
   modelIds: string[];
 }
@@ -109,9 +116,25 @@ export interface Response {
   tokensOut: number | null;
   /** Stopped at the output-token cap; late-listed brands may be missing. */
   truncated: boolean;
+  /** "Continue" requests joined into this answer. */
+  continuations: number;
+  /** Mentions are extracted once this is "done". */
+  analysisStatus: AnalysisStatus;
+  /** ISO 8601 timestamp, null until analyzed. */
+  analyzedAt: string | null;
   /** ISO 8601 timestamp. */
   createdAt: string;
 }
+
+export const ANALYSIS_STATUSES = ["pending", "done", "error"] as const;
+export type AnalysisStatus = (typeof ANALYSIS_STATUSES)[number];
+
+export const MENTION_TYPES = ["recommended", "mentioned", "warned_against"] as const;
+/** recommended: suggested as a tool to use. mentioned: named only. warned_against: named as one to avoid. */
+export type MentionType = (typeof MENTION_TYPES)[number];
+
+export const DETECTION_METHODS = ["rule", "llm"] as const;
+export type DetectionMethod = (typeof DETECTION_METHODS)[number];
 
 export const SENTIMENTS = ["positive", "neutral", "negative"] as const;
 export type Sentiment = (typeof SENTIMENTS)[number];
@@ -123,12 +146,72 @@ export interface Mention {
   /** 1-based rank of the brand within the answer's recommendations. */
   position: number;
   sentiment: Sentiment;
-  /** True when the mention was confirmed by a second extraction pass. */
+  mentionType: MentionType;
+  /** Sentence where the brand first appears. */
+  evidence: string | null;
+  /** Offset of the first occurrence in the answer text. */
+  charIndex: number | null;
+  /** How the brand was detected (always "rule" for live data). */
+  method: DetectionMethod;
+  /** True when the free model's classification passed verification. */
   verified: boolean;
+}
+
+/** A tool the models recommended that we don't track. */
+export interface DiscoveredBrand {
+  id: string;
+  name: string;
+  firstSeenResponseId: string | null;
+  /** Answers that named it. */
+  count: number;
+  /** Answers that named it, for evidence links. */
+  responseIds: string[];
+}
+
+export const REVIEW_VERDICTS = ["correct", "wrong", "wrong_type", "missed"] as const;
+/** correct: right brand and type. wrong_type: real mention, wrong type. wrong: not a mention. missed: not found. */
+export type ReviewVerdict = (typeof REVIEW_VERDICTS)[number];
+
+export interface Review {
+  id: string;
+  responseId: string;
+  mentionId: string | null;
+  /** Set for "missed" verdicts. */
+  brand: Brand | null;
+  verdict: ReviewVerdict;
+  note: string | null;
+  createdAt: string;
+}
+
+export const INSIGHT_KINDS = ["gap_action", "content_idea", "outreach_target", "new_competitor"] as const;
+export type InsightKind = (typeof INSIGHT_KINDS)[number];
+
+export interface InsightEvidence {
+  promptIds: string[];
+  responseIds: string[];
+  urls: string[];
+  /** Google searches to try (outreach_target only); not sites that were found. */
+  queries: string[];
+}
+
+export interface Insight {
+  id: string;
+  runId: string;
+  kind: InsightKind;
+  title: string;
+  body: string;
+  /** 1 is most urgent. */
+  priority: number;
+  evidence: InsightEvidence;
+  /** rule: computed from data. llm: suggested by a free model, ids verified. */
+  source: "rule" | "llm";
+  createdAt: string;
 }
 
 /** Filters accepted by the data layer. */
 export interface DataFilter {
   runId?: string;
   modelId?: string;
+  /** Include answers pasted from free web apps. Default true. */
+  includeManual?: boolean;
 }

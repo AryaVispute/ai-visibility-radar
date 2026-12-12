@@ -25,9 +25,14 @@ export async function askGemini(apiModelId: string, question: string, options: A
     `${BASE}/${encodeURIComponent(apiModelId)}:generateContent`,
     { "x-goog-api-key": requireEnv("GEMINI_API_KEY") },
     {
-      contents: [{ role: "user", parts: [{ text: question }] }],
+      contents: [
+        { role: "user", parts: [{ text: question }] },
+        ...(options.priorTurns ?? []).map((t) => ({ role: t.role === "assistant" ? "model" : "user", parts: [{ text: t.content }] })),
+      ],
       generationConfig: {
         maxOutputTokens: options.maxOutputTokens,
+        ...(options.temperature !== undefined ? { temperature: options.temperature } : {}),
+        ...(options.json ? { responseMimeType: "application/json" } : {}),
         ...(options.reasoningEffort ? { thinkingConfig: { thinkingLevel: options.reasoningEffort } } : {}),
       },
     },

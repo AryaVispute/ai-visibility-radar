@@ -6,6 +6,7 @@ import { ManualResponseDialog } from "@/components/dashboard/manual-response-dia
 import { PageHeader } from "@/components/dashboard/page-header";
 import { PromptPicker } from "@/components/dashboard/prompt-picker";
 import { PendingCard, ResponseCard } from "@/components/dashboard/response-card";
+import { AnalyzeRun } from "@/components/dashboard/analyze-run";
 import { RunActions } from "@/components/dashboard/run-actions";
 import { CategoryTag } from "@/components/shared/category-tag";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -48,7 +49,8 @@ export default async function RunDetailPage({ params, searchParams }: PageProps<
     { label: "Errors", value: String(run.errorCount) },
     { label: "Skipped", value: String(run.skippedCount) },
     { label: "Manual answers", value: String(run.manualCount) },
-    run.analyzed ? { label: "AeroLeads share", value: pct(run.ownShare ?? 0) } : { label: "Mentions", value: "Not analyzed" },
+    { label: "Analyzed", value: run.analysisDone + run.analysisPending > 0 ? `${run.analysisDone}/${run.analysisDone + run.analysisPending}` : "Not analyzed" },
+    run.analyzed && run.ownShare !== null ? { label: "AeroLeads share", value: pct(run.ownShare) } : { label: "AeroLeads share", value: "Not analyzed" },
     { label: "Duration", value: formatDuration(run.startedAt, run.finishedAt) },
     { label: "Cost", value: formatUsd(run.costEstimate) },
   ];
@@ -77,10 +79,13 @@ export default async function RunDetailPage({ params, searchParams }: PageProps<
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
         <StatusLabel status={run.status} />
         {run.isDryRun ? <span className="rounded-sm border px-1.5 py-0.5 text-xs">Dry run, left out of dashboard metrics</span> : null}
+        {run.isPilot ? (
+          <span className="rounded-sm border border-dashed border-foreground px-1.5 py-0.5 text-xs">{run.label ?? "Pilot run"}, left out of headline metrics</span>
+        ) : null}
         {run.error ? <span className="font-medium">Stopped: {run.error}</span> : null}
       </div>
 
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-3 xl:grid-cols-9">
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-5 xl:grid-cols-10">
         {facts.map((f) => (
           <div key={f.label} className="bg-background p-4">
             <dt className="text-xs text-muted-foreground">{f.label}</dt>
@@ -90,6 +95,15 @@ export default async function RunDetailPage({ params, searchParams }: PageProps<
       </dl>
 
       <RunActions runId={run.id} blocker={blocker} remaining={remaining} skipped={run.skippedCount} stopped={!!run.error} />
+      <AnalyzeRun
+        runId={run.id}
+        blocker={blocker}
+        total={run.analysisDone + run.analysisPending}
+        done={run.analysisDone}
+        pending={run.analysisPending}
+        insightCount={run.insightCount}
+        collecting={run.status === "running" && remaining > 0}
+      />
 
       {!selected ? (
         <EmptyState title="No answers yet" description="This run hasn't asked any prompts. Continue the run to start collecting answers." />
