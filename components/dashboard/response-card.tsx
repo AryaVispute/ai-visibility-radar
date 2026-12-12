@@ -1,87 +1,164 @@
-import { Globe } from "lucide-react";
+import { CircleAlert, CircleDashed, Globe } from "lucide-react";
 import { HighlightedResponse } from "@/components/shared/highlighted-response";
+import { ManualTag } from "@/components/shared/manual-tag";
 import { VerifiedBadge } from "@/components/shared/verified-badge";
 import type { ResponseDetail } from "@/lib/data";
-import { capitalize, formatMs } from "@/lib/format";
+import { capitalize, formatMs, formatTokens, providerName } from "@/lib/format";
 import { domainOf } from "@/lib/metrics";
 import { OWN_BRAND, type Model } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-/** One model's answer to one prompt, with extracted mentions and citations. */
-export function ResponseCard({ response, model }: { response: ResponseDetail; model: Model }) {
+interface ResponseCardProps {
+  response: ResponseDetail;
+  model: Model;
+  /** Brand mentions have been extracted for this run. */
+  analyzed: boolean;
+}
+
+function Verdict({ response, analyzed }: Omit<ResponseCardProps, "model">) {
+  if (response.status === "error") {
+    return (
+      <p className="inline-flex items-center gap-1.5 text-sm font-semibold">
+        <CircleAlert aria-hidden className="size-4" /> Error
+      </p>
+    );
+  }
+  if (response.status === "skipped") {
+    return (
+      <p className="inline-flex items-center gap-1.5 text-sm font-semibold">
+        <CircleDashed aria-hidden className="size-4" /> Skipped
+      </p>
+    );
+  }
+  if (!analyzed) return <p className="text-sm text-muted-foreground">Not analyzed yet</p>;
   const own = response.mentions.find((m) => m.brand === OWN_BRAND);
   return (
-    <article className="rounded-lg border" aria-labelledby={`${response.id}-model`}>
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h3 id={`${response.id}-model`} className="font-semibold">{model.displayName}</h3>
-          {model.hasWebSearch ? (
-            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-              <Globe aria-hidden className="size-3" /> Web search
-            </span>
+    <p className={cn("text-sm", own ? "font-semibold" : "text-muted-foreground")}>
+      {own ? (
+        <>
+          AeroLeads at <span className="num">#{own.position}</span>
+        </>
+      ) : (
+        "AeroLeads not mentioned"
+      )}
+    </p>
+  );
+}
+
+function Mentions({ response, model, analyzed }: ResponseCardProps) {
+  if (!analyzed) {
+    return <p className="text-muted-foreground">Not analyzed yet. Brand mentions are extracted in the next step.</p>;
+  }
+  if (response.mentions.length === 0) return <p className="text-muted-foreground">No tracked brands named.</p>;
+  return (
+    <table className="w-full">
+      <caption className="sr-only">Brands mentioned by {model.displayName}</caption>
+      <thead className="sr-only">
+        <tr>
+          <th scope="col">Position</th>
+          <th scope="col">Brand</th>
+          <th scope="col">Sentiment</th>
+          <th scope="col">Verification</th>
+        </tr>
+      </thead>
+      <tbody className="divide-y">
+        {response.mentions.map((m) => (
+          <tr key={m.id} className={m.brand === OWN_BRAND ? "font-semibold" : undefined}>
+            <td className="num w-7 py-1.5 text-muted-foreground">{m.position}</td>
+            <td className="py-1.5">{m.brand}</td>
+            <td className="py-1.5 text-xs text-muted-foreground">{capitalize(m.sentiment)}</td>
+            <td className="py-1.5 text-right">
+              <VerifiedBadge verified={m.verified} />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function CitedSources({ response, model }: Pick<ResponseCardProps, "response" | "model">) {
+  if (response.citedUrls.length === 0) {
+    const why = response.source === "manual" ? "None pasted with this answer." : model.hasWebSearch ? "None." : "None. No web search was used; links appear only if the model wrote them.";
+    return <p className="text-muted-foreground">{why}</p>;
+  }
+  return (
+    <ul className="space-y-1.5">
+      {response.citedUrls.map((url) => {
+        const path = new URL(url).pathname;
+        return (
+          <li key={url} className="truncate">
+            <a href={url} target="_blank" rel="noreferrer" className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground" title={url}>
+              {domainOf(url)}
+              <span className="text-muted-foreground">{path === "/" ? "" : path}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** One model's outcome for one prompt: the answer with mentions and citations, or why there is none. */
+export function ResponseCard({ response, model, analyzed }: ResponseCardProps) {
+  const manual = response.source === "manual";
+  const tokens = formatTokens(response.tokensIn, response.tokensOut);
+  const headingId = `${response.id}-model`;
+  return (
+    <article className={cn("rounded-lg border", response.status === "skipped" && "border-dashed")} aria-labelledby={headingId}>
+      <header className="flex flex-wrap items-start justify-between gap-3 border-b px-5 py-3">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h3 id={headingId} className="font-semibold">
+              {model.displayName}
+            </h3>
+            {manual ? <ManualTag /> : <span className="text-xs text-muted-foreground">{providerName(model.provider)}</span>}
+            {model.hasWebSearch ? (
+              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                <Globe aria-hidden className="size-3" /> Web search
+              </span>
+            ) : null}
+          </div>
+          {response.status === "ok" && !manual ? (
+            <p className="num flex flex-wrap gap-x-4 text-xs text-muted-foreground">
+              {response.latencyMs !== null ? <span>{formatMs(response.latencyMs)}</span> : null}
+              {tokens ? <span>{tokens} tokens</span> : null}
+            </p>
           ) : null}
-          <span className="num text-xs text-muted-foreground">{formatMs(response.latencyMs)}</span>
         </div>
-        <p className={cn("text-sm", own ? "font-semibold" : "text-muted-foreground")}>
-          {own ? (
-            <>
-              AeroLeads at <span className="num">#{own.position}</span>
-            </>
-          ) : (
-            "AeroLeads not mentioned"
-          )}
-        </p>
+        <Verdict response={response} analyzed={analyzed} />
       </header>
 
-      <div className="grid gap-6 p-5 xl:grid-cols-[minmax(0,1fr)_17rem]">
-        <HighlightedResponse text={response.rawText} className="max-w-[70ch]" />
-
-        <div className="space-y-5 text-sm">
-          <div>
-            <h4 className="mb-2 text-xs text-muted-foreground">Extracted mentions</h4>
-            <table className="w-full">
-              <caption className="sr-only">Brands mentioned by {model.displayName}</caption>
-              <thead className="sr-only">
-                <tr>
-                  <th scope="col">Position</th>
-                  <th scope="col">Brand</th>
-                  <th scope="col">Sentiment</th>
-                  <th scope="col">Verification</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y">
-                {response.mentions.map((m) => (
-                  <tr key={m.id} className={m.brand === OWN_BRAND ? "font-semibold" : undefined}>
-                    <td className="num w-7 py-1.5 text-muted-foreground">{m.position}</td>
-                    <td className="py-1.5">{m.brand}</td>
-                    <td className="py-1.5 text-xs text-muted-foreground">{capitalize(m.sentiment)}</td>
-                    <td className="py-1.5 text-right">
-                      <VerifiedBadge verified={m.verified} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div>
-            <h4 className="mb-2 text-xs text-muted-foreground">Cited sources</h4>
-            {response.citedUrls.length === 0 ? (
-              <p className="text-muted-foreground">None. This model answered without web search.</p>
-            ) : (
-              <ul className="space-y-1.5">
-                {response.citedUrls.map((url) => (
-                  <li key={url} className="truncate">
-                    <a href={url} target="_blank" rel="noreferrer" className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground" title={url}>
-                      {domainOf(url)}
-                      <span className="text-muted-foreground">{new URL(url).pathname === "/" ? "" : new URL(url).pathname}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
+      {response.status === "ok" ? (
+        <div className="grid gap-6 p-5 xl:grid-cols-[minmax(0,1fr)_17rem]">
+          <HighlightedResponse text={response.rawText} className="max-w-[70ch]" />
+          <div className="space-y-5 text-sm">
+            <div>
+              <h4 className="mb-2 text-xs text-muted-foreground">Extracted mentions</h4>
+              <Mentions response={response} model={model} analyzed={analyzed} />
+            </div>
+            <div>
+              <h4 className="mb-2 text-xs text-muted-foreground">Cited sources</h4>
+              <CitedSources response={response} model={model} />
+            </div>
           </div>
         </div>
-      </div>
+      ) : (
+        <div className="space-y-1 px-5 py-4 text-sm">
+          <p className="font-medium">{response.status === "error" ? "No answer: the request failed after retries." : "Not sent: a free daily limit was reached."}</p>
+          <p className="num break-words text-xs text-muted-foreground">{response.error}</p>
+        </div>
+      )}
     </article>
+  );
+}
+
+/** Placeholder for an API model that hasn't been asked this prompt yet. */
+export function PendingCard({ model }: { model: Model }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed px-5 py-3 text-sm">
+      <span className="font-semibold">{model.displayName}</span>
+      <span className="text-muted-foreground">Not asked yet. Continue the run to collect this answer.</span>
+    </div>
   );
 }

@@ -6,7 +6,8 @@
  */
 import { createClient } from "@supabase/supabase-js";
 import { PROMPT_SEEDS } from "../lib/mock-data";
-import { MODEL_CONFIG } from "../lib/models";
+import { FREE_MODELS, LEGACY_PAID_MODELS, MANUAL_MODELS } from "../lib/models";
+import { ACTIVE_PROMPT_TEXTS } from "../lib/prompt-selection";
 import { fromModelInput, fromPromptInput } from "../lib/supabase/mappers";
 
 function env(name: string): string {
@@ -23,34 +24,49 @@ async function main() {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  // Prompts: insert new ones by text; existing prompts keep any edits made in the app.
+  // Prompts: insert new ones by text. "active" is only set on first insert
+  // (20 of 40, see lib/prompt-selection.ts); existing prompts keep app edits.
   const prompts = await db
     .from("prompts")
-    .upsert(PROMPT_SEEDS.map(fromPromptInput), { onConflict: "text", ignoreDuplicates: true })
+    .upsert(
+      PROMPT_SEEDS.map((p) => fromPromptInput({ ...p, active: ACTIVE_PROMPT_TEXTS.has(p.text) })),
+      { onConflict: "text", ignoreDuplicates: true },
+    )
     .select("id");
   if (prompts.error) throw new Error(`prompts: ${prompts.error.message}`);
 
-  // Models: upsert by OpenRouter id so names and flags stay current.
+  // Free API models and manual models: upsert by provider model id.
   const models = await db
     .from("models")
     .upsert(
-      MODEL_CONFIG.map((m) => fromModelInput({ openrouterId: m.openrouterId, displayName: m.displayName, hasWebSearch: m.hasWebSearch, active: true })),
-      { onConflict: "openrouter_id" },
+      [...FREE_MODELS, ...MANUAL_MODELS].map((m) =>
+        fromModelInput({ apiModelId: m.apiModelId, displayName: m.displayName, provider: m.provider, hasWebSearch: m.hasWebSearch, isFree: m.isFree, dailyLimit: m.dailyLimit, active: m.active }),
+      ),
+      { onConflict: "api_model_id" },
     )
     .select("id");
   if (models.error) throw new Error(`models: ${models.error.message}`);
 
-  const [promptTotal, modelTotal] = await Promise.all([
+  // The original paid lineup: keep rows for history, but never run them.
+  const legacy = await db
+    .from("models")
+    .update({ active: false, is_free: false })
+    .in("api_model_id", LEGACY_PAID_MODELS.map((m) => m.apiModelId))
+    .select("id");
+  if (legacy.error) throw new Error(`legacy models: ${legacy.error.message}`);
+
+  const [promptTotal, activeTotal, modelTotal] = await Promise.all([
     db.from("prompts").select("id", { count: "exact", head: true }),
-    db.from("models").select("id", { count: "exact", head: true }),
+    db.from("prompts").select("id", { count: "exact", head: true }).eq("active", true),
+    db.from("models").select("id", { count: "exact", head: true }).eq("active", true),
   ]);
 
-  console.log(`Prompts: ${prompts.data.length} new, ${promptTotal.count ?? "?"} total`);
-  console.log(`Models: ${models.data.length} upserted, ${modelTotal.count ?? "?"} total`);
+  console.log(`Prompts: ${prompts.data.length} new, ${promptTotal.count ?? "?"} total, ${activeTotal.count ?? "?"} active`);
+  console.log(`Models: ${models.data.length} free/manual upserted, ${legacy.data.length} paid set inactive, ${modelTotal.count ?? "?"} active`);
 }
 
 main().catch((err: unknown) => {
   console.error(`Seed failed: ${err instanceof Error ? err.message : String(err)}`);
-  console.error("Did you run supabase/migrations/0001_init.sql in the Supabase SQL Editor first?");
+  console.error("Did you run supabase/migrations/0002_runner.sql in the Supabase SQL Editor first?");
   process.exit(1);
 });

@@ -44,25 +44,30 @@ export interface Snapshot {
 /** Snapshot plus lookups computed once per load. */
 export interface IndexedSnapshot extends Snapshot {
   byResponse: Map<string, Mention[]>;
-  /** Runs oldest first. */
+  /** All runs, oldest first. */
   sortedRuns: Run[];
+  /**
+   * Runs that feed metrics, oldest first: not dry runs, and brand mentions
+   * already extracted. A run whose answers aren't analyzed yet would otherwise
+   * show zeros that look like real data.
+   */
+  metricRuns: Run[];
 }
 
 export function indexSnapshot(s: Snapshot): IndexedSnapshot {
-  return {
-    ...s,
-    byResponse: indexMentions(s.mentions),
-    sortedRuns: [...s.runs].sort((a, b) => a.startedAt.localeCompare(b.startedAt)),
-  };
+  const byResponse = indexMentions(s.mentions);
+  const analyzed = new Set(s.responses.filter((r) => byResponse.has(r.id)).map((r) => r.runId));
+  const sortedRuns = [...s.runs].sort((a, b) => a.startedAt.localeCompare(b.startedAt));
+  return { ...s, byResponse, sortedRuns, metricRuns: sortedRuns.filter((r) => !r.isDryRun && analyzed.has(r.id)) };
 }
 
 /* ------------------------------------------------------------------ */
 /* Scoping                                                             */
 /* ------------------------------------------------------------------ */
 
-/** The requested run, else the latest completed run, else the latest run. */
+/** The requested run, else the latest completed run, else the latest run (metric runs only). */
 function resolveRun(s: IndexedSnapshot, runId?: string): Run | null {
-  const runs = s.sortedRuns;
+  const runs = s.metricRuns;
   if (runs.length === 0) return null;
   return runs.find((r) => r.id === runId) ?? [...runs].reverse().find((r) => r.status === "completed") ?? runs[runs.length - 1];
 }
@@ -71,8 +76,9 @@ function resolveModel(s: IndexedSnapshot, modelId?: string): Model | undefined {
   return s.models.find((m) => m.id === modelId);
 }
 
+/** Answers that count toward metrics: status "ok" only (errors and skips have no text). */
 function responsesFor(s: IndexedSnapshot, runId: string, modelId?: string): Response[] {
-  return s.responses.filter((r) => r.runId === runId && (!modelId || r.modelId === modelId));
+  return s.responses.filter((r) => r.runId === runId && r.status === "ok" && (!modelId || r.modelId === modelId));
 }
 
 function mentionsFor(s: IndexedSnapshot, responses: Response[]): Mention[] {
@@ -97,7 +103,7 @@ export function buildFilterOptions(s: IndexedSnapshot, filter: DataFilter): Filt
   const run = resolveRun(s, filter.runId);
   if (!run) return null;
   return {
-    runs: [...s.sortedRuns].reverse(),
+    runs: [...s.metricRuns].reverse(),
     models: modelsInRun(s, run.id),
     selectedRunId: run.id,
     selectedModelId: resolveModel(s, filter.modelId)?.id ?? null,
@@ -112,7 +118,7 @@ export function buildDashboardStats(s: IndexedSnapshot, filter: DataFilter): Das
   const mentions = mentionsFor(s, responses);
   const ownShare = ownShareOf(mentions);
 
-  const prevRun = s.sortedRuns[s.sortedRuns.findIndex((r) => r.id === run.id) - 1];
+  const prevRun = s.metricRuns[s.metricRuns.findIndex((r) => r.id === run.id) - 1];
   const ownShareDelta = prevRun ? ownShare - ownShareOf(mentionsFor(s, responsesFor(s, prevRun.id, model?.id))) : null;
 
   const runModels = modelsInRun(s, run.id);
@@ -155,7 +161,7 @@ export function buildGapList(s: IndexedSnapshot, filter: DataFilter): GapItem[] 
 
 export function buildTrend(s: IndexedSnapshot, filter: Pick<DataFilter, "modelId">): TrendPoint[] {
   const modelId = resolveModel(s, filter.modelId)?.id;
-  return s.sortedRuns
+  return s.metricRuns
     .map((run) => ({ run, responses: responsesFor(s, run.id, modelId) }))
     .filter(({ responses }) => responses.length > 0)
     .map(({ run, responses }) => ({
@@ -167,18 +173,27 @@ export function buildTrend(s: IndexedSnapshot, filter: Pick<DataFilter, "modelId
 }
 
 export function buildRuns(s: IndexedSnapshot): RunSummary[] {
+  const analyzed = new Set(s.metricRuns.map((r) => r.id));
   return s.sortedRuns
     .map((run, i) => {
+      const all = s.responses.filter((r) => r.runId === run.id);
+      const api = all.filter((r) => r.source === "api");
       const responses = responsesFor(s, run.id);
       const mentions = mentionsFor(s, responses);
+      const isAnalyzed = analyzed.has(run.id) || (run.isDryRun && mentions.length > 0);
       return {
         ...run,
         number: i + 1,
         responseCount: responses.length,
+        okCount: api.filter((r) => r.status === "ok").length,
+        errorCount: api.filter((r) => r.status === "error").length,
+        skippedCount: api.filter((r) => r.status === "skipped").length,
+        manualCount: all.filter((r) => r.source === "manual").length,
         promptCount: new Set(responses.map((r) => r.promptId)).size,
         modelCount: new Set(responses.map((r) => r.modelId)).size,
-        ownShare: ownShareOf(mentions),
-        verifiedRate: mentions.length ? mentions.filter((m) => m.verified).length / mentions.length : 0,
+        analyzed: isAnalyzed,
+        ownShare: isAnalyzed ? ownShareOf(mentions) : null,
+        verifiedRate: isAnalyzed && mentions.length ? mentions.filter((m) => m.verified).length / mentions.length : null,
       };
     })
     .reverse();
@@ -187,9 +202,17 @@ export function buildRuns(s: IndexedSnapshot): RunSummary[] {
 export function buildRunDetail(s: IndexedSnapshot, id: string): RunDetail | null {
   const run = buildRuns(s).find((r) => r.id === id);
   if (!run) return null;
-  const responses = responsesFor(s, id).map((r) => ({ ...r, mentions: s.byResponse.get(r.id) ?? [] }));
-  const promptIds = new Set(responses.map((r) => r.promptId));
-  return { run, prompts: s.prompts.filter((p) => promptIds.has(p.id)), models: modelsInRun(s, id), responses };
+  // Every outcome, including errors, skips and manual answers.
+  const responses = s.responses.filter((r) => r.runId === id).map((r) => ({ ...r, mentions: s.byResponse.get(r.id) ?? [] }));
+  const promptIds = new Set([...run.promptIds, ...responses.map((r) => r.promptId)]);
+  const modelIds = new Set([...run.modelIds, ...responses.map((r) => r.modelId)]);
+  return {
+    run,
+    prompts: s.prompts.filter((p) => promptIds.has(p.id)),
+    // API models first, then manual ones, each in configured order.
+    models: s.models.filter((m) => modelIds.has(m.id)).sort((a, b) => Number(a.provider === "manual") - Number(b.provider === "manual")),
+    responses,
+  };
 }
 
 function recommend(gap: GapItem, sources: SourceMeta[], runId: string, pitched: Set<string>): Recommendation {

@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
+import { ManualResponseDialog } from "@/components/dashboard/manual-response-dialog";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { PromptPicker } from "@/components/dashboard/prompt-picker";
-import { ResponseCard } from "@/components/dashboard/response-card";
-import { StartRunButton } from "@/components/dashboard/start-run-button";
+import { PendingCard, ResponseCard } from "@/components/dashboard/response-card";
+import { RunActions } from "@/components/dashboard/run-actions";
 import { CategoryTag } from "@/components/shared/category-tag";
 import { EmptyState } from "@/components/shared/empty-state";
-import { getRunDetail } from "@/lib/data";
+import { StatusLabel } from "@/components/shared/status-label";
+import { runBlocker } from "@/lib/admin";
+import { getModels, getPrompts, getRunDetail } from "@/lib/data";
 import { formatDate, formatDuration, formatUsd, pct } from "@/lib/format";
 import { OWN_BRAND } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -17,23 +20,36 @@ export const metadata: Metadata = { title: "Run detail" };
 
 export default async function RunDetailPage({ params, searchParams }: PageProps<"/dashboard/runs/[id]">) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
-  const detail = await getRunDetail(id);
+  const [detail, allModels, allPrompts, blocker] = await Promise.all([getRunDetail(id), getModels(), getPrompts(), runBlocker()]);
   if (!detail) notFound();
 
   const { run, prompts, models, responses } = detail;
   const requested = Array.isArray(sp.prompt) ? sp.prompt[0] : sp.prompt;
   const selected = prompts.find((p) => p.id === requested) ?? prompts[0];
-  const ownCount = (promptId: string) =>
-    responses.filter((r) => r.promptId === promptId && r.mentions.some((m) => m.brand === OWN_BRAND)).length;
+
+  // Task bookkeeping: API pairs fixed at creation; manual answers are extra.
+  const apiModels = models.filter((m) => run.modelIds.includes(m.id));
+  const answered = new Set(responses.filter((r) => r.source === "api").map((r) => `${r.promptId}:${r.modelId}`));
+  const runPrompts = prompts.filter((p) => run.promptIds.includes(p.id));
+  const remaining = runPrompts.reduce((n, p) => n + apiModels.filter((m) => !answered.has(`${p.id}:${m.id}`)).length, 0);
+
+  const answersFor = (promptId: string) => responses.filter((r) => r.promptId === promptId && r.status === "ok");
+  const ownCount = (promptId: string) => answersFor(promptId).filter((r) => r.mentions.some((m) => m.brand === OWN_BRAND)).length;
+
+  const manualModels = allModels.filter((m) => m.provider === "manual" && m.active);
+  const canAddManual = !blocker && manualModels.length > 0;
+  // The run's prompts first, then the rest of the bank.
+  const manualPrompts = [...runPrompts, ...allPrompts.filter((p) => !run.promptIds.includes(p.id))];
 
   const facts = [
-    { label: "Answers", value: String(run.responseCount) },
-    { label: "Prompts", value: String(run.promptCount) },
-    { label: "Models", value: String(run.modelCount) },
-    { label: "AeroLeads share", value: pct(run.ownShare) },
-    { label: "Mentions verified", value: pct(run.verifiedRate, 0) },
+    { label: "Tasks done", value: `${run.doneTasks}/${run.totalTasks}` },
+    { label: "Answered", value: String(run.okCount) },
+    { label: "Errors", value: String(run.errorCount) },
+    { label: "Skipped", value: String(run.skippedCount) },
+    { label: "Manual answers", value: String(run.manualCount) },
+    run.analyzed ? { label: "AeroLeads share", value: pct(run.ownShare ?? 0) } : { label: "Mentions", value: "Not analyzed" },
     { label: "Duration", value: formatDuration(run.startedAt, run.finishedAt) },
-    { label: "Est. cost", value: formatUsd(run.costEstimate) },
+    { label: "Cost", value: formatUsd(run.costEstimate) },
   ];
 
   return (
@@ -41,26 +57,49 @@ export default async function RunDetailPage({ params, searchParams }: PageProps<
       <Link href="/dashboard/runs" className="inline-flex items-center gap-1 rounded-sm text-sm text-muted-foreground hover:text-foreground">
         <ChevronLeft aria-hidden className="size-4" /> All runs
       </Link>
-      <PageHeader title={`Run ${run.number}, ${formatDate(run.startedAt)}`} description="Every answer from this run, with brand mentions underlined. AeroLeads is underlined in bold." actions={<StartRunButton />} />
+      <PageHeader
+        title={`Run ${run.number}, ${formatDate(run.startedAt)}`}
+        description="Every answer from this run, sent exactly as written. Brand names are underlined; AeroLeads in bold."
+        actions={
+          canAddManual ? (
+            <ManualResponseDialog
+              runId={run.id}
+              manualModels={manualModels.map(({ id, displayName }) => ({ id, displayName }))}
+              prompts={manualPrompts.map(({ id, text }) => ({ id, text }))}
+              defaultPromptId={selected?.id}
+              taken={responses.filter((r) => r.source === "manual").map((r) => `${r.modelId}:${r.promptId}`)}
+            />
+          ) : null
+        }
+      />
 
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-4 xl:grid-cols-7">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <StatusLabel status={run.status} />
+        {run.isDryRun ? <span className="rounded-sm border px-1.5 py-0.5 text-xs">Dry run, left out of dashboard metrics</span> : null}
+        {run.error ? <span className="font-medium">Stopped: {run.error}</span> : null}
+      </div>
+
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-4 xl:grid-cols-8">
         {facts.map((f) => (
           <div key={f.label} className="bg-background p-4">
             <dt className="text-xs text-muted-foreground">{f.label}</dt>
-            <dd className="num mt-1 text-xl font-medium">{f.value}</dd>
+            <dd className={cn("mt-1 text-xl font-medium", f.value === "Not analyzed" ? "text-base text-muted-foreground" : "num")}>{f.value}</dd>
           </div>
         ))}
       </dl>
 
+      <RunActions runId={run.id} blocker={blocker} remaining={remaining} skipped={run.skippedCount} stopped={!!run.error} />
+
       {!selected ? (
-        <EmptyState title="This run has no answers" description="It may have failed before any model responded." />
+        <EmptyState title="No answers yet" description="This run hasn't asked any prompts. Continue the run to start collecting answers." />
       ) : (
         <div className="grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
           <nav aria-label="Prompts in this run" className="hidden lg:block">
             <ol className="sticky top-20 max-h-[calc(100vh-6rem)] space-y-px overflow-y-auto rounded-lg border p-1.5">
               {prompts.map((p, i) => {
                 const active = p.id === selected.id;
-                const count = ownCount(p.id);
+                const count = run.analyzed ? ownCount(p.id) : answersFor(p.id).length;
+                const of = run.analyzed ? answersFor(p.id).length : models.length;
                 return (
                   <li key={p.id}>
                     <Link
@@ -74,8 +113,8 @@ export default async function RunDetailPage({ params, searchParams }: PageProps<
                     >
                       <span className={cn("num", active ? "text-background/70" : "text-muted-foreground")}>{i + 1}</span>
                       <span className="line-clamp-2">{p.text}</span>
-                      <span className="num" title={`AeroLeads in ${count} of ${models.length} answers`}>
-                        {count}/{models.length}
+                      <span className="num" title={run.analyzed ? `AeroLeads in ${count} of ${of} answers` : `${count} answers so far`}>
+                        {count}/{of}
                       </span>
                     </Link>
                   </li>
@@ -90,13 +129,23 @@ export default async function RunDetailPage({ params, searchParams }: PageProps<
               <CategoryTag category={selected.category} />
               <h2 className="max-w-[60ch] text-xl font-semibold leading-snug tracking-tight">{selected.text}</h2>
               <p className="text-sm text-muted-foreground">
-                AeroLeads appears in <span className="num text-foreground">{ownCount(selected.id)}</span> of{" "}
-                <span className="num text-foreground">{models.length}</span> answers.
+                {run.analyzed ? (
+                  <>
+                    AeroLeads appears in <span className="num text-foreground">{ownCount(selected.id)}</span> of{" "}
+                    <span className="num text-foreground">{answersFor(selected.id).length}</span> answers.
+                  </>
+                ) : (
+                  <>
+                    <span className="num text-foreground">{answersFor(selected.id).length}</span> answers collected. Brand mentions are not analyzed yet.
+                  </>
+                )}
               </p>
             </div>
             {models.map((model) => {
               const response = responses.find((r) => r.promptId === selected.id && r.modelId === model.id);
-              return response ? <ResponseCard key={model.id} response={response} model={model} /> : null;
+              if (response) return <ResponseCard key={model.id} response={response} model={model} analyzed={run.analyzed} />;
+              // API models in this run that haven't answered yet; manual models only show once pasted.
+              return run.modelIds.includes(model.id) && run.promptIds.includes(selected.id) ? <PendingCard key={model.id} model={model} /> : null;
             })}
           </div>
         </div>

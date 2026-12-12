@@ -9,7 +9,9 @@ import { classifyUrl } from "../sources";
 import { getPublicClient } from "../supabase/public";
 import { getServerClient } from "../supabase/server";
 import {
+  COLUMNS,
   fromPromptInput,
+  fromResponseInput,
   toMention,
   toModel,
   toPrompt,
@@ -22,7 +24,7 @@ import {
   type RunRow,
 } from "../supabase/mappers";
 import type { Mention, Model, Prompt, Response, Run } from "../types";
-import { DuplicatePromptError, type DataSource, type PromptInput } from "./types";
+import { DuplicateManualResponseError, DuplicatePromptError, type DataSource, type ManualResponseInput, type PromptInput } from "./types";
 import {
   buildBrandModelMatrix,
   buildDashboardStats,
@@ -70,18 +72,21 @@ interface RawData {
   mentions: Mention[];
 }
 
-/** All rows, cached for a few minutes and refreshed immediately after prompt edits. */
+/**
+ * All rows, cached briefly. App writes refresh it immediately via DATA_TAG;
+ * CLI runs (scripts/run.ts) show up within about a minute.
+ */
 async function loadRaw(): Promise<RawData> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
   cacheTag(DATA_TAG);
 
   const [promptRows, modelRows, runRows, responseRows, mentionRows] = await Promise.all([
-    selectAll<PromptRow>("prompts", "id, text, category, active, created_at", "created_at"),
-    selectAll<ModelRow>("models", "id, openrouter_id, display_name, has_web_search, active, created_at", "created_at"),
-    selectAll<RunRow>("runs", "id, started_at, finished_at, status, cost_estimate, error", "started_at"),
-    selectAll<ResponseRow>("responses", "id, run_id, prompt_id, model_id, raw_text, cited_urls, latency_ms, created_at", "id"),
-    selectAll<MentionRow>("mentions", "id, response_id, brand, position, sentiment, verified", "id"),
+    selectAll<PromptRow>("prompts", COLUMNS.prompts, "created_at"),
+    selectAll<ModelRow>("models", COLUMNS.models, "created_at"),
+    selectAll<RunRow>("runs", COLUMNS.runs, "started_at"),
+    selectAll<ResponseRow>("responses", COLUMNS.responses, "created_at"),
+    selectAll<MentionRow>("mentions", COLUMNS.mentions, "id"),
   ]);
 
   return {
@@ -166,5 +171,25 @@ export const supabaseSource: DataSource = {
     const { data, error } = await getServerClient().from("prompts").delete().eq("id", id).select("id");
     if (error) fail("delete the prompt", error);
     return (data ?? []).length > 0;
+  },
+
+  async addManualResponse(input: ManualResponseInput) {
+    if (![input.runId, input.promptId, input.modelId].every((id) => UUID.test(id))) throw new Error("Unknown run, prompt or model.");
+    const db = getServerClient();
+    const [model, run] = await Promise.all([
+      db.from("models").select("provider").eq("id", input.modelId).maybeSingle(),
+      db.from("runs").select("id").eq("id", input.runId).maybeSingle(),
+    ]);
+    if (model.error) fail("check the model", model.error);
+    if (run.error) fail("check the run", run.error);
+    if (!run.data) throw new Error("This run no longer exists.");
+    if ((model.data as { provider: string } | null)?.provider !== "manual") throw new Error("Pick one of the manual models (free web apps).");
+    const { error } = await db.from("responses").insert(
+      fromResponseInput({ ...input, status: "ok", error: null, source: "manual", latencyMs: null, tokensIn: null, tokensOut: null }),
+    );
+    if (error) {
+      if (isDuplicate(error)) throw new DuplicateManualResponseError();
+      fail("save the answer", error);
+    }
   },
 };

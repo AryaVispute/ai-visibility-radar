@@ -2,7 +2,7 @@
  * Deterministic mock dataset. Raw records only: every metric shown in the UI is
  * computed from these in lib/metrics.ts. Replace with Supabase reads later.
  */
-import { MODEL_CONFIG } from "./models";
+import { LEGACY_PAID_MODELS } from "./models";
 import type { SourceKind } from "./sources";
 import {
   BRANDS,
@@ -121,11 +121,15 @@ const AEROLEADS_AFFINITY: Record<string, number> = {
 /* Models                                                              */
 /* ------------------------------------------------------------------ */
 
-export const MODELS: Model[] = MODEL_CONFIG.map((m) => ({
+/** The demo uses the original seven-model lineup; it is illustrative, never run. */
+export const MODELS: Model[] = LEGACY_PAID_MODELS.map((m) => ({
   id: m.key,
-  openrouterId: m.openrouterId,
+  apiModelId: m.apiModelId,
   displayName: m.displayName,
+  provider: m.provider,
   hasWebSearch: m.hasWebSearch,
+  isFree: m.isFree,
+  dailyLimit: m.dailyLimit,
   active: true,
 }));
 
@@ -331,7 +335,21 @@ function buildDataset() {
 
         tokens += rawText.length / 4 + prompt.text.length / 4;
         lastMs = Math.max(lastMs, latencyMs);
-        responses.push({ id: responseId, runId, promptId: prompt.id, modelId: model.id, rawText, citedUrls, latencyMs });
+        responses.push({
+          id: responseId,
+          runId,
+          promptId: prompt.id,
+          modelId: model.id,
+          status: "ok",
+          error: null,
+          source: "api",
+          rawText,
+          citedUrls,
+          latencyMs,
+          tokensIn: Math.round(prompt.text.length / 4),
+          tokensOut: Math.round(rawText.length / 4),
+          createdAt: startedAt,
+        });
       }
     }
 
@@ -344,6 +362,11 @@ function buildDataset() {
       finishedAt: new Date(start + durationMs).toISOString(),
       status: "completed",
       error: null,
+      totalTasks: PROMPTS.length * MODELS.length,
+      doneTasks: PROMPTS.length * MODELS.length,
+      isDryRun: false,
+      promptIds: PROMPTS.map((p) => p.id),
+      modelIds: MODELS.map((m) => m.id),
       costEstimate: Math.round((tokens * 0.000012 + 0.85) * 100) / 100,
     });
   });

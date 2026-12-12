@@ -99,4 +99,7 @@ export const mockSource: DataSource = {
     prompts = prompts.filter((p) => p.id !== id);
     return prompts.length < before;
   },
+  async addManualResponse() {
+    throw new Error("Manual answers are saved to Supabase. Set DATA_SOURCE=supabase.");
+  },
 };

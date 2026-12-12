@@ -11,7 +11,8 @@ import { CategoryTag } from "@/components/shared/category-tag";
 import { DemoBadge } from "@/components/shared/demo-badge";
 import { GapList } from "@/components/shared/gap-list";
 import { getBrandModelMatrix, getDashboardStats, getGapList, getInsights, getModels, getPrompts, getShareOfVoice, getTrend } from "@/lib/data";
-import { capitalize, formatDate, ordinalPosition, pct, pts } from "@/lib/format";
+import { capitalize, formatDate, modelName, ordinalPosition, pct, providerName, pts } from "@/lib/format";
+import { LINEUP_CHECKED_ON } from "@/lib/models";
 import { isDemoData } from "@/lib/config";
 import { NoRunsYet } from "@/components/shared/no-runs";
 import { OWN_BRAND, PROMPT_CATEGORIES, type Model, type Prompt } from "@/lib/types";
@@ -50,7 +51,8 @@ interface MethodologyProps {
   runCount: number;
 }
 
-function Methodology({ prompts, models, latestRunAt, firstRunAt, runCount }: MethodologyProps) {
+function Methodology({ prompts, models: allModels, latestRunAt, firstRunAt, runCount }: MethodologyProps) {
+  const models = allModels.filter((m) => m.active);
   return (
     <Chapter title="Methodology" heading="How this report was made.">
       <div className="grid gap-12 xl:grid-cols-2">
@@ -77,6 +79,29 @@ function Methodology({ prompts, models, latestRunAt, firstRunAt, runCount }: Met
                 "No runs yet. Figures will appear after the first run."
               )}
           </p>
+          {isDemoData() ? null : (
+            <>
+              <h3 className="pt-4 text-base font-semibold">Free models only</h3>
+              <ul className="list-disc space-y-2 pl-5">
+                <li>
+                  No web search was used, to keep the cost at $0. Every answer comes from the model alone, so it reflects what the model learned in
+                  training rather than today&apos;s web.
+                </li>
+                <li>
+                  DeepSeek, Qwen and Llama weren&apos;t available for free on the providers we planned to use. Qwen runs on Groq instead
+                  (Qwen3.8 27B), Meta&apos;s Muse Ember 1.1 stands in for Llama, NVIDIA&apos;s Nemotron 3 Ultra was added, and DeepSeek answers are
+                  pasted from its free web app.
+                </li>
+                <li>
+                  ChatGPT, Claude and DeepSeek have no free API, so their answers are pasted by hand from the free web apps for the same 10 prompts.
+                  They are labelled as manual samples wherever they appear.
+                </li>
+                <li>
+                  Model lineup and free-tier limits checked on <span className="num">{formatDate(LINEUP_CHECKED_ON)}</span>.
+                </li>
+              </ul>
+            </>
+          )}
           <h3 className="pt-4 text-base font-semibold">How verification works</h3>
           <p>
             A first pass extracts each recommended brand, its position in the answer and the sentiment of the sentence around it. A second, independent
@@ -98,15 +123,18 @@ function Methodology({ prompts, models, latestRunAt, firstRunAt, runCount }: Met
               <thead>
                 <tr className="border-b text-left text-xs text-muted-foreground">
                   <th scope="col" className="py-2 font-normal">Model</th>
-                  <th scope="col" className="py-2 font-normal">OpenRouter id</th>
+                  <th scope="col" className="py-2 font-normal">Provider and id</th>
                   <th scope="col" className="py-2 text-right font-normal">Web search</th>
                 </tr>
               </thead>
               <tbody className="divide-y">
                 {models.map((m) => (
                   <tr key={m.id}>
-                    <td className="py-2">{m.displayName}</td>
-                    <td className="num py-2 text-xs text-muted-foreground">{m.openrouterId}</td>
+                    <td className="py-2">{modelName(m)}</td>
+                    <td className="py-2 text-xs text-muted-foreground">
+                      {providerName(m.provider)}
+                      {m.provider === "manual" ? null : <span className="num block">{m.apiModelId}</span>}
+                    </td>
                     <td className="py-2 text-right">{m.hasWebSearch ? "Yes" : "No"}</td>
                   </tr>
                 ))}
@@ -215,7 +243,7 @@ export default async function ReportPage() {
                   { label: "Share of voice", value: pct(stats.ownShare) },
                   { label: "Average position", value: ordinalPosition(stats.avgPosition) },
                   { label: "Prompts with AeroLeads", value: `${stats.promptsAppearing}/${stats.promptsTotal}` },
-                  { label: "Best model", value: stats.bestModel ? pct(stats.bestModel.rate, 0) : "—", note: stats.bestModel?.model.displayName },
+                  { label: "Best model", value: stats.bestModel ? pct(stats.bestModel.rate, 0) : "—", note: stats.bestModel ? modelName(stats.bestModel.model) : undefined },
                 ].map((f) => (
                   <div key={f.label}>
                     <dt className="text-sm text-muted-foreground">{f.label}</dt>
@@ -242,11 +270,11 @@ export default async function ReportPage() {
               </div>
             </Chapter>
 
-            <Chapter title="By model" heading={`${stats.bestModel?.model.displayName} recommends AeroLeads most. ${stats.worstModel?.model.displayName} least.`}>
+            <Chapter title="By model" heading={`${stats.bestModel ? modelName(stats.bestModel.model) : null} recommends AeroLeads most. ${stats.worstModel ? modelName(stats.worstModel.model) : null} least.`}>
               <Prose>
                 <p>
-                  Models differ widely. {stats.bestModel?.model.displayName} names AeroLeads in{" "}
-                  <span className="num">{pct(stats.bestModel?.rate ?? 0, 0)}</span> of its answers, {stats.worstModel?.model.displayName} in{" "}
+                  Models differ widely. {stats.bestModel ? modelName(stats.bestModel.model) : null} names AeroLeads in{" "}
+                  <span className="num">{pct(stats.bestModel?.rate ?? 0, 0)}</span> of its answers, {stats.worstModel ? modelName(stats.worstModel.model) : null} in{" "}
                   <span className="num">{pct(stats.worstModel?.rate ?? 0, 0)}</span>. AeroLeads is below 20% on {leaderGapModels} of {matrix.models.length} models. Models
                   without web search rely on training data, so they change slowly; models with search react to new pages within weeks.
                 </p>

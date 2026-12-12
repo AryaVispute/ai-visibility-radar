@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { formatDate } from "@/lib/format";
+import { formatDate, modelName } from "@/lib/format";
 import type { Model, Run } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -64,7 +64,7 @@ export function Filters({ basePath, runs, models, selectedRunId, selectedModelId
               <SelectItem value={ALL}>All models</SelectItem>
               {models.map((m) => (
                 <SelectItem key={m.id} value={m.id}>
-                  {m.displayName}
+                  {modelName(m)}
                 </SelectItem>
               ))}
             </SelectContent>

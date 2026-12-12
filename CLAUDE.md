@@ -9,8 +9,18 @@ Lusha, Snov.io, RocketReach, Kaspr, ZoomInfo) when asked real buyer questions. F
 where AeroLeads is missing from AI answers and what to do about it.
 
 Current state: frontend complete; Supabase connected for storage. `DATA_SOURCE`
-picks `mock` (seeded demo data, default) or `supabase`. Runs are not executed yet
-(OpenRouter integration comes later).
+picks `mock` (seeded demo data, default) or `supabase`. A free-only runner
+(`lib/runner.ts`) collects answers from free API models; ChatGPT, Claude and
+DeepSeek answers are pasted manually. Brand-mention analysis comes next.
+
+## Cost rule: this project never uses paid models
+- Total cost must stay $0. Only free models: OpenRouter ids ending in `:free`,
+  Gemini on the AI Studio free tier (no billing), Groq on the free plan.
+- The runner refuses any model with `is_free = false`, and stops a run with
+  "Paid usage detected" if an OpenRouter response reports a cost above zero.
+- No web search (it costs money), no paid fallbacks, no "just this once".
+- Before adding a model, confirm it is free and set `daily_limit` under the
+  provider's free limit with a safety margin.
 
 ## Stack
 - Next.js 16 (App Router, Cache Components on, no `src/` dir) + TypeScript
@@ -51,11 +61,16 @@ lib/
   supabase/server.ts     service-role client, server-only (writes)
   supabase/public.ts     anon client (reads, RLS read-only)
   supabase/mappers.ts    the one place rows (snake_case) <-> domain (camelCase)
+  providers/             server-only fetch clients: openrouter, gemini, groq; ask() in index.ts
+  runner.ts              createRun / processRun (resumable) / resumeSkipped
+  prompt-selection.ts    the 20 prompts active by default
   admin.ts               signed httpOnly admin cookie
   validation.ts          Zod schemas for every write
   sources.ts             classifies cited URLs (listicle, review site, ...)
 supabase/migrations/     SQL, run manually in the Supabase SQL Editor
-scripts/seed.ts          npm run db:seed (idempotent)
+scripts/seed.ts          npm run db:seed (idempotent; sets "active" only on first insert)
+scripts/run.ts           npm run radar:run (CLI runner)
+app/api/runs/            POST /api/runs, POST /api/runs/[id]/process (admin only)
 ```
 - Pages read data only through async functions in `lib/data.ts`.
 - Never hardcode computed numbers; compute them in `lib/metrics.ts`.
@@ -65,18 +80,27 @@ scripts/seed.ts          npm run db:seed (idempotent)
   `updateTag(DATA_TAG)`. Database writes use the service role client; RLS has no
   write policies.
 
-## Models (OpenRouter)
-Checked against https://openrouter.ai/api/v1/models on **2026-12-12**. Source of truth: `lib/models.ts`.
+## Models (free only)
+Checked on **2026-12-12** against the OpenRouter, Gemini and Groq model lists and
+free-tier limits. Source of truth: `lib/models.ts` (seeded by `npm run db:seed`).
 
-| Family | OpenRouter id | Web search |
-|---|---|---|
-| Claude | `anthropic/claude-sonnet-5.5` | no |
-| GPT | `openai/gpt-6.3-astra` | yes, via OpenRouter web plugin |
-| Gemini | `google/gemini-4-hydrogen` | yes, via OpenRouter web plugin |
-| Llama | `meta-llama/llama-4-maverick` (newest Llama listed) | no |
-| DeepSeek | `deepseek/deepseek-v4.1-flash` | no |
-| Qwen | `qwen/qwen4-max` | no |
-| Perplexity | `perplexity/sonar-pro` | yes, native |
+| Model | Provider | API id | Daily limit | Pace |
+|---|---|---|---|---|
+| Nemotron 3 Ultra (NVIDIA) | openrouter | `nvidia/nemotron-3-ultra-550b-a55b:free` | 20 | 15/min |
+| Muse Ember 1.1 (Meta) | openrouter | `meta/muse-ember-1.1:free` | 20 | 15/min |
+| Gemini 3.5 Flash Lite | google | `gemini-3.5-flash-lite` | 40 | 10/min |
+| Qwen3.8 27B | groq | `qwen/qwen3.8-27b` | 200 | 6/min |
+| ChatGPT / Claude / DeepSeek (free web apps) | manual | `manual/*` | never called | |
+
+Free limits behind those numbers:
+- OpenRouter: 20 req/min, 50 req/day per account shared by all `:free` models (<$10 credits).
+- Gemini 3.5 Flash Lite: 15 req/min, 250K tokens/min; daily cap not shown in AI Studio.
+- Groq free: 1,000 req/day, 8,000 tokens/min (the binding limit).
+
+Substitutions: no free DeepSeek or Qwen on OpenRouter and no Llama chat model on
+Groq, so Qwen runs on Groq, Meta's Muse Ember replaces Llama, Nemotron was
+added, and DeepSeek is sampled manually. The old paid lineup stays in the
+database as inactive, not-free rows and as the mock demo's models.
 
 ## Design system — strict black and white
 - Monochrome only: black, white, neutral grays. No brand colors, no gradients.
@@ -106,6 +130,8 @@ Checked against https://openrouter.ai/api/v1/models on **2026-12-12**. Source of
 - `npm run dev` — dev server on http://localhost:3000
 - `npm run build` / `npm run lint`
 - `npm run db:seed` — seed prompts and models into Supabase (reads .env.local)
+- `npm run radar:run -- --dry-run` — 2 prompts x 2 models; `npm run radar:run` full run;
+  `npm run radar:run -- --resume <runId>` retries skipped tasks
 - `/admin` — sign in with ADMIN_SECRET to edit prompts
 
 Never print values from `.env.local`; refer to variables by name only.

@@ -25,3 +25,40 @@ export const adminLoginSchema = z.object({
 export function firstIssue(error: z.ZodError): string {
   return error.issues[0]?.message ?? "Check the form and try again.";
 }
+
+/* Runs */
+
+export const ANSWER_MIN = 20;
+export const ANSWER_MAX = 20_000;
+export const MAX_CITED_URLS = 30;
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** A required id picked from a list: empty gets the friendly message, junk gets "Unknown". */
+const pickedId = (missing: string, what: string) => z.string().trim().min(1, missing).regex(UUID, `Unknown ${what}.`);
+
+/** Cited URLs arrive as text, one per line (or separated by spaces/commas). */
+const citedUrlsText = z
+  .string()
+  .max(10_000)
+  .transform((value) => value.split(/[\s,]+/).map((u) => u.trim()).filter(Boolean))
+  .pipe(
+    z
+      .array(z.url({ protocol: /^https?$/, message: "Cited URLs must be full links starting with http:// or https://." }))
+      .max(MAX_CITED_URLS, `Paste at most ${MAX_CITED_URLS} links.`),
+  )
+  .transform((urls) => [...new Set(urls)]);
+
+export const manualResponseSchema = z.object({
+  runId: pickedId("Unknown run.", "run"),
+  modelId: pickedId("Choose which free web app answered.", "model"),
+  promptId: pickedId("Choose the prompt you asked.", "prompt"),
+  rawText: z
+    .string()
+    .trim()
+    .min(ANSWER_MIN, `Paste the full answer, at least ${ANSWER_MIN} characters.`)
+    .max(ANSWER_MAX, `Answers are capped at ${ANSWER_MAX.toLocaleString("en-US")} characters.`),
+  citedUrls: citedUrlsText,
+});
+
+export const startRunSchema = z.object({ dryRun: z.boolean().default(false) });
+export const processRunSchema = z.object({ resumeSkipped: z.boolean().default(false) });

@@ -1,3 +1,4 @@
+import { modelName } from "@/lib/format";
 import type { BrandModelMatrix } from "@/lib/data";
 import { BRANDS, OWN_BRAND } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -25,7 +26,7 @@ export function BrandModelHeatmap({ data }: { data: BrandModelMatrix }) {
             </th>
             {data.models.map((m) => (
               <th key={m.id} scope="col" className="pb-2 text-left align-bottom text-xs font-normal text-muted-foreground">
-                {m.displayName}
+                {modelName(m)}
               </th>
             ))}
           </tr>
@@ -45,7 +46,7 @@ export function BrandModelHeatmap({ data }: { data: BrandModelMatrix }) {
                     <td
                       key={m.id}
                       style={cellStyle(rate)}
-                      title={`${brand} in ${cell?.mentioned ?? 0} of ${cell?.total ?? 0} ${m.displayName} answers`}
+                      title={`${brand} in ${cell?.mentioned ?? 0} of ${cell?.total ?? 0} ${modelName(m)} answers`}
                       className={cn("num h-10 rounded-sm px-2 text-right text-[13px]", own && "font-semibold outline outline-1 -outline-offset-1 outline-foreground")}
                     >
                       {Math.round(rate * 100)}%

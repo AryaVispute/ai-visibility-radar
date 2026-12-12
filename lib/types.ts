@@ -1,4 +1,4 @@
-/** Domain types. Shared by mock data now and by the Supabase layer later. */
+/** Domain types. Keep in sync with supabase/migrations/*.sql (mapped in lib/supabase/mappers.ts). */
 
 export const BRANDS = [
   "AeroLeads",
@@ -33,12 +33,21 @@ export interface Prompt {
   createdAt: string;
 }
 
+export const PROVIDERS = ["openrouter", "google", "groq", "manual"] as const;
+/** Who serves a model. "manual" answers are pasted from free web apps, never called. */
+export type Provider = (typeof PROVIDERS)[number];
+
 export interface Model {
   id: string;
-  /** Model slug on OpenRouter, e.g. "anthropic/claude-sonnet-4.5". */
-  openrouterId: string;
+  /** Model id at the provider, e.g. "gemini-3.5-flash-lite" or "manual/chatgpt-web". */
+  apiModelId: string;
   displayName: string;
+  provider: Provider;
   hasWebSearch: boolean;
+  /** The runner refuses models where this is false. */
+  isFree: boolean;
+  /** Max requests per day the runner sends; null for manual models. */
+  dailyLimit: number | null;
   /** Inactive models are kept for history but skipped in new runs. */
   active: boolean;
 }
@@ -57,17 +66,42 @@ export interface Run {
   costEstimate: number;
   /** Failure reason when status is "failed". */
   error: string | null;
+  /** Prompt x model pairs (API models only). */
+  totalTasks: number;
+  /** Tasks with a response: ok, error or skipped. */
+  doneTasks: number;
+  /** A 2 x 2 test run, left out of dashboard metrics. */
+  isDryRun: boolean;
+  promptIds: string[];
+  modelIds: string[];
 }
 
 /** Field names are camelCase here and snake_case in SQL; see lib/supabase/mappers.ts. */
+export const RESPONSE_STATUSES = ["ok", "error", "skipped"] as const;
+export type ResponseStatus = (typeof RESPONSE_STATUSES)[number];
+
+export const RESPONSE_SOURCES = ["api", "manual"] as const;
+/** "manual": pasted from a free web app, a sample, never mixed with API data. */
+export type ResponseSource = (typeof RESPONSE_SOURCES)[number];
+
 export interface Response {
   id: string;
   runId: string;
   promptId: string;
   modelId: string;
+  status: ResponseStatus;
+  /** Why the task failed or was skipped; null when status is "ok". */
+  error: string | null;
+  source: ResponseSource;
+  /** Empty for error and skipped tasks. */
   rawText: string;
   citedUrls: string[];
-  latencyMs: number;
+  /** Null for manual answers. */
+  latencyMs: number | null;
+  tokensIn: number | null;
+  tokensOut: number | null;
+  /** ISO 8601 timestamp. */
+  createdAt: string;
 }
 
 export const SENTIMENTS = ["positive", "neutral", "negative"] as const;

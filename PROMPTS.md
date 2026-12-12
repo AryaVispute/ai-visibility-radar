@@ -267,3 +267,158 @@ files in sql editor of supabase aswell then run npm run db:seed", then "done".
   cookie is removed); mock mode 15/15 plus all pages at 1440/390 in light and dark
   with no console errors. Fixed along the way: duplicate rows after add, and a
   `Date.now()` prerender error in the admin check (now behind `io()`).
+
+---
+
+## 5
+
+```text
+DATA_SOURCE=supabase in .env.local done , run the server and open browser automatically after each change test it and show me the flow
+```
+
+**Summary.** Started the dev server in Supabase mode, opened it in the browser and ran
+a 12-step Playwright walkthrough (landing, empty states, view-only prompts, admin
+sign-in, add and delete a prompt, report, sign out) with no console errors. Saved the
+"run, open, test and show after each change" preference for future tasks.
+
+---
+
+## 6
+
+```text
+Prompt 3 — Build a FREE-ONLY multi-model runner. This project must cost $0.
+API keys are in .env.local: OPENROUTER_API_KEY, GEMINI_API_KEY, GROQ_API_KEY
+(never print their values).
+
+1. SCHEMA UPDATE — write /supabase/migrations/0002_runner.sql (don't run it;
+I'll run it in the SQL Editor):
+- models: add provider (openrouter | google | groq | manual, check
+  constraint), is_free boolean, daily_limit int.
+- responses: add status (ok | error | skipped, check constraint), error text,
+  source (api | manual), tokens_in int, tokens_out int, latency_ms if missing.
+- runs: add total_tasks int, done_tasks int, is_dry_run boolean default false.
+Update /lib/types.ts and the mappers to match.
+
+2. PROVIDER CLIENTS — server-only, plain fetch, no new dependencies. Read each
+provider's CURRENT API docs first (models, endpoints, free-tier limits):
+- /lib/providers/openrouter.ts — OpenAI-compatible chat completions, only
+  models whose ID ends in ":free". Send the recommended app headers
+  (app name "AI Visibility Radar").
+- /lib/providers/gemini.ts — Google AI Studio Gemini API with GEMINI_API_KEY,
+  using a model available on the free tier.
+- /lib/providers/groq.ts — Groq's OpenAI-compatible API, a Llama model on the
+  free tier.
+- One shared interface: ask(model, question) → { text, citedUrls, tokensIn,
+  tokensOut, latencyMs } or a typed error that distinguishes rate-limit
+  (per-minute), daily-limit, and other errors.
+
+3. FREE-ONLY GUARD (important):
+- The runner refuses any model where is_free is false.
+- If any OpenRouter response reports a non-zero cost, stop the run immediately
+  with error "Paid usage detected".
+- Write this rule into CLAUDE.md: this project never uses paid models.
+
+4. MODELS AND PROMPTS — update scripts/seed.ts (idempotent upserts):
+- API models: 2 OpenRouter :free models (one DeepSeek, one Qwen — look up
+  current :free IDs on openrouter.ai/models), 1 Gemini model via google,
+  1 Llama model via groq. Record IDs and today's date in CLAUDE.md.
+- Manual models: "ChatGPT (free web app)" and "Claude (free web app)" with
+  provider=manual. The runner never calls these.
+- Set daily_limit per model from each provider's documented free limits,
+  staying under them with a safety margin.
+- Mark 20 of the 40 prompts active: 5 per category, picking the most
+  realistic buyer questions. The other 20 stay inactive.
+
+5. RUN ENGINE — /lib/runner.ts:
+- createRun({ dryRun }): all active prompts × active API models (dry run:
+  2 prompts × 2 models). Set total_tasks.
+- processRun(runId, { maxTasks, deadlineMs }): process prompt × model pairs
+  with no response yet. RESUMABLE: calling it again continues where it
+  stopped.
+- Rate limiting per provider: OpenRouter max 15 requests/minute; Gemini and
+  Groq at a safe margin under their documented free per-minute limits.
+  Concurrency: one request at a time per provider, providers in parallel.
+- Track requests per model per day (count today's responses). When a model
+  reaches its daily_limit, or the API returns a daily-limit error, save its
+  remaining tasks as status=skipped with reason, so they can be retried
+  tomorrow via a "resume skipped" option.
+- Every question is sent exactly as written: one user message, NO system
+  prompt, never mention AeroLeads or competitors. Default temperature,
+  max output 1000 tokens.
+- Retry per-minute 429s and 5xx with exponential backoff (max 3 tries, honor
+  Retry-After). 90s timeout per call. On final failure save status=error and
+  continue.
+- Mark the run completed when every task has a response (ok, error or skipped).
+
+6. WAYS TO TRIGGER IT
+- CLI: scripts/run.ts → "radar:run" in package.json.
+  `npm run radar:run -- --dry-run`, `npm run radar:run` (loops until done),
+  and `npm run radar:run -- --resume <runId>` (retries skipped tasks).
+  Print live progress and a final summary table per model: ok / error /
+  skipped counts, average latency, requests used today vs daily limit.
+- API: POST /api/runs and POST /api/runs/[id]/process (one chunk, ~50s
+  deadline, set maxDuration). Admin cookie required.
+- UI: enable "Start new run" for admins (with a "Dry run" checkbox). The page
+  calls the process endpoint in a loop with a live progress bar. Use
+  Notification Stack for start/finish/skipped/error. Non-admins see it
+  disabled.
+
+7. MANUAL ENTRY FOR ChatGPT AND Claude
+- On /dashboard/runs/[id], admins get an "Add manual response" dialog: pick a
+  manual model, pick a prompt, paste the answer text and any cited URLs.
+  Saved with source=manual. Validate with Zod.
+- Everywhere results show, label manual responses clearly ("Manual — free web
+  app, sampled") so they're never mixed up with API data.
+
+8. RUN DETAIL PAGE
+- Show real responses: model, provider, source, question, full answer,
+  latency, tokens, cited URLs, and error/skipped responses clearly marked
+  with their reason. Mentions stay "Not analyzed yet" until the next step.
+
+9. CHECKS
+- Run build and lint and fix errors.
+- Then STOP and tell me to run migration 0002 and the seed. After I confirm,
+  run the dry run from the CLI and show me the summary table and one full
+  stored response.
+- Then use the webapp-testing skill to test the runs list, run detail, and
+  the manual entry dialog.
+Plan first.
+```
+
+Follow-ups in the same task: approved the recommended lineup; confirmed Google AI
+Studio is on the free tier with no billing and Groq on the free plan with no payment
+method; "Gemini: use Gemini 3.5 Flash Lite ... daily_limit 40 and pace at max 10
+requests/minute"; seed should only set active toggles on first insert; keep ChatGPT,
+Claude and DeepSeek as manual models (same 10 prompts each); add no-web-search,
+substitutions and today's date to the report's Methodology; "Build it now."; then
+"npm run db:seed".
+
+**Summary.**
+
+- **Research first:** OpenRouter's free list had no DeepSeek or Qwen, and Groq had no
+  Llama chat model. The approved lineup: Nemotron 3 Ultra and Muse Ember 1.1 (OpenRouter
+  `:free`), `gemini-3.5-flash-lite` (confirmed by a test call) and `qwen/qwen3.8-27b` on
+  Groq, plus ChatGPT, Claude and DeepSeek as manual models.
+- **Migration 0002:** new columns and checks. Also renames `openrouter_id` to
+  `api_model_id`, adds a run lease (`locked_until`) and the run's fixed
+  `prompt_ids`/`model_ids`, and sets the 20 active prompts once.
+- **Providers and guard:** `lib/providers/*` use plain fetch behind one `ask()` interface
+  with a typed error. The free-only guard refuses non-free models and non-`:free`
+  OpenRouter IDs, and stops a run on any reported cost. The rule is in CLAUDE.md.
+- **Runner:** `lib/runner.ts` is resumable, holds a lease, paces each provider (OpenRouter
+  15/min, Gemini 10, Groq 6 because of its 8K tokens/min) and checks daily budgets per
+  provider reset time, including OpenRouter's shared 50/day. Daily limits mark tasks
+  skipped; failures retry with backoff.
+- **Triggers:** CLI `npm run radar:run` (dry run, full run, resume); API routes for admins
+  only; UI start button with dry-run checkbox, progress bar and notifications; "Continue
+  run" and "Retry skipped" on the run page.
+- **Pages:** the manual answer dialog (Zod) is labelled "Manual — free web app, sampled".
+  The run detail page shows provider, latency, tokens, links, and errors or skips with
+  reasons. Dashboard metrics ignore dry and unanalyzed runs. The report's Methodology
+  has the free-model notes.
+- **Checks:** lint and both builds pass. CLI dry run: 4/4 ok (Gemini, Groq). Playwright:
+  21/21 (runs list, detail, UI dry run with progress, manual entry and validation, 403
+  without admin, mobile). Fixed an overflow in the dialog's prompt picker. Test data was
+  removed; the CLI dry run was kept.
+- **Open issue:** Muse Ember always reasons and uses the whole 1,000-token cap before
+  answering. Reasoning can't be disabled.

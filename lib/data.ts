@@ -36,3 +36,4 @@ export const createPrompt: DataSource["createPrompt"] = (input) => source().crea
 export const updatePrompt: DataSource["updatePrompt"] = (id, input) => source().updatePrompt(id, input);
 export const setPromptActive: DataSource["setPromptActive"] = (id, active) => source().setPromptActive(id, active);
 export const deletePrompt: DataSource["deletePrompt"] = (id) => source().deletePrompt(id);
+export const addManualResponse: DataSource["addManualResponse"] = (input) => source().addManualResponse(input);

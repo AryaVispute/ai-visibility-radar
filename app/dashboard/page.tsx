@@ -13,7 +13,7 @@ import { NoRunsYet } from "@/components/shared/no-runs";
 import { GapList } from "@/components/shared/gap-list";
 import { Button } from "@/components/ui/button";
 import { getBrandModelMatrix, getDashboardStats, getFilterOptions, getGapList, getShareOfVoice, getTrend } from "@/lib/data";
-import { formatDate, ordinalPosition, pct, pts } from "@/lib/format";
+import { formatDate, modelName, ordinalPosition, pct, pts } from "@/lib/format";
 import { parseFilter } from "@/lib/search-params";
 
 export const metadata: Metadata = { title: "Overview" };
@@ -38,7 +38,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
     );
   }
 
-  const scope = stats.model ? stats.model.displayName : `all ${stats.modelCount} models`;
+  const scope = stats.model ? modelName(stats.model) : `all ${stats.modelCount} models`;
   const queryString = new URLSearchParams(
     Object.entries({ run: filter.runId, model: filter.modelId }).filter((e): e is [string, string] => !!e[1]),
   ).toString();
@@ -77,9 +77,9 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
               value={stats.bestModel ? pct(stats.bestModel.rate, 0) : "—"}
               detail={
                 <>
-                  Best: <span className="text-foreground">{stats.bestModel?.model.displayName}</span>
+                  Best: <span className="text-foreground">{stats.bestModel ? modelName(stats.bestModel.model) : null}</span>
                   <br />
-                  Worst: <span className="text-foreground">{stats.worstModel?.model.displayName}</span>{" "}
+                  Worst: <span className="text-foreground">{stats.worstModel ? modelName(stats.worstModel.model) : null}</span>{" "}
                   <span className="num">{stats.worstModel ? pct(stats.worstModel.rate, 0) : ""}</span>
                 </>
               }

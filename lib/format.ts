@@ -1,3 +1,4 @@
+import type { Model, Provider } from "./types";
 /** Display formatting helpers. UTC everywhere so server and client agree. */
 
 export function pct(value: number, digits = 1): string {
@@ -48,4 +49,28 @@ export function ordinalPosition(position: number | null, digits = 1): string {
 
 export function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+/** Label for answers pasted from consumer apps, so they're never mistaken for API data. */
+export const MANUAL_LABEL = "Manual — free web app, sampled";
+
+const PROVIDER_NAMES: Record<Provider, string> = {
+  openrouter: "OpenRouter",
+  google: "Google AI Studio",
+  groq: "Groq",
+  manual: "Manual entry",
+};
+
+export function providerName(provider: Provider): string {
+  return PROVIDER_NAMES[provider];
+}
+
+/** A model's name for charts and lists; manual models say so. */
+export function modelName(model: Pick<Model, "displayName" | "provider">): string {
+  return model.provider === "manual" ? `${model.displayName}, manual sample` : model.displayName;
+}
+
+export function formatTokens(tokensIn: number | null, tokensOut: number | null): string | null {
+  if (tokensIn === null && tokensOut === null) return null;
+  return `${(tokensIn ?? 0).toLocaleString("en-US")} in, ${(tokensOut ?? 0).toLocaleString("en-US")} out`;
 }

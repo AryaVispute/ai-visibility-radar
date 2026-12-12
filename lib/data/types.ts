@@ -42,11 +42,21 @@ export interface TrendPoint {
 
 export interface RunSummary extends Run {
   number: number;
+  /** Answers with text (API ok + manual). */
   responseCount: number;
+  /** API task outcomes. */
+  okCount: number;
+  errorCount: number;
+  skippedCount: number;
+  /** Answers pasted from free web apps. */
+  manualCount: number;
   promptCount: number;
   modelCount: number;
-  ownShare: number;
-  verifiedRate: number;
+  /** Brand mentions have been extracted for this run's answers. */
+  analyzed: boolean;
+  /** Null until the run is analyzed. */
+  ownShare: number | null;
+  verifiedRate: number | null;
 }
 
 export interface ResponseDetail extends Response {
@@ -98,6 +108,22 @@ export interface PromptInput {
   active: boolean;
 }
 
+export interface ManualResponseInput {
+  runId: string;
+  promptId: string;
+  modelId: string;
+  rawText: string;
+  citedUrls: string[];
+}
+
+/** Thrown when a manual model already has an answer for that prompt in that run. */
+export class DuplicateManualResponseError extends Error {
+  constructor() {
+    super("This model already has an answer for this prompt in this run.");
+    this.name = "DuplicateManualResponseError";
+  }
+}
+
 /** Thrown when a prompt with the same text already exists. */
 export class DuplicatePromptError extends Error {
   constructor() {
@@ -126,4 +152,6 @@ export interface DataSource {
   updatePrompt(id: string, input: PromptInput): Promise<Prompt | null>;
   setPromptActive(id: string, active: boolean): Promise<Prompt | null>;
   deletePrompt(id: string): Promise<boolean>;
+  /** Saves an answer pasted from a free web app (source "manual"). */
+  addManualResponse(input: ManualResponseInput): Promise<void>;
 }

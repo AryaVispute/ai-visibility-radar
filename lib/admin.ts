@@ -2,6 +2,7 @@ import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { io } from "next/cache";
 import { cookies } from "next/headers";
+import { isDemoData } from "./config";
 
 /**
  * Admin access: a signed, expiring token in an httpOnly cookie. The cookie
@@ -67,4 +68,10 @@ export async function startAdminSession(): Promise<void> {
 
 export async function endAdminSession(): Promise<void> {
   (await cookies()).delete(ADMIN_COOKIE);
+}
+
+/** Why run controls are disabled for this visitor, or null when they can run models. */
+export async function runBlocker(): Promise<string | null> {
+  if (isDemoData()) return "Runs need DATA_SOURCE=supabase. Demo data is never sent to models.";
+  return (await isAdmin()) ? null : "View only. Sign in as admin to run models.";
 }
