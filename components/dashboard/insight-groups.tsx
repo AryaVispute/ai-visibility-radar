@@ -70,7 +70,7 @@ function Evidence({ insight, promptText }: { insight: Insight; promptText: Map<s
 function InsightCard({ insight, promptText }: { insight: Insight; promptText: Map<string, string> }) {
   const [lead, why] = insight.body.split("\n\nWhy: ");
   return (
-    <article className="grid gap-4 border-t py-5 first:border-t-0 md:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,18rem)]">
+    <article className="grid grid-cols-[minmax(0,1fr)] gap-4 border-t py-5 first:border-t-0 md:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,18rem)]">
       <p className="num text-sm" title={`Priority ${insight.priority} of 5, 1 is most urgent`}>
         <span className="sr-only">Priority </span>P{insight.priority}
       </p>

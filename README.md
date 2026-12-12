@@ -17,7 +17,20 @@ Buyers increasingly ask ChatGPT, Claude or Gemini "what's the best tool to find 
 Rendered from live data by `npm run readme:results`. No number below is typed by hand.
 
 <!-- results:start -->
-_Run `npm run readme:results` after the first analyzed run. Until then, see the live report._
+_Snapshot of the run of Dec 12, 2026 (4 models, 80 analyzed answers). The [live report](/report) is always current._
+
+| Metric | Value |
+|---|---|
+| AeroLeads share of voice (of 269 recommendations) | 1.5% |
+| AeroLeads rank among tracked brands | 8 of 8 |
+| Leader | Apollo (21.2%) |
+| Answers recommending AeroLeads | 5% |
+| Average position when recommended (n = 4) | #3.0 |
+| Prompts with a gap (two or more competitors, no AeroLeads) | 19 of 20 |
+| Biggest gap | “What's the best tool to find someone's work email from their LinkedIn profile?”: 4 of 4 answers, won by Hunter, Apollo, Lusha |
+| Untracked tools recommended | 140 (top: Cognism, Clay, ZeroBounce, NeverBounce, DropContact) |
+| Answers cut off at the output cap | 32 |
+| Extraction hand-check (0 answers) | — precision, — recall |
 <!-- results:end -->
 
 ## How it works

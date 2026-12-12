@@ -160,7 +160,7 @@ export function ResponseCard({ response, model, analyzed }: ResponseCardProps) {
       </header>
 
       {response.status === "ok" ? (
-        <div className="grid gap-6 p-5 xl:grid-cols-[minmax(0,1fr)_17rem]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 p-5 xl:grid-cols-[minmax(0,1fr)_17rem]">
           <HighlightedResponse text={response.rawText} className="max-w-[70ch]" />
           <div className="space-y-5 text-sm">
             <div>

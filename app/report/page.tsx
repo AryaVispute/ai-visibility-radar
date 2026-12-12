@@ -320,7 +320,7 @@ export default async function ReportPage() {
           <span className="num">{stats.responseCount}</span> analyzed answers.
         </p>
         <h1 className="max-w-[22ch] text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
-          AeroLeads gets {pctOrDash(stats.ownShare.value, 0)} of AI recommendations for contact-data tools.
+          AeroLeads gets {pctOrDash(stats.ownShare.value)} of AI recommendations for contact-data tools.
         </h1>
         <div className="mt-10 space-y-10">
           {findings.draft ? <p className="text-sm text-muted-foreground">Draft write-up; figures are live.</p> : null}
