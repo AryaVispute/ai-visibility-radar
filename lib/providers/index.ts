@@ -1,13 +1,15 @@
 /**
  * ask(model, question): one interface over every provider. The question is
  * sent exactly as written: one user message, no system prompt, default
- * temperature, at most MAX_OUTPUT_TOKENS output tokens.
+ * temperature, at most DEFAULT_MAX_OUTPUT_TOKENS output tokens (per-model
+ * exceptions in lib/models.ts).
  */
 import "server-only";
 import { askGemini } from "./gemini";
 import { askGroq } from "./groq";
 import { askOpenRouter, isFreeOpenRouterId } from "./openrouter";
-import { ProviderError, type AskModel, type AskResult } from "./types";
+import { DEFAULT_MAX_OUTPUT_TOKENS } from "../models";
+import { ProviderError, type AskModel, type AskOptions, type AskResult } from "./types";
 
 export { ProviderError, type AskModel, type AskResult, type ProviderErrorKind } from "./types";
 
@@ -22,13 +24,14 @@ export function refusalReason(model: AskModel): string | null {
 export async function ask(model: AskModel, question: string): Promise<AskResult> {
   const refusal = refusalReason(model);
   if (refusal) throw new ProviderError("other", refusal);
+  const options: AskOptions = { maxOutputTokens: model.maxOutputTokens ?? DEFAULT_MAX_OUTPUT_TOKENS, reasoningEffort: model.reasoningEffort };
   switch (model.provider) {
     case "openrouter":
-      return askOpenRouter(model.apiModelId, question);
+      return askOpenRouter(model.apiModelId, question, options);
     case "google":
-      return askGemini(model.apiModelId, question);
+      return askGemini(model.apiModelId, question, options);
     case "groq":
-      return askGroq(model.apiModelId, question);
+      return askGroq(model.apiModelId, question, options);
     default:
       throw new ProviderError("other", `Unknown provider ${model.provider}`);
   }

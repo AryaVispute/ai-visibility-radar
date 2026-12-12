@@ -1,4 +1,4 @@
-import { CircleAlert, CircleDashed, Globe } from "lucide-react";
+import { CircleAlert, CircleDashed, Globe, Scissors } from "lucide-react";
 import { HighlightedResponse } from "@/components/shared/highlighted-response";
 import { ManualTag } from "@/components/shared/manual-tag";
 import { VerifiedBadge } from "@/components/shared/verified-badge";
@@ -99,6 +99,19 @@ function CitedSources({ response, model }: Pick<ResponseCardProps, "response" | 
   );
 }
 
+/** The answer stopped at the output-token cap, so brands listed late may be missing. */
+function TruncatedBadge() {
+  return (
+    <span
+      className="inline-flex items-center gap-1 rounded-sm border border-foreground px-1.5 py-0.5 font-sans font-medium text-foreground"
+      title="The model hit its output-token limit and stopped mid-answer. Brands it would have listed at the end may be missing."
+    >
+      <Scissors aria-hidden className="size-3" /> Truncated
+      <span className="sr-only">: stopped at the output-token limit; brands listed late may be missing</span>
+    </span>
+  );
+}
+
 /** One model's outcome for one prompt: the answer with mentions and citations, or why there is none. */
 export function ResponseCard({ response, model, analyzed }: ResponseCardProps) {
   const manual = response.source === "manual";
@@ -120,9 +133,10 @@ export function ResponseCard({ response, model, analyzed }: ResponseCardProps) {
             ) : null}
           </div>
           {response.status === "ok" && !manual ? (
-            <p className="num flex flex-wrap gap-x-4 text-xs text-muted-foreground">
+            <p className="num flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
               {response.latencyMs !== null ? <span>{formatMs(response.latencyMs)}</span> : null}
               {tokens ? <span>{tokens} tokens</span> : null}
+              {response.truncated ? <TruncatedBadge /> : null}
             </p>
           ) : null}
         </div>

@@ -40,7 +40,7 @@ async function main() {
     .from("models")
     .upsert(
       [...FREE_MODELS, ...MANUAL_MODELS].map((m) =>
-        fromModelInput({ apiModelId: m.apiModelId, displayName: m.displayName, provider: m.provider, hasWebSearch: m.hasWebSearch, isFree: m.isFree, dailyLimit: m.dailyLimit, active: m.active }),
+        fromModelInput({ apiModelId: m.apiModelId, displayName: m.displayName, provider: m.provider, hasWebSearch: m.hasWebSearch, isFree: m.isFree, dailyLimit: m.dailyLimit, maxOutputTokens: m.maxOutputTokens, reasoningEffort: m.reasoningEffort, active: m.active }),
       ),
       { onConflict: "api_model_id" },
     )
@@ -67,6 +67,6 @@ async function main() {
 
 main().catch((err: unknown) => {
   console.error(`Seed failed: ${err instanceof Error ? err.message : String(err)}`);
-  console.error("Did you run supabase/migrations/0002_runner.sql in the Supabase SQL Editor first?");
+  console.error("Did you run the latest migration in supabase/migrations/ (0003_truncation.sql) in the Supabase SQL Editor first?");
   process.exit(1);
 });

@@ -6,6 +6,7 @@
  * Runs with the react-server condition so lib/ modules marked "server-only" load
  * outside Next.js (see package.json). Reads keys from .env.local; never prints them.
  */
+import { DEFAULT_MAX_OUTPUT_TOKENS } from "../lib/models";
 import { createRun, processRun, resumeSkipped, summarizeRun, type RunProgress, type TaskEvent } from "../lib/runner";
 
 const CHUNK_MS = 10 * 60_000;
@@ -30,7 +31,7 @@ const secs = (ms: number | null) => (ms === null ? "-" : `${(ms / 1000).toFixed(
 
 function logTask(e: TaskEvent) {
   const counter = `[${String(e.done).padStart(String(e.total).length)}/${e.total}]`;
-  const detail = e.status === "ok" ? secs(e.latencyMs) : (e.error ?? "");
+  const detail = e.status === "ok" ? `${secs(e.latencyMs)}${e.truncated ? "  truncated" : ""}` : (e.error ?? "");
   console.log(`${counter} ${pad(e.model, 28)} ${pad(e.status, 8)} ${pad(e.prompt, 52)} ${detail}`);
 }
 
@@ -41,17 +42,17 @@ function logProgress(p: RunProgress) {
 
 async function printSummary(runId: string) {
   const rows = await summarizeRun(runId);
-  const header = ["Model", "Provider", "OK", "Error", "Skipped", "Avg latency", "Used today / limit"];
-  const body = rows.map((r) => [r.model, r.provider, String(r.ok), String(r.error), String(r.skipped), secs(r.avgLatencyMs), `${r.usedToday} / ${r.dailyLimit ?? "-"}`]);
+  const header = ["Model", "Provider", "OK", "Truncated", "Error", "Skipped", "Avg latency", "Used today / limit"];
+  const body = rows.map((r) => [r.model, r.provider, String(r.ok), String(r.truncated), String(r.error), String(r.skipped), secs(r.avgLatencyMs), `${r.usedToday} / ${r.dailyLimit ?? "-"}`]);
   const widths = header.map((h, i) => Math.max(h.length, ...body.map((row) => row[i].length)));
-  const line = (cells: string[]) => cells.map((c, i) => (i >= 2 && i <= 5 ? c.padStart(widths[i]) : c.padEnd(widths[i]))).join("  ");
+  const line = (cells: string[]) => cells.map((c, i) => (i >= 2 && i <= 6 ? c.padStart(widths[i]) : c.padEnd(widths[i]))).join("  ");
   console.log(`\n${line(header)}\n${widths.map((w) => "-".repeat(w)).join("  ")}`);
   for (const row of body) console.log(line(row));
 }
 
 async function main() {
   const { dryRun, resume } = parseArgs(process.argv.slice(2));
-  console.log("AI Visibility Radar runner: free models only, no system prompt, max 1,000 output tokens.");
+  console.log(`AI Visibility Radar runner: free models only, no system prompt, max ${DEFAULT_MAX_OUTPUT_TOKENS.toLocaleString("en-US")} output tokens (per-model exceptions in lib/models.ts).`);
 
   let runId: string;
   if (resume) {

@@ -4,10 +4,9 @@
  * headers refer to the daily request limit; *-tokens to tokens per minute.
  */
 import "server-only";
-import { MAX_OUTPUT_TOKENS } from "../models";
 import { requireEnv } from "../supabase/env";
 import { asNumber, asString, dig, errorMessage, kindForStatus, mergeUrls, postJson, retryAfterMs, stripThinking, urlsInText } from "./http";
-import { ProviderError, type AskResult } from "./types";
+import { ProviderError, type AskOptions, type AskResult } from "./types";
 
 const ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
 
@@ -18,11 +17,12 @@ function isDailyLimit(body: unknown, h: Headers): boolean {
   return h.get("x-ratelimit-remaining-requests") === "0";
 }
 
-export async function askGroq(apiModelId: string, question: string): Promise<AskResult> {
+export async function askGroq(apiModelId: string, question: string, options: AskOptions): Promise<AskResult> {
   const res = await postJson(ENDPOINT, { Authorization: `Bearer ${requireEnv("GROQ_API_KEY")}` }, {
     model: apiModelId,
     messages: [{ role: "user", content: question }],
-    max_completion_tokens: MAX_OUTPUT_TOKENS,
+    max_completion_tokens: options.maxOutputTokens,
+    ...(options.reasoningEffort ? { reasoning_effort: options.reasoningEffort } : {}),
   });
 
   if (res.status >= 400) {
@@ -38,6 +38,7 @@ export async function askGroq(apiModelId: string, question: string): Promise<Ask
     tokensIn: asNumber(dig(res.body, "usage", "prompt_tokens")),
     tokensOut: asNumber(dig(res.body, "usage", "completion_tokens")),
     latencyMs: res.latencyMs,
+    truncated: asString(dig(res.body, "choices", 0, "finish_reason")) === "length",
     cost: null,
   };
 }

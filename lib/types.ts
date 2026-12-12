@@ -37,6 +37,9 @@ export const PROVIDERS = ["openrouter", "google", "groq", "manual"] as const;
 /** Who serves a model. "manual" answers are pasted from free web apps, never called. */
 export type Provider = (typeof PROVIDERS)[number];
 
+export const REASONING_EFFORTS = ["low", "medium", "high"] as const;
+export type ReasoningEffort = (typeof REASONING_EFFORTS)[number];
+
 export interface Model {
   id: string;
   /** Model id at the provider, e.g. "gemini-3.5-flash-lite" or "manual/chatgpt-web". */
@@ -48,6 +51,10 @@ export interface Model {
   isFree: boolean;
   /** Max requests per day the runner sends; null for manual models. */
   dailyLimit: number | null;
+  /** Output-token cap; null uses the default. */
+  maxOutputTokens: number | null;
+  /** Reasoning effort sent to the provider; null sends none. */
+  reasoningEffort: ReasoningEffort | null;
   /** Inactive models are kept for history but skipped in new runs. */
   active: boolean;
 }
@@ -100,6 +107,8 @@ export interface Response {
   latencyMs: number | null;
   tokensIn: number | null;
   tokensOut: number | null;
+  /** Stopped at the output-token cap; late-listed brands may be missing. */
+  truncated: boolean;
   /** ISO 8601 timestamp. */
   createdAt: string;
 }

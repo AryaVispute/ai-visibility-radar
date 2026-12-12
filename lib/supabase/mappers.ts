@@ -6,6 +6,7 @@ import {
   BRANDS,
   PROMPT_CATEGORIES,
   PROVIDERS,
+  REASONING_EFFORTS,
   RESPONSE_SOURCES,
   RESPONSE_STATUSES,
   RUN_STATUSES,
@@ -16,6 +17,7 @@ import {
   type Prompt,
   type PromptCategory,
   type Provider,
+  type ReasoningEffort,
   type Response,
   type ResponseSource,
   type ResponseStatus,
@@ -42,6 +44,8 @@ export interface ModelRow {
   has_web_search: boolean;
   is_free: boolean;
   daily_limit: number | null;
+  max_output_tokens: number | null;
+  reasoning_effort: string | null;
   active: boolean;
   created_at: string;
 }
@@ -75,6 +79,7 @@ export interface ResponseRow {
   latency_ms: number | null;
   tokens_in: number | null;
   tokens_out: number | null;
+  truncated: boolean;
   created_at: string;
 }
 
@@ -90,9 +95,9 @@ export interface MentionRow {
 /** Column lists for selects, so reads and row types stay in step. */
 export const COLUMNS = {
   prompts: "id, text, category, active, created_at",
-  models: "id, api_model_id, display_name, provider, has_web_search, is_free, daily_limit, active, created_at",
+  models: "id, api_model_id, display_name, provider, has_web_search, is_free, daily_limit, max_output_tokens, reasoning_effort, active, created_at",
   runs: "id, started_at, finished_at, status, cost_estimate, error, total_tasks, done_tasks, is_dry_run, prompt_ids, model_ids, locked_until",
-  responses: "id, run_id, prompt_id, model_id, status, error, source, raw_text, cited_urls, latency_ms, tokens_in, tokens_out, created_at",
+  responses: "id, run_id, prompt_id, model_id, status, error, source, raw_text, cited_urls, latency_ms, tokens_in, tokens_out, truncated, created_at",
   mentions: "id, response_id, brand, position, sentiment, verified",
 } as const;
 
@@ -123,6 +128,8 @@ export function toModel(row: ModelRow): Model {
     hasWebSearch: row.has_web_search,
     isFree: row.is_free,
     dailyLimit: row.daily_limit,
+    maxOutputTokens: row.max_output_tokens,
+    reasoningEffort: row.reasoning_effort && isOneOf<ReasoningEffort>(REASONING_EFFORTS, row.reasoning_effort) ? row.reasoning_effort : null,
     active: row.active,
   };
 }
@@ -172,6 +179,7 @@ export function toResponse(row: ResponseRow): Response | null {
     latencyMs: row.latency_ms,
     tokensIn: row.tokens_in,
     tokensOut: row.tokens_out,
+    truncated: row.truncated ?? false,
     createdAt: row.created_at,
   };
 }
@@ -211,6 +219,8 @@ export function fromModelInput(input: ModelInput): Omit<ModelRow, "id" | "create
     has_web_search: input.hasWebSearch,
     is_free: input.isFree,
     daily_limit: input.dailyLimit,
+    max_output_tokens: input.maxOutputTokens,
+    reasoning_effort: input.reasoningEffort,
     active: input.active,
   };
 }
@@ -228,6 +238,7 @@ export interface ResponseInput {
   latencyMs: number | null;
   tokensIn: number | null;
   tokensOut: number | null;
+  truncated: boolean;
 }
 
 export function fromResponseInput(input: ResponseInput): Omit<ResponseRow, "id" | "created_at"> {
@@ -243,5 +254,6 @@ export function fromResponseInput(input: ResponseInput): Omit<ResponseRow, "id" 
     latency_ms: input.latencyMs,
     tokens_in: input.tokensIn,
     tokens_out: input.tokensOut,
+    truncated: input.truncated,
   };
 }

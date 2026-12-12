@@ -44,6 +44,7 @@ export default async function RunDetailPage({ params, searchParams }: PageProps<
   const facts = [
     { label: "Tasks done", value: `${run.doneTasks}/${run.totalTasks}` },
     { label: "Answered", value: String(run.okCount) },
+    { label: "Truncated", value: String(run.truncatedCount) },
     { label: "Errors", value: String(run.errorCount) },
     { label: "Skipped", value: String(run.skippedCount) },
     { label: "Manual answers", value: String(run.manualCount) },
@@ -79,7 +80,7 @@ export default async function RunDetailPage({ params, searchParams }: PageProps<
         {run.error ? <span className="font-medium">Stopped: {run.error}</span> : null}
       </div>
 
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-4 xl:grid-cols-8">
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-3 xl:grid-cols-9">
         {facts.map((f) => (
           <div key={f.label} className="bg-background p-4">
             <dt className="text-xs text-muted-foreground">{f.label}</dt>
@@ -112,7 +113,10 @@ export default async function RunDetailPage({ params, searchParams }: PageProps<
                       )}
                     >
                       <span className={cn("num", active ? "text-background/70" : "text-muted-foreground")}>{i + 1}</span>
-                      <span className="line-clamp-2">{p.text}</span>
+                      <span className="line-clamp-2">
+                        {p.text}
+                        {answersFor(p.id).some((r) => r.truncated) ? <span className="sr-only"> (has a truncated answer)</span> : null}
+                      </span>
                       <span className="num" title={run.analyzed ? `AeroLeads in ${count} of ${of} answers` : `${count} answers so far`}>
                         {count}/{of}
                       </span>

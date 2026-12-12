@@ -48,6 +48,8 @@ export interface RunSummary extends Run {
   okCount: number;
   errorCount: number;
   skippedCount: number;
+  /** API answers that stopped at the output-token cap. */
+  truncatedCount: number;
   /** Answers pasted from free web apps. */
   manualCount: number;
   promptCount: number;

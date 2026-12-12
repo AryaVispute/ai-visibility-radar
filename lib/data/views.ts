@@ -188,6 +188,7 @@ export function buildRuns(s: IndexedSnapshot): RunSummary[] {
         okCount: api.filter((r) => r.status === "ok").length,
         errorCount: api.filter((r) => r.status === "error").length,
         skippedCount: api.filter((r) => r.status === "skipped").length,
+        truncatedCount: api.filter((r) => r.truncated).length,
         manualCount: all.filter((r) => r.source === "manual").length,
         promptCount: new Set(responses.map((r) => r.promptId)).size,
         modelCount: new Set(responses.map((r) => r.modelId)).size,

@@ -422,3 +422,48 @@ substitutions and today's date to the report's Methodology; "Build it now."; the
   removed; the CLI dry run was kept.
 - **Open issue:** Muse Ember always reasons and uses the whole 1,000-token cap before
   answering. Reasoning can't be disabled.
+
+---
+
+## 7
+
+```text
+1. Muse Ember: option 1. Raise the cap to 2,500 tokens with low reasoning
+   effort for Muse only. Note this exception in CLAUDE.md and the report's
+   Methodology.
+
+2. Yes, add the built-in Markdown renderer (no new packages), keeping brand
+   highlighting.
+
+3. Truncation: answers cut off at the token cap can drop brands listed at
+   the end. Store a truncated boolean on responses (from the API's
+   finish_reason / stop reason) via a new small migration (don't run it),
+   show a "Truncated" badge on the run page, and raise the general cap from
+   1,000 to 1,500 tokens for all models, staying within free limits.
+   Check the OpenRouter daily budget still fits: 2 models × 20 prompts plus
+   the 3 requests already used today, with the 5 in reserve.
+
+Then tell me the migration to run and I'll run it before the full run.
+```
+
+**Summary.**
+
+- **Migration `0003_truncation.sql`:** adds `responses.truncated` and per-model
+  `max_output_tokens` / `reasoning_effort`. It backfills `truncated` for earlier
+  answers that used exactly 1,000 tokens.
+- **Providers:** they set `truncated` from the stop reason (OpenRouter/Groq
+  `finish_reason = "length"`, Gemini `MAX_TOKENS`) and send each model's cap and
+  reasoning effort.
+- **Caps:** the default cap is now 1,500. Muse Ember gets 2,500 at low reasoning effort,
+  noted in CLAUDE.md and the report's Methodology.
+- **Pacing:** Groq slows from 6 to 4 requests a minute, so 1,500-token answers fit its
+  8,000 tokens/min.
+- **Truncation in the UI:** "Truncated" badge on answer cards, a Truncated count on
+  the run page, and a column in the CLI summary.
+- **Markdown renderer:** dependency-free parser in `lib/markdown.ts` (headings, lists,
+  nested lists, tables, quotes, code, links). It renders as React elements with brand
+  underlining kept, without injecting raw HTML; only http(s) links are clickable.
+- **OpenRouter budget:** 3 of 50 used today, so 47 left ≥ 40 for the run + 5 reserve,
+  with 2 to spare.
+- **Checks:** typecheck and lint pass, and the mock build renders answers as lists with
+  underlines and no console errors.

@@ -84,18 +84,29 @@ app/api/runs/            POST /api/runs, POST /api/runs/[id]/process (admin only
 Checked on **2026-12-12** against the OpenRouter, Gemini and Groq model lists and
 free-tier limits. Source of truth: `lib/models.ts` (seeded by `npm run db:seed`).
 
-| Model | Provider | API id | Daily limit | Pace |
-|---|---|---|---|---|
-| Nemotron 3 Ultra (NVIDIA) | openrouter | `nvidia/nemotron-3-ultra-550b-a55b:free` | 20 | 15/min |
-| Muse Ember 1.1 (Meta) | openrouter | `meta/muse-ember-1.1:free` | 20 | 15/min |
-| Gemini 3.5 Flash Lite | google | `gemini-3.5-flash-lite` | 40 | 10/min |
-| Qwen3.8 27B | groq | `qwen/qwen3.8-27b` | 200 | 6/min |
-| ChatGPT / Claude / DeepSeek (free web apps) | manual | `manual/*` | never called | |
+| Model | Provider | API id | Daily limit | Pace | Output cap |
+|---|---|---|---|---|---|
+| Nemotron 3 Ultra (NVIDIA) | openrouter | `nvidia/nemotron-3-ultra-550b-a55b:free` | 20 | 15/min | 1,500 |
+| Muse Ember 1.1 (Meta) | openrouter | `meta/muse-ember-1.1:free` | 20 | 15/min | **2,500, reasoning effort low** |
+| Gemini 3.5 Flash Lite | google | `gemini-3.5-flash-lite` | 40 | 10/min | 1,500 |
+| Qwen3.8 27B | groq | `qwen/qwen3.8-27b` | 200 | 4/min | 1,500 |
+| ChatGPT / Claude / DeepSeek (free web apps) | manual | `manual/*` | never called | | |
+
+Output cap: 1,500 tokens for every model (raised from 1,000 on 2026-12-12 so fewer
+answers stop before listing every tool). Answers that stop at the cap are stored
+with `truncated = true` and badged "Truncated" on the run page.
+
+**Exception, Muse Ember only:** it always reasons and OpenRouter can't turn that
+off. At 1,000 tokens it spent the whole budget thinking and returned nothing; at
+low effort it still used ~650 tokens thinking. It gets 2,500 tokens with
+`reasoning_effort = low`, leaving roughly the same room for the answer as the
+others. Set per model in `lib/models.ts` (`maxOutputTokens`, `reasoningEffort`).
 
 Free limits behind those numbers:
 - OpenRouter: 20 req/min, 50 req/day per account shared by all `:free` models (<$10 credits).
 - Gemini 3.5 Flash Lite: 15 req/min, 250K tokens/min; daily cap not shown in AI Studio.
-- Groq free: 1,000 req/day, 8,000 tokens/min (the binding limit).
+- Groq free: 1,000 req/day, 8,000 tokens/min (the binding limit: ~5 answers of 1,500 tokens a minute, so we pace at 4).
+- OpenRouter budget for one full run: 2 models x 20 prompts = 40 requests, plus 5 kept in reserve.
 
 Substitutions: no free DeepSeek or Qwen on OpenRouter and no Llama chat model on
 Groq, so Qwen runs on Groq, Meta's Muse Ember replaces Llama, Nemotron was

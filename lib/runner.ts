@@ -66,6 +66,7 @@ export interface TaskEvent {
   status: ResponseStatus;
   latencyMs: number | null;
   error: string | null;
+  truncated: boolean;
   done: number;
   total: number;
 }
@@ -333,11 +334,11 @@ export async function processRun(runId: string, options: ProcessOptions): Promis
     const record = async (input: Omit<ResponseInput, "runId" | "source">, modelName: string, promptText: string) => {
       await saveResponse({ ...input, runId, source: "api" });
       done += 1;
-      onTask?.({ model: modelName, prompt: promptText, status: input.status, latencyMs: input.latencyMs, error: input.error, done, total: run.totalTasks });
+      onTask?.({ model: modelName, prompt: promptText, status: input.status, latencyMs: input.latencyMs, error: input.error, truncated: input.truncated, done, total: run.totalTasks });
     };
     const skip = (task: (typeof pending)[number], reason: string) =>
       record(
-        { promptId: task.prompt.id, modelId: task.model.id, status: "skipped", error: reason, rawText: "", citedUrls: [], latencyMs: null, tokensIn: null, tokensOut: null },
+        { promptId: task.prompt.id, modelId: task.model.id, status: "skipped", error: reason, rawText: "", citedUrls: [], latencyMs: null, tokensIn: null, tokensOut: null, truncated: false },
         task.model.displayName,
         task.prompt.text,
       );
@@ -382,7 +383,7 @@ export async function processRun(runId: string, options: ProcessOptions): Promis
           budget.set(model.id, (budget.get(model.id) ?? 0) - outcome.attempts);
           if (provider === "openrouter") openRouterBudget -= outcome.attempts;
 
-          const base = { promptId: prompt.id, modelId: model.id, citedUrls: [] as string[], latencyMs: null, tokensIn: null, tokensOut: null };
+          const base = { promptId: prompt.id, modelId: model.id, citedUrls: [] as string[], latencyMs: null, tokensIn: null, tokensOut: null, truncated: false };
           if (outcome.kind === "deferred") break;
           if (outcome.kind === "daily") {
             const reason = `Daily limit reached at the provider: ${outcome.message}. Resume skipped tasks tomorrow.`;
@@ -397,7 +398,7 @@ export async function processRun(runId: string, options: ProcessOptions): Promis
 
           const { result } = outcome;
           await record(
-            { ...base, status: "ok", error: null, rawText: result.text, citedUrls: result.citedUrls, latencyMs: result.latencyMs, tokensIn: result.tokensIn, tokensOut: result.tokensOut },
+            { ...base, status: "ok", error: null, rawText: result.text, citedUrls: result.citedUrls, latencyMs: result.latencyMs, tokensIn: result.tokensIn, tokensOut: result.tokensOut, truncated: result.truncated },
             model.displayName,
             prompt.text,
           );
@@ -441,6 +442,8 @@ export interface ModelRunSummary {
   model: string;
   provider: Provider;
   ok: number;
+  /** Answers that stopped at the output-token cap. */
+  truncated: number;
   error: number;
   skipped: number;
   avgLatencyMs: number | null;
@@ -453,10 +456,10 @@ export async function summarizeRun(runId: string): Promise<ModelRunSummary[]> {
   const run = await loadRun(runId);
   const [models, { data, error }] = await Promise.all([
     loadModels(run.modelIds),
-    db().from("responses").select("model_id, status, latency_ms").eq("run_id", runId).eq("source", "api"),
+    db().from("responses").select("model_id, status, latency_ms, truncated").eq("run_id", runId).eq("source", "api"),
   ]);
   if (error) fail("load responses", error);
-  const rows = (data ?? []) as { model_id: string; status: ResponseStatus; latency_ms: number | null }[];
+  const rows = (data ?? []) as { model_id: string; status: ResponseStatus; latency_ms: number | null; truncated: boolean }[];
   return Promise.all(
     models.map(async (m) => {
       const mine = rows.filter((r) => r.model_id === m.id);
@@ -465,6 +468,7 @@ export async function summarizeRun(runId: string): Promise<ModelRunSummary[]> {
         model: m.displayName,
         provider: m.provider,
         ok: mine.filter((r) => r.status === "ok").length,
+        truncated: mine.filter((r) => r.truncated).length,
         error: mine.filter((r) => r.status === "error").length,
         skipped: mine.filter((r) => r.status === "skipped").length,
         avgLatencyMs: latencies.length ? Math.round(latencies.reduce((a, b) => a + b, 0) / latencies.length) : null,

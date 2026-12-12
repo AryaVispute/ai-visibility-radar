@@ -185,7 +185,7 @@ export const supabaseSource: DataSource = {
     if (!run.data) throw new Error("This run no longer exists.");
     if ((model.data as { provider: string } | null)?.provider !== "manual") throw new Error("Pick one of the manual models (free web apps).");
     const { error } = await db.from("responses").insert(
-      fromResponseInput({ ...input, status: "ok", error: null, source: "manual", latencyMs: null, tokensIn: null, tokensOut: null }),
+      fromResponseInput({ ...input, status: "ok", error: null, source: "manual", latencyMs: null, tokensIn: null, tokensOut: null, truncated: false }),
     );
     if (error) {
       if (isDuplicate(error)) throw new DuplicateManualResponseError();

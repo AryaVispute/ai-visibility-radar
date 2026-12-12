@@ -4,10 +4,9 @@
  * No Google Search grounding: answers come from the model alone.
  */
 import "server-only";
-import { MAX_OUTPUT_TOKENS } from "../models";
 import { requireEnv } from "../supabase/env";
 import { asNumber, asString, dig, errorMessage, kindForStatus, mergeUrls, postJson, retryAfterMs, urlsInText } from "./http";
-import { ProviderError, type AskResult } from "./types";
+import { ProviderError, type AskOptions, type AskResult } from "./types";
 
 const BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
@@ -21,13 +20,16 @@ function quotaDetails(body: unknown): { daily: boolean; retryMs?: number } {
   return { daily: /PerDay/i.test(json), retryMs: Number.isFinite(seconds) ? seconds * 1000 : undefined };
 }
 
-export async function askGemini(apiModelId: string, question: string): Promise<AskResult> {
+export async function askGemini(apiModelId: string, question: string, options: AskOptions): Promise<AskResult> {
   const res = await postJson(
     `${BASE}/${encodeURIComponent(apiModelId)}:generateContent`,
     { "x-goog-api-key": requireEnv("GEMINI_API_KEY") },
     {
       contents: [{ role: "user", parts: [{ text: question }] }],
-      generationConfig: { maxOutputTokens: MAX_OUTPUT_TOKENS },
+      generationConfig: {
+        maxOutputTokens: options.maxOutputTokens,
+        ...(options.reasoningEffort ? { thinkingConfig: { thinkingLevel: options.reasoningEffort } } : {}),
+      },
     },
   );
 
@@ -60,6 +62,7 @@ export async function askGemini(apiModelId: string, question: string): Promise<A
     tokensIn: asNumber(dig(usage, "promptTokenCount")),
     tokensOut: output === null && thoughts === null ? null : (output ?? 0) + (thoughts ?? 0),
     latencyMs: res.latencyMs,
+    truncated: asString(dig(candidate, "finishReason")) === "MAX_TOKENS",
     cost: null,
   };
 }

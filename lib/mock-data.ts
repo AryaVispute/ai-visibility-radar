@@ -130,6 +130,8 @@ export const MODELS: Model[] = LEGACY_PAID_MODELS.map((m) => ({
   hasWebSearch: m.hasWebSearch,
   isFree: m.isFree,
   dailyLimit: m.dailyLimit,
+  maxOutputTokens: m.maxOutputTokens,
+  reasoningEffort: m.reasoningEffort,
   active: true,
 }));
 
@@ -348,6 +350,7 @@ function buildDataset() {
           latencyMs,
           tokensIn: Math.round(prompt.text.length / 4),
           tokensOut: Math.round(rawText.length / 4),
+          truncated: false,
           createdAt: startedAt,
         });
       }

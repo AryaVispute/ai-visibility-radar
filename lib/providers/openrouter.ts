@@ -4,10 +4,9 @@
  * /docs/use-cases/usage-accounting (usage.cost is included automatically).
  */
 import "server-only";
-import { MAX_OUTPUT_TOKENS } from "../models";
 import { requireEnv } from "../supabase/env";
 import { asNumber, asString, dig, errorMessage, kindForStatus, mergeUrls, postJson, retryAfterMs, stripThinking, urlsInText } from "./http";
-import { ProviderError, type AskResult } from "./types";
+import { ProviderError, type AskOptions, type AskResult } from "./types";
 
 const BASE = "https://openrouter.ai/api/v1";
 const APP_TITLE = "AI Visibility Radar";
@@ -38,14 +37,15 @@ function isDailyLimit(body: unknown, h: Headers): boolean {
   return h.get("x-ratelimit-remaining") === "0" && (limit === 50 || limit === 1000);
 }
 
-export async function askOpenRouter(apiModelId: string, question: string): Promise<AskResult> {
+export async function askOpenRouter(apiModelId: string, question: string, options: AskOptions): Promise<AskResult> {
   if (!isFreeOpenRouterId(apiModelId)) {
     throw new ProviderError("other", `Refused: ${apiModelId} is not a ":free" OpenRouter model`);
   }
   const res = await postJson(`${BASE}/chat/completions`, headers(), {
     model: apiModelId,
     messages: [{ role: "user", content: question }],
-    max_tokens: MAX_OUTPUT_TOKENS,
+    max_tokens: options.maxOutputTokens,
+    ...(options.reasoningEffort ? { reasoning: { effort: options.reasoningEffort } } : {}),
   });
 
   // OpenRouter can return 200 with an error object when the upstream provider fails.
@@ -62,9 +62,12 @@ export async function askOpenRouter(apiModelId: string, question: string): Promi
   const cited = Array.isArray(annotations)
     ? annotations.map((a) => asString(dig(a, "url_citation", "url"))).filter(Boolean)
     : [];
+  const finish = asString(dig(res.body, "choices", 0, "finish_reason"));
   if (!text) {
-    const finish = asString(dig(res.body, "choices", 0, "finish_reason"));
-    throw new ProviderError("other", finish === "length" ? "Empty answer: the 1,000-token limit was used up before any answer text" : "Empty answer from the model");
+    throw new ProviderError(
+      "other",
+      finish === "length" ? `Empty answer: the ${options.maxOutputTokens.toLocaleString("en-US")}-token limit was used up before any answer text` : "Empty answer from the model",
+    );
   }
   return {
     text,
@@ -72,6 +75,7 @@ export async function askOpenRouter(apiModelId: string, question: string): Promi
     tokensIn: asNumber(dig(res.body, "usage", "prompt_tokens")),
     tokensOut: asNumber(dig(res.body, "usage", "completion_tokens")),
     latencyMs: res.latencyMs,
+    truncated: finish === "length",
     cost: asNumber(dig(res.body, "usage", "cost")),
   };
 }

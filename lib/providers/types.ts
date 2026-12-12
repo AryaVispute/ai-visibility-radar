@@ -1,5 +1,5 @@
 /** Shared interface for every model provider. */
-import type { Provider } from "../types";
+import type { Provider, ReasoningEffort } from "../types";
 
 export interface AskResult {
   text: string;
@@ -7,6 +7,8 @@ export interface AskResult {
   tokensIn: number | null;
   tokensOut: number | null;
   latencyMs: number;
+  /** The provider stopped at the output-token cap. */
+  truncated: boolean;
   /** Cost the provider reports for this call; null when it doesn't report one. */
   cost: number | null;
 }
@@ -42,4 +44,12 @@ export interface AskModel {
   provider: Provider;
   apiModelId: string;
   isFree: boolean;
+  maxOutputTokens: number | null;
+  reasoningEffort: ReasoningEffort | null;
+}
+
+/** Per-call settings derived from the model. */
+export interface AskOptions {
+  maxOutputTokens: number;
+  reasoningEffort: ReasoningEffort | null;
 }

@@ -97,6 +97,11 @@ function Methodology({ prompts, models: allModels, latestRunAt, firstRunAt, runC
                   They are labelled as manual samples wherever they appear.
                 </li>
                 <li>
+                  Answers are capped at <span className="num">1,500</span> output tokens. Muse Ember is the one exception: it always reasons before
+                  answering and that can&apos;t be switched off, so it gets <span className="num">2,500</span> tokens at low reasoning effort, leaving
+                  similar room for the answer. Answers that hit the cap are marked truncated, since brands listed at the end may be missing.
+                </li>
+                <li>
                   Model lineup and free-tier limits checked on <span className="num">{formatDate(LINEUP_CHECKED_ON)}</span>.
                 </li>
               </ul>
