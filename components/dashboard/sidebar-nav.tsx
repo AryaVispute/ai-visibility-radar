@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ExternalLink } from "lucide-react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { DASHBOARD_NAV } from "./nav-items";
 
@@ -12,6 +13,8 @@ function isActive(pathname: string, href: string) {
 
 interface SidebarNavProps {
   onNavigate?: () => void;
+  /** Rendered above the footer links, e.g. the admin status. */
+  footer?: ReactNode;
 }
 
 /** Reads the current path to mark the active item. Wrap in Suspense. */
@@ -20,7 +23,7 @@ export function SidebarNav(props: SidebarNavProps) {
 }
 
 /** Static nav used as the Suspense fallback while the path streams in. */
-export function SidebarNavLinks({ pathname, onNavigate }: SidebarNavProps & { pathname: string }) {
+export function SidebarNavLinks({ pathname, onNavigate, footer }: SidebarNavProps & { pathname: string }) {
   return (
     <nav aria-label="Dashboard" className="flex flex-1 flex-col gap-6">
       <ul className="space-y-0.5">
@@ -44,7 +47,8 @@ export function SidebarNavLinks({ pathname, onNavigate }: SidebarNavProps & { pa
           );
         })}
       </ul>
-      <div className="mt-auto space-y-0.5 border-t pt-4">
+      <div className="mt-auto space-y-2 border-t pt-4">
+        {footer}
         <Link
           href="/report"
           onClick={onNavigate}

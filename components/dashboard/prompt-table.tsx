@@ -1,7 +1,9 @@
 "use client";
 
-import { Pencil, Plus, Search, Trash2 } from "lucide-react";
-import { useMemo, useState } from "react";
+import Link from "next/link";
+import { Lock, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { useMemo, useState, useTransition } from "react";
+import { createPromptAction, deletePromptAction, setPromptActiveAction, updatePromptAction } from "@/app/dashboard/prompts/actions";
 import { CategoryTag } from "@/components/shared/category-tag";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
@@ -22,15 +24,31 @@ function truncate(text: string, n = 56) {
   return text.length > n ? `${text.slice(0, n - 1)}…` : text;
 }
 
-/** Prompt bank with search, category filter and local add/edit/delete. */
-export function PromptTable({ initialPrompts }: { initialPrompts: Prompt[] }) {
+interface PromptTableProps {
+  initialPrompts: Prompt[];
+  /** Write controls are disabled unless the visitor is signed in as admin. */
+  isAdmin: boolean;
+}
+
+/** Prompt bank with search and category filter. Writes go through server actions. */
+export function PromptTable({ initialPrompts, isAdmin }: PromptTableProps) {
   const notify = useNotify();
   const [prompts, setPrompts] = useState(initialPrompts);
+  // Adopt fresh server data after a write re-renders the page.
+  const [syncedFrom, setSyncedFrom] = useState(initialPrompts);
+  if (syncedFrom !== initialPrompts) {
+    setSyncedFrom(initialPrompts);
+    setPrompts(initialPrompts);
+  }
+
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [editing, setEditing] = useState<Prompt | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [deleting, setDeleting] = useState<Prompt | null>(null);
+  const [pendingId, setPendingId] = useState<string | null>(null);
+  const [deletePending, startDelete] = useTransition();
+  const [, startToggle] = useTransition();
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -49,30 +67,65 @@ export function PromptTable({ initialPrompts }: { initialPrompts: Prompt[] }) {
     setDialogOpen(true);
   }
 
-  function save(draft: PromptDraft) {
-    if (editing) {
-      setPrompts((list) => list.map((p) => (p.id === editing.id ? { ...p, ...draft } : p)));
-      notify({ title: "Prompt saved", message: truncate(draft.text) });
-    } else {
-      setPrompts((list) => [...list, { id: `p-${crypto.randomUUID().slice(0, 8)}`, ...draft }]);
-      notify({ title: "Prompt added", message: draft.active ? "It will be asked in the next run." : "Paused until you activate it." });
+  async function save(draft: PromptDraft): Promise<string | null> {
+    const result = editing ? await updatePromptAction(editing.id, draft) : await createPromptAction(draft);
+    if (!result.ok) {
+      notify({ title: editing ? "Prompt not saved" : "Prompt not added", message: result.error, kind: "error" });
+      return result.error;
     }
+    const saved = result.data;
+    // The server re-render may already include the row, so replace by id rather than append.
+    setPrompts((list) => (list.some((p) => p.id === saved.id) ? list.map((p) => (p.id === saved.id ? saved : p)) : [...list, saved]));
+    notify(
+      editing
+        ? { title: "Prompt saved", message: truncate(saved.text) }
+        : { title: "Prompt added", message: saved.active ? "It will be asked in the next run." : "Paused until you activate it." },
+    );
     setDialogOpen(false);
+    return null;
   }
 
   function toggle(prompt: Prompt, active: boolean) {
-    setPrompts((list) => list.map((p) => (p.id === prompt.id ? { ...p, active } : p)));
-    notify({ title: active ? "Prompt activated" : "Prompt paused", message: truncate(prompt.text) });
+    setPendingId(prompt.id);
+    startToggle(async () => {
+      const result = await setPromptActiveAction(prompt.id, active);
+      setPendingId(null);
+      if (!result.ok) {
+        notify({ title: "Prompt not changed", message: result.error, kind: "error" });
+        return;
+      }
+      setPrompts((list) => list.map((p) => (p.id === prompt.id ? result.data : p)));
+      notify({ title: active ? "Prompt activated" : "Prompt paused", message: truncate(prompt.text) });
+    });
   }
 
   function remove(prompt: Prompt) {
-    setPrompts((list) => list.filter((p) => p.id !== prompt.id));
-    setDeleting(null);
-    notify({ title: "Prompt deleted", message: truncate(prompt.text), kind: "deleted" });
+    startDelete(async () => {
+      const result = await deletePromptAction(prompt.id);
+      setDeleting(null);
+      if (!result.ok) {
+        notify({ title: "Prompt not deleted", message: result.error, kind: "error" });
+        return;
+      }
+      setPrompts((list) => list.filter((p) => p.id !== prompt.id));
+      notify({ title: "Prompt deleted", message: truncate(prompt.text), kind: "deleted" });
+    });
   }
 
   return (
     <div className="space-y-5">
+      {!isAdmin ? (
+        <div className="flex flex-col gap-3 rounded-lg border border-dashed px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-center gap-2 text-muted-foreground">
+            <Lock aria-hidden className="size-4 shrink-0" />
+            View only. Sign in as admin to add, edit or delete prompts.
+          </p>
+          <Button asChild variant="outline" size="sm">
+            <Link href="/admin">Sign in</Link>
+          </Button>
+        </div>
+      ) : null}
+
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="grid gap-1.5">
@@ -99,7 +152,7 @@ export function PromptTable({ initialPrompts }: { initialPrompts: Prompt[] }) {
             </Select>
           </div>
         </div>
-        <Button onClick={openAdd}>
+        <Button onClick={openAdd} disabled={!isAdmin}>
           <Plus aria-hidden /> Add prompt
         </Button>
       </div>
@@ -111,7 +164,11 @@ export function PromptTable({ initialPrompts }: { initialPrompts: Prompt[] }) {
 
       {visible.length === 0 ? (
         prompts.length === 0 ? (
-          <EmptyState title="Your prompt bank is empty" description="Add the questions your buyers ask AI assistants. Each one is asked to every model on each run." action={<Button onClick={openAdd}>Add prompt</Button>} />
+          <EmptyState
+            title="Your prompt bank is empty"
+            description="Add the questions your buyers ask AI assistants. Each one is asked to every model on each run."
+            action={isAdmin ? <Button onClick={openAdd}>Add prompt</Button> : undefined}
+          />
         ) : (
           <EmptyState
             icon={Search}
@@ -150,14 +207,19 @@ export function PromptTable({ initialPrompts }: { initialPrompts: Prompt[] }) {
                     <CategoryTag category={p.category} />
                   </TableCell>
                   <TableCell>
-                    <Switch checked={p.active} onCheckedChange={(v) => toggle(p, v)} aria-label={`${p.active ? "Pause" : "Activate"} prompt: ${p.text}`} />
+                    <Switch
+                      checked={p.active}
+                      disabled={!isAdmin || pendingId === p.id}
+                      onCheckedChange={(v) => toggle(p, v)}
+                      aria-label={`${p.active ? "Pause" : "Activate"} prompt: ${p.text}`}
+                    />
                   </TableCell>
                   <TableCell className="pr-4 text-right">
                     <div className="flex justify-end gap-1">
-                      <Button variant="ghost" size="icon-sm" onClick={() => openEdit(p)} aria-label={`Edit prompt: ${p.text}`}>
+                      <Button variant="ghost" size="icon-sm" disabled={!isAdmin} onClick={() => openEdit(p)} aria-label={`Edit prompt: ${p.text}`}>
                         <Pencil aria-hidden />
                       </Button>
-                      <Button variant="ghost" size="icon-sm" onClick={() => setDeleting(p)} aria-label={`Delete prompt: ${p.text}`}>
+                      <Button variant="ghost" size="icon-sm" disabled={!isAdmin} onClick={() => setDeleting(p)} aria-label={`Delete prompt: ${p.text}`}>
                         <Trash2 aria-hidden />
                       </Button>
                     </div>
@@ -170,7 +232,7 @@ export function PromptTable({ initialPrompts }: { initialPrompts: Prompt[] }) {
       )}
 
       <PromptDialog open={dialogOpen} onOpenChange={setDialogOpen} initial={editing} existingTexts={prompts.map((p) => p.text)} onSave={save} />
-      <DeletePromptDialog prompt={deleting} onOpenChange={(open) => !open && setDeleting(null)} onConfirm={remove} />
+      <DeletePromptDialog prompt={deleting} onOpenChange={(open) => !open && setDeleting(null)} onConfirm={remove} pending={deletePending} />
     </div>
   );
 }

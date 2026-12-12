@@ -9,30 +9,56 @@ import { ActVisual, AskVisual, ExtractVisual } from "@/components/marketing/step
 import { PinnedSteps, type Step } from "@/components/pinned-steps";
 import { DemoBadge } from "@/components/shared/demo-badge";
 import { Button } from "@/components/ui/button";
-import { getDashboardStats, getGapList, getInsights, getModels, getRunDetail, getShareOfVoice } from "@/lib/data";
+import { getDashboardStats, getGapList, getInsights, getModels, getPrompts, getRunDetail, getShareOfVoice } from "@/lib/data";
+import { NoRunsYet } from "@/components/shared/no-runs";
 import { ordinalPosition, pct } from "@/lib/format";
 import { OWN_BRAND } from "@/lib/types";
 
+/** Shown in "How it works" before any run exists. Describes the process, not results. */
+const ILLUSTRATIVE_MENTIONS = [
+  { brand: "Apollo", position: 1, verified: true },
+  { brand: "Hunter", position: 2, verified: true },
+  { brand: "AeroLeads", position: 3, verified: false },
+];
+const ILLUSTRATIVE_GAP = {
+  prompt: "What's a cheaper alternative to ZoomInfo for a startup?",
+  competitors: ["Apollo", "Lusha", "Hunter"],
+  missing: 5,
+  total: 7,
+  action: "Publish a “ZoomInfo alternatives” page that includes AeroLeads",
+};
+
 export default async function LandingPage() {
-  const [stats, sov, gaps, insights, models] = await Promise.all([getDashboardStats(), getShareOfVoice(), getGapList(), getInsights(), getModels()]);
-  const run = await getRunDetail(stats.run.id);
+  const [stats, sov, gaps, insights, models, prompts] = await Promise.all([
+    getDashboardStats(),
+    getShareOfVoice(),
+    getGapList(),
+    getInsights(),
+    getModels(),
+    getPrompts(),
+  ]);
+  const run = stats ? await getRunDetail(stats.run.id) : null;
+  const activePrompts = prompts.filter((p) => p.active);
 
   // A real gap from the latest run: competitors named, AeroLeads absent.
-  const sampleGap = gaps.find((g) => g.prompt.category === "alternative") ?? gaps[0];
+  const sampleGap = gaps?.find((g) => g.prompt.category === "alternative") ?? gaps?.[0];
   const sampleResponse = sampleGap?.gapResponses[0];
   const sampleModel = models.find((m) => m.id === sampleResponse?.modelId);
 
   // A response where AeroLeads is mentioned, to illustrate extraction.
   const extractSample = run?.responses.find((r) => r.mentions.some((m) => m.brand === OWN_BRAND) && r.mentions.length >= 3);
-  const extractRows = (extractSample?.mentions ?? []).slice(0, 4).map((m) => ({ brand: m.brand, position: m.position, verified: m.verified }));
-  const topRecommendation = insights.recommendations[0];
-  const ownRank = sov.findIndex((r) => r.brand === OWN_BRAND) + 1;
+  // Before the first run, the step visuals fall back to an illustration of the process.
+  const extractRows = extractSample
+    ? extractSample.mentions.slice(0, 4).map((m) => ({ brand: m.brand, position: m.position, verified: m.verified }))
+    : ILLUSTRATIVE_MENTIONS;
+  const topRecommendation = insights?.recommendations[0];
+  const ownRank = sov ? sov.findIndex((r) => r.brand === OWN_BRAND) + 1 : 0;
 
   const steps: Step[] = [
     {
       title: "Ask the models what buyers ask",
-      body: `Every week, ${run?.prompts.length ?? 40} questions written the way sales managers and recruiters actually type them go to ${models.length} models, including ones that search the web.`,
-      visual: <AskVisual prompt={sampleGap?.prompt.text ?? ""} models={models} />,
+      body: `Every week, ${activePrompts.length} questions written the way sales managers and recruiters actually type them go to ${models.length} models, including ones that search the web.`,
+      visual: <AskVisual prompt={sampleGap?.prompt.text ?? activePrompts[0]?.text ?? ILLUSTRATIVE_GAP.prompt} models={models} />,
     },
     {
       title: "Extract and verify every mention",
@@ -44,11 +70,15 @@ export default async function LandingPage() {
       body: "Prompts where competitors are named and AeroLeads isn't become a to-do list: pages to get listed on, comparisons to publish, guides to write.",
       visual: (
         <ActVisual
-          prompt={topRecommendation?.prompt.text ?? ""}
-          competitors={(topRecommendation?.competitors ?? []).slice(0, 3).map((c) => c.brand)}
-          missing={topRecommendation?.gapResponses ?? 0}
-          total={topRecommendation?.totalResponses ?? 0}
-          action={topRecommendation?.action ?? ""}
+          {...(topRecommendation
+            ? {
+                prompt: topRecommendation.prompt.text,
+                competitors: topRecommendation.competitors.slice(0, 3).map((c) => c.brand),
+                missing: topRecommendation.gapResponses,
+                total: topRecommendation.totalResponses,
+                action: topRecommendation.action,
+              }
+            : ILLUSTRATIVE_GAP)}
         />
       ),
     },
@@ -108,32 +138,41 @@ export default async function LandingPage() {
           </section>
 
           <section data-chapter="Preview" className="border-t px-5 py-20 md:px-10 md:py-28">
+            {stats && sov && gaps ? (
+              <>
             <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
-              <div className="space-y-3">
-                <h2 className="text-3xl font-semibold leading-tight tracking-tight md:text-5xl">This week, in numbers.</h2>
-                <p className="max-w-[60ch] text-lg text-muted-foreground">
-                  AeroLeads ranks #{ownRank} of {sov.length} brands by share of voice across {stats.responseCount} answers.
-                </p>
-              </div>
-              <DemoBadge />
-            </div>
-            <dl className="mb-14 grid grid-cols-2 gap-x-6 gap-y-10 border-y py-10 lg:grid-cols-4">
-              {[
-                { label: "Share of voice", value: pct(stats.ownShare) },
-                { label: "Average position", value: ordinalPosition(stats.avgPosition) },
-                { label: "Prompts with AeroLeads", value: `${stats.promptsAppearing}/${stats.promptsTotal}` },
-                { label: "Prompts with gaps", value: String(gaps.length) },
-              ].map((f) => (
-                <div key={f.label}>
-                  <dt className="text-sm text-muted-foreground">{f.label}</dt>
-                  <dd className="num mt-2 text-5xl font-medium tracking-tight md:text-6xl">{f.value}</dd>
+                  <div className="space-y-3">
+                    <h2 className="text-3xl font-semibold leading-tight tracking-tight md:text-5xl">This week, in numbers.</h2>
+                    <p className="max-w-[60ch] text-lg text-muted-foreground">
+                      AeroLeads ranks #{ownRank} of {sov.length} brands by share of voice across {stats.responseCount} answers.
+                    </p>
+                  </div>
+                  <DemoBadge />
                 </div>
-              ))}
-            </dl>
-            <div className="max-w-3xl">
-              <h3 className="mb-4 font-semibold">Share of voice by brand</h3>
-              <ShareOfVoiceBar data={sov} />
-            </div>
+                <dl className="mb-14 grid grid-cols-2 gap-x-6 gap-y-10 border-y py-10 lg:grid-cols-4">
+                  {[
+                    { label: "Share of voice", value: pct(stats.ownShare) },
+                    { label: "Average position", value: ordinalPosition(stats.avgPosition) },
+                    { label: "Prompts with AeroLeads", value: `${stats.promptsAppearing}/${stats.promptsTotal}` },
+                    { label: "Prompts with gaps", value: String(gaps.length) },
+                  ].map((f) => (
+                    <div key={f.label}>
+                      <dt className="text-sm text-muted-foreground">{f.label}</dt>
+                      <dd className="num mt-2 text-5xl font-medium tracking-tight md:text-6xl">{f.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="max-w-3xl">
+                  <h3 className="mb-4 font-semibold">Share of voice by brand</h3>
+                  <ShareOfVoiceBar data={sov} />
+                </div>
+              </>
+            ) : (
+              <>
+                <h2 className="mb-10 text-3xl font-semibold leading-tight tracking-tight md:text-5xl">This week, in numbers.</h2>
+                <NoRunsYet className="max-w-2xl" />
+              </>
+            )}
           </section>
 
           <section data-chapter="Report" className="border-t px-5 py-20 md:px-10 md:py-32">

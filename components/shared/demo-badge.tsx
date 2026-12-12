@@ -1,7 +1,9 @@
+import { isDemoData } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
-/** Marks figures generated from mock data. Remove once real runs exist. */
+/** Marks figures generated from mock data. Renders nothing when DATA_SOURCE=supabase. Server component. */
 export function DemoBadge({ className }: { className?: string }) {
+  if (!isDemoData()) return null;
   return (
     <span
       title="Generated sample data. No real AI models were queried."

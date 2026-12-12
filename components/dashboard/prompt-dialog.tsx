@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useTransition, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
@@ -9,8 +9,9 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { capitalize } from "@/lib/format";
 import { PROMPT_CATEGORIES, type Prompt, type PromptCategory } from "@/lib/types";
+import { PROMPT_MIN as MIN_LENGTH } from "@/lib/validation";
 
-export type PromptDraft = Omit<Prompt, "id">;
+export type PromptDraft = Pick<Prompt, "text" | "category" | "active">;
 
 interface PromptDialogProps {
   open: boolean;
@@ -18,16 +19,16 @@ interface PromptDialogProps {
   /** Prompt being edited; null to add a new one. */
   initial: Prompt | null;
   existingTexts: string[];
-  onSave: (draft: PromptDraft) => void;
+  /** Resolves to an error message, or null when saved. */
+  onSave: (draft: PromptDraft) => Promise<string | null>;
 }
-
-const MIN_LENGTH = 12;
 
 function PromptForm({ initial, existingTexts, onSave, onCancel }: Omit<PromptDialogProps, "open" | "onOpenChange"> & { onCancel: () => void }) {
   const [text, setText] = useState(initial?.text ?? "");
   const [category, setCategory] = useState<PromptCategory>(initial?.category ?? "discovery");
   const [active, setActive] = useState(initial?.active ?? true);
   const [error, setError] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
 
   function submit(e: FormEvent) {
     e.preventDefault();
@@ -41,7 +42,10 @@ function PromptForm({ initial, existingTexts, onSave, onCancel }: Omit<PromptDia
       setError("This prompt is already in the bank.");
       return;
     }
-    onSave({ text: trimmed, category, active });
+    startTransition(async () => {
+      const serverError = await onSave({ text: trimmed, category, active });
+      if (serverError) setError(serverError);
+    });
   }
 
   return (
@@ -62,7 +66,7 @@ function PromptForm({ initial, existingTexts, onSave, onCancel }: Omit<PromptDia
           autoFocus
         />
         {error ? (
-          <p id="prompt-error" className="text-sm font-medium">
+          <p id="prompt-error" role="alert" className="text-sm font-medium">
             {error}
           </p>
         ) : (
@@ -99,7 +103,9 @@ function PromptForm({ initial, existingTexts, onSave, onCancel }: Omit<PromptDia
         <Button type="button" variant="outline" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit">{initial ? "Save prompt" : "Add prompt"}</Button>
+        <Button type="submit" disabled={pending}>
+          {pending ? "Saving…" : initial ? "Save prompt" : "Add prompt"}
+        </Button>
       </DialogFooter>
     </form>
   );

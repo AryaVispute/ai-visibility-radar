@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/dashboard/page-header";
 import { Panel } from "@/components/dashboard/panel";
 import { RecommendationList } from "@/components/dashboard/recommendation-list";
 import { EmptyState } from "@/components/shared/empty-state";
+import { NoRunsYet } from "@/components/shared/no-runs";
 import { getFilterOptions, getInsights } from "@/lib/data";
 import { parseFilter } from "@/lib/search-params";
 
@@ -14,6 +15,14 @@ export const metadata: Metadata = { title: "Insights" };
 export default async function InsightsPage({ searchParams }: PageProps<"/dashboard/insights">) {
   const filter = parseFilter(await searchParams);
   const [options, insights] = await Promise.all([getFilterOptions(filter), getInsights(filter)]);
+  if (!options || !insights) {
+    return (
+      <div className="space-y-8">
+        <PageHeader title="Insights" description="Where models get their answers, and what to publish or pitch so AeroLeads shows up in them." />
+        <NoRunsYet />
+      </div>
+    );
+  }
   const targets = insights.domains.filter((d) => d.outreachTarget && d.missingAeroLeads).length;
 
   return (
@@ -36,7 +45,7 @@ export default async function InsightsPage({ searchParams }: PageProps<"/dashboa
         }
       >
         {insights.domains.length === 0 ? (
-          <EmptyState icon={Globe} title="No cited sources" description="The selected model answers from training data and doesn't cite URLs. Choose GPT-5, Gemini or Perplexity, or all models." />
+          <EmptyState icon={Globe} title="No cited sources" description="The selected model answers from training data and doesn't cite URLs. Choose a model with web search, or all models." />
         ) : (
           <DomainTable domains={insights.domains} runId={options.selectedRunId} />
         )}

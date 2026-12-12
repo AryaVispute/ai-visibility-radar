@@ -7,10 +7,11 @@ const KIND_LABEL: Record<SourceKind, string> = {
   "review-directory": "Review directory",
   community: "Community",
   vendor: "Vendor site",
+  other: "Other",
 };
 
-function ListsStatus({ value }: { value: boolean | null }) {
-  if (value === null) return <span className="text-muted-foreground">n/a</span>;
+function ListsStatus({ value, kind }: { value: boolean | null; kind: SourceKind }) {
+  if (value === null) return <span className="text-muted-foreground">{kind === "vendor" ? "n/a" : "Not checked"}</span>;
   return value ? <span>Lists AeroLeads</span> : <span className="font-semibold">Missing AeroLeads</span>;
 }
 
@@ -64,7 +65,7 @@ export function DomainTable({ domains, runId }: { domains: DomainStat[]; runId: 
                     </ul>
                   </div>
                   <div className="flex gap-4 text-xs md:justify-end">
-                    <ListsStatus value={p.listsAeroLeads} />
+                    <ListsStatus value={p.listsAeroLeads} kind={d.kind} />
                     <span className="num text-muted-foreground">{p.citations}×</span>
                   </div>
                 </li>

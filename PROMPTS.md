@@ -143,27 +143,10 @@ to run it.
   uneven heatmap columns, misaligned stat cards, a tall mobile hero and clipped step
   visuals found in screenshots.
 
+
 ---
 
 ## 2
-
-Pasted environment variable template (values were placeholders; omitted here):
-
-```text
-NEXT_PUBLIC_SUPABASE_URL=<redacted>
-NEXT_PUBLIC_SUPABASE_ANON_KEY=<redacted>
-SUPABASE_SERVICE_ROLE_KEY=<redacted>
-ADMIN_SECRET=<redacted>
-DATA_SOURCE=<redacted>
-```
-
-**Summary.** Documented `DATA_SOURCE`, the Supabase keys, `ADMIN_SECRET` and
-`OPENROUTER_API_KEY` in `.env.example` with notes on which are server-only. The user
-stopped the task before it was committed.
-
----
-
-## 3
 
 ```text
 NEXT_PUBLIC_SUPABASE_URL=<redacted>
@@ -178,3 +161,109 @@ Create .env.local with this content and dont add the values of it in prompt.md o
 **Summary.** Created `.env.local` with the supplied values (file mode 600). `git status`
 does not list it; `git status --ignored` shows it as ignored via the `.env*` rule in
 `.gitignore`. Secret values are not recorded here or in any committed file.
+
+---
+
+## 4
+
+```text
+Prompt 2 — Connect Supabase. My Supabase credentials and ADMIN_SECRET are
+already in .env.local (read variable names from there; never print the values).
+
+1. SUPABASE CLIENTS
+- Install @supabase/supabase-js and @supabase/ssr.
+- /lib/supabase/server.ts: a server-only client using SUPABASE_SERVICE_ROLE_KEY
+  (import "server-only" so it can never reach the browser).
+- /lib/supabase/public.ts: a read-only client using the anon key.
+
+2. DATABASE SCHEMA — write /supabase/migrations/0001_init.sql (do NOT run it;
+I'll run it in the Supabase SQL Editor):
+- prompts (id uuid pk, text, category with check constraint: discovery |
+  comparison | alternative | how-to, active boolean, created_at)
+- models (id uuid pk, openrouter_id unique, display_name, has_web_search,
+  active, created_at)
+- runs (id uuid pk, started_at, finished_at, status with check constraint:
+  queued | running | completed | failed, cost_estimate numeric, error text)
+- responses (id uuid pk, run_id fk → runs on delete cascade, prompt_id fk,
+  model_id fk, raw_text, cited_urls jsonb default '[]', latency_ms,
+  created_at; unique (run_id, prompt_id, model_id))
+- mentions (id uuid pk, response_id fk → responses on delete cascade, brand,
+  position int, sentiment with check constraint: positive | neutral |
+  negative, verified boolean)
+- Indexes on every foreign key and on mentions(brand).
+- Enable Row Level Security on ALL tables. Policies: public SELECT on all
+  tables (the report is public). No INSERT/UPDATE/DELETE policies at all;
+  every write goes through the server with the service role key.
+- Add comments in the SQL explaining each table.
+Keep /lib/types.ts in sync with this schema (camelCase in TS, snake_case in
+SQL, with mapper functions in one place).
+
+3. SEED SCRIPT — scripts/seed.ts (run with npx tsx):
+- Insert the 40 prompts from /lib/mock-data.ts.
+- Insert 7 models. Look up the CURRENT model IDs on openrouter.ai/models
+  (don't guess from memory): one each for Claude, GPT, Gemini, Llama,
+  DeepSeek, Qwen, and a Perplexity Sonar model with web search. Note the
+  IDs and today's date in CLAUDE.md.
+- Idempotent: safe to run twice (upsert on prompt text / openrouter_id).
+- Add "db:seed" to package.json scripts.
+
+4. DATA LAYER SWITCH
+- /lib/data.ts reads DATA_SOURCE ("mock" | "supabase") and calls either the
+  existing mock functions or new Supabase implementations in
+  /lib/data/supabase.ts. Same function names and return types, so no UI
+  component changes.
+- Supabase implementations fetch raw rows and reuse the SAME functions from
+  /lib/metrics.ts. No duplicate metric logic in SQL.
+- With DATA_SOURCE=supabase and no runs yet, every page shows a proper empty
+  state ("No runs yet — the first run will appear here"), not errors or
+  zeros pretending to be data.
+- The "Demo data" badge only shows when DATA_SOURCE=mock.
+
+5. PROMPT BANK BECOMES REAL
+- Add/edit/delete/toggle on /dashboard/prompts use Next.js server actions with
+  the server client. Validate input with Zod.
+- Protect all writes: a simple /admin page where I enter ADMIN_SECRET, which
+  sets an httpOnly, secure, sameSite cookie. Server actions reject writes
+  without a valid cookie. Viewing stays public. Show an "Admin" / "View only"
+  indicator in the sidebar.
+- Use the Notification Stack component for success/error messages.
+
+6. CHECKS
+- Update .env.example with every variable name (no values).
+- Run build and lint and fix errors.
+- Then STOP and tell me exactly what to do in Supabase (run the migration,
+  run the seed). After I confirm, use the webapp-testing skill to test all
+  pages with DATA_SOURCE=supabase (empty states, adding and deleting a
+  prompt as admin, rejected write when not admin) and with DATA_SOURCE=mock.
+Plan first.
+```
+
+Follow-ups in the same task: "go-ahead and paste/run the sql code from given sql
+files in sql editor of supabase aswell then run npm run db:seed", then "done".
+
+**Summary.** Planned, then built:
+
+- **Supabase:** server-only service-role client and anon read client; migration
+  `supabase/migrations/0001_init.sql` (5 tables, checks, FK indexes, RLS with public
+  read and no write policies, comments). Added a unique index on `prompts.text` and
+  made `responses.prompt_id` `on delete set null` so deleting a prompt keeps history.
+  The migration was run by the user in the SQL Editor (no browser or DB access here).
+- **Types and mappers:** `lib/types.ts` gained `createdAt`, `active`, `error`; all
+  row ↔ domain conversion lives in `lib/supabase/mappers.ts`.
+- **Seed:** `npm run db:seed` inserts 40 prompts and 7 models; verified idempotent
+  (second run: 0 new). Model IDs checked against the OpenRouter API on 2026-12-12 and
+  recorded in `lib/models.ts` and `CLAUDE.md`.
+- **Data layer:** `lib/data.ts` switches on `DATA_SOURCE`; mock and Supabase share
+  `lib/data/views.ts` and `lib/metrics.ts`. Supabase reads are paginated, cached with
+  a tag and refreshed after writes. Run-dependent reads return `null`, and every
+  page shows "No runs yet". Demo badge and demo copy only render in mock mode.
+- **Prompt bank:** Zod-validated server actions behind an `/admin` sign-in that sets
+  a signed, expiring httpOnly/secure/sameSite=strict cookie (never the secret).
+  Sidebar shows Admin / View only; controls are disabled when viewing; Notification
+  Stack reports success and errors.
+- **Checks:** lint and build pass in both modes. Verified with curl that the anon key
+  can read but not write. Playwright: Supabase mode 18/18 (empty states, add/delete
+  as admin with database checks, duplicate rejected, write rejected after the admin
+  cookie is removed); mock mode 15/15 plus all pages at 1440/390 in light and dark
+  with no console errors. Fixed along the way: duplicate rows after add, and a
+  `Date.now()` prerender error in the admin check (now behind `io()`).

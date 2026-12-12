@@ -47,7 +47,9 @@ export function RecommendationList({ items, linkEvidence = true }: { items: Reco
                         <a href={s.url} target="_blank" rel="noreferrer" className="underline underline-offset-4">
                           {domainOf(s.url)}
                         </a>{" "}
-                        <span className="text-muted-foreground">{s.listsAeroLeads ? "lists AeroLeads" : "missing AeroLeads"}</span>
+                        <span className="text-muted-foreground">
+                          {s.listsAeroLeads === null ? "" : s.listsAeroLeads ? "lists AeroLeads" : "missing AeroLeads"}
+                        </span>
                       </li>
                     ))}
                   </ul>

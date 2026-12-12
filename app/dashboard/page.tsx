@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/dashboard/page-header";
 import { Panel } from "@/components/dashboard/panel";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { EmptyState } from "@/components/shared/empty-state";
+import { NoRunsYet } from "@/components/shared/no-runs";
 import { GapList } from "@/components/shared/gap-list";
 import { Button } from "@/components/ui/button";
 import { getBrandModelMatrix, getDashboardStats, getFilterOptions, getGapList, getShareOfVoice, getTrend } from "@/lib/data";
@@ -28,7 +29,16 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
     getTrend({ modelId: filter.modelId }),
   ]);
 
-  const scope = stats.model ? stats.model.displayName : "all 7 models";
+  if (!stats || !options || !sov || !matrix || !gaps) {
+    return (
+      <div className="space-y-8">
+        <PageHeader title="Overview" description="How often AI models recommend AeroLeads when buyers ask which tool to use." />
+        <NoRunsYet />
+      </div>
+    );
+  }
+
+  const scope = stats.model ? stats.model.displayName : `all ${stats.modelCount} models`;
   const queryString = new URLSearchParams(
     Object.entries({ run: filter.runId, model: filter.modelId }).filter((e): e is [string, string] => !!e[1]),
   ).toString();

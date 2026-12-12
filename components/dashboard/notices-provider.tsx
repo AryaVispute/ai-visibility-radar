@@ -1,13 +1,13 @@
 "use client";
 
-import { Check, Trash2, Clock, type LucideIcon } from "lucide-react";
+import { CircleAlert, Check, Clock, Trash2, type LucideIcon } from "lucide-react";
 import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { NotificationStack, type Notice } from "@/components/notification-stack";
 import { useIsDark } from "@/components/shared/use-is-dark";
 
-type NoticeKind = "success" | "deleted" | "queued";
+type NoticeKind = "success" | "deleted" | "queued" | "error";
 
-const ICONS: Record<NoticeKind, LucideIcon> = { success: Check, deleted: Trash2, queued: Clock };
+const ICONS: Record<NoticeKind, LucideIcon> = { success: Check, deleted: Trash2, queued: Clock, error: CircleAlert };
 
 interface NotifyInput {
   title: string;

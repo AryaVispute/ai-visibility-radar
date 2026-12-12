@@ -2,6 +2,8 @@
  * Deterministic mock dataset. Raw records only: every metric shown in the UI is
  * computed from these in lib/metrics.ts. Replace with Supabase reads later.
  */
+import { MODEL_CONFIG } from "./models";
+import type { SourceKind } from "./sources";
 import {
   BRANDS,
   OWN_BRAND,
@@ -95,11 +97,13 @@ const PROMPT_ROWS: [string, PromptCategory, boolean?][] = [
   ["How do I find emails for people at small companies that don't list them online?", "how-to", false],
 ];
 
-export const PROMPTS: Prompt[] = PROMPT_ROWS.map(([text, category, active], i) => ({
+/** Raw prompt seeds: text, category, active. Also used by scripts/seed.ts. */
+export const PROMPT_SEEDS = PROMPT_ROWS.map(([text, category, active]) => ({ text, category, active: active ?? true }));
+
+export const PROMPTS: Prompt[] = PROMPT_SEEDS.map((seed, i) => ({
   id: `p${String(i + 1).padStart(2, "0")}`,
-  text,
-  category,
-  active: active ?? true,
+  ...seed,
+  createdAt: "2026-11-02T09:00:00Z",
 }));
 
 /**
@@ -117,15 +121,13 @@ const AEROLEADS_AFFINITY: Record<string, number> = {
 /* Models                                                              */
 /* ------------------------------------------------------------------ */
 
-export const MODELS: Model[] = [
-  { id: "claude", openrouterId: "anthropic/claude-sonnet-4.5", displayName: "Claude Sonnet 4.5", hasWebSearch: false },
-  { id: "gpt", openrouterId: "openai/gpt-5", displayName: "GPT-5", hasWebSearch: true },
-  { id: "gemini", openrouterId: "google/gemini-2.5-pro", displayName: "Gemini 2.5 Pro", hasWebSearch: true },
-  { id: "llama", openrouterId: "meta-llama/llama-4-maverick", displayName: "Llama 4 Maverick", hasWebSearch: false },
-  { id: "deepseek", openrouterId: "deepseek/deepseek-chat-v3.1", displayName: "DeepSeek V3.1", hasWebSearch: false },
-  { id: "qwen", openrouterId: "qwen/qwen3-235b-a22b", displayName: "Qwen3 235B", hasWebSearch: false },
-  { id: "perplexity", openrouterId: "perplexity/sonar-pro", displayName: "Perplexity Sonar Pro", hasWebSearch: true },
-];
+export const MODELS: Model[] = MODEL_CONFIG.map((m) => ({
+  id: m.key,
+  openrouterId: m.openrouterId,
+  displayName: m.displayName,
+  hasWebSearch: m.hasWebSearch,
+  active: true,
+}));
 
 /** Base probability that each model recommends AeroLeads in a neutral prompt. */
 const MODEL_AEROLEADS_BASE: Record<string, number> = {
@@ -154,8 +156,6 @@ const WEEKLY_LIFT = [0, 0.05, 0.08, 0.14];
 /* ------------------------------------------------------------------ */
 /* Cited sources                                                       */
 /* ------------------------------------------------------------------ */
-
-export type SourceKind = "listicle" | "review-directory" | "community" | "vendor";
 
 export interface Source {
   url: string;
@@ -343,6 +343,7 @@ function buildDataset() {
       startedAt,
       finishedAt: new Date(start + durationMs).toISOString(),
       status: "completed",
+      error: null,
       costEstimate: Math.round((tokens * 0.000012 + 0.85) * 100) / 100,
     });
   });

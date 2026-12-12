@@ -8,14 +8,15 @@ recommend **AeroLeads** (B2B email/phone finder) versus competitors (Apollo, Hun
 Lusha, Snov.io, RocketReach, Kaspr, ZoomInfo) when asked real buyer questions. Find
 where AeroLeads is missing from AI answers and what to do about it.
 
-Current state: frontend only, running on deterministic **mock data**. A backend
-(OpenRouter for model calls, Supabase for storage) plugs in later by swapping the
-functions in `lib/data.ts`.
+Current state: frontend complete; Supabase connected for storage. `DATA_SOURCE`
+picks `mock` (seeded demo data, default) or `supabase`. Runs are not executed yet
+(OpenRouter integration comes later).
 
 ## Stack
 - Next.js 16 (App Router, Cache Components on, no `src/` dir) + TypeScript
 - Tailwind CSS v4 + shadcn/ui (radix base, `components/ui`)
 - Recharts (charts), lucide-react (icons), next-themes (light/dark)
+- Supabase (`@supabase/supabase-js`; `@supabase/ssr` installed for future auth), Zod, server-only
 - Aceternal components (copied source in `components/`): chapter-rail,
   fit-title, pinned-steps, running-head, notification-stack
 
@@ -38,15 +39,44 @@ components/
   marketing/             landing/report-only components
   shared/                cross-cutting: demo badge, empty state, theme toggle, etc.
 lib/
-  types.ts               domain types (Prompt, Model, Run, Response, Mention, Brand)
+  types.ts               domain types (camelCase); keep in sync with the SQL schema
+  models.ts              the models every run queries (seed + mock read this)
   mock-data.ts           seeded mock dataset (no computed numbers)
   metrics.ts             pure functions computing every metric from raw mentions
-  data.ts                the ONLY data access layer pages use (async)
-  format.ts, utils.ts    helpers
+  data.ts                the ONLY data access layer pages use; switches on DATA_SOURCE
+  data/types.ts          return types + DataSource interface
+  data/views.ts          shared view builders (both sources use these)
+  data/mock.ts           mock source (in-memory prompt edits)
+  data/supabase.ts       Supabase source ("use cache", tag radar-data)
+  supabase/server.ts     service-role client, server-only (writes)
+  supabase/public.ts     anon client (reads, RLS read-only)
+  supabase/mappers.ts    the one place rows (snake_case) <-> domain (camelCase)
+  admin.ts               signed httpOnly admin cookie
+  validation.ts          Zod schemas for every write
+  sources.ts             classifies cited URLs (listicle, review site, ...)
+supabase/migrations/     SQL, run manually in the Supabase SQL Editor
+scripts/seed.ts          npm run db:seed (idempotent)
 ```
 - Pages read data only through async functions in `lib/data.ts`.
 - Never hardcode computed numbers; compute them in `lib/metrics.ts`.
 - Dashboard filters (`run`, `model`) live in URL search params.
+- Run-dependent reads return `null` when no runs exist; pages show `<NoRunsYet />`.
+- Writes: server actions only, guarded by `isAdmin()`, validated with Zod, then
+  `updateTag(DATA_TAG)`. Database writes use the service role client; RLS has no
+  write policies.
+
+## Models (OpenRouter)
+Checked against https://openrouter.ai/api/v1/models on **2026-12-12**. Source of truth: `lib/models.ts`.
+
+| Family | OpenRouter id | Web search |
+|---|---|---|
+| Claude | `anthropic/claude-sonnet-5.5` | no |
+| GPT | `openai/gpt-6.3-astra` | yes, via OpenRouter web plugin |
+| Gemini | `google/gemini-4-hydrogen` | yes, via OpenRouter web plugin |
+| Llama | `meta-llama/llama-4-maverick` (newest Llama listed) | no |
+| DeepSeek | `deepseek/deepseek-v4.1-flash` | no |
+| Qwen | `qwen/qwen4-max` | no |
+| Perplexity | `perplexity/sonar-pro` | yes, native |
 
 ## Design system — strict black and white
 - Monochrome only: black, white, neutral grays. No brand colors, no gradients.
@@ -61,7 +91,7 @@ lib/
 - Charts: AeroLeads solid black (white in dark), competitors in grays; label bars
   directly, never rely on shade alone. Heatmap: grayscale intensity with values printed.
 - No shadows, no decorative motion. Respect `prefers-reduced-motion`. Visible focus rings.
-- Show a "Demo data" badge wherever data appears until real data exists.
+- `<DemoBadge />` wherever data appears; it renders only when DATA_SOURCE=mock.
 - ChapterRail only on `/` and `/report` (`.chapter-page` adds right padding + hides scrollbar).
 
 ## Rules
@@ -75,3 +105,7 @@ lib/
 ## Commands
 - `npm run dev` — dev server on http://localhost:3000
 - `npm run build` / `npm run lint`
+- `npm run db:seed` — seed prompts and models into Supabase (reads .env.local)
+- `/admin` — sign in with ADMIN_SECRET to edit prompts
+
+Never print values from `.env.local`; refer to variables by name only.

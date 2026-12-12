@@ -8,9 +8,10 @@ interface DeletePromptDialogProps {
   prompt: Prompt | null;
   onOpenChange: (open: boolean) => void;
   onConfirm: (prompt: Prompt) => void;
+  pending?: boolean;
 }
 
-export function DeletePromptDialog({ prompt, onOpenChange, onConfirm }: DeletePromptDialogProps) {
+export function DeletePromptDialog({ prompt, onOpenChange, onConfirm, pending = false }: DeletePromptDialogProps) {
   return (
     <Dialog open={!!prompt} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
@@ -25,7 +26,9 @@ export function DeletePromptDialog({ prompt, onOpenChange, onConfirm }: DeletePr
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
-          <Button onClick={() => prompt && onConfirm(prompt)}>Delete prompt</Button>
+          <Button onClick={() => prompt && onConfirm(prompt)} disabled={pending}>
+            {pending ? "Deleting…" : "Delete prompt"}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

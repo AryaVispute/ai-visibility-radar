@@ -1,4 +1,5 @@
 import { LogoMark } from "@/components/shared/logo";
+import { isDemoData } from "@/lib/config";
 
 export function SiteFooter() {
   return (
@@ -7,7 +8,7 @@ export function SiteFooter() {
         <span className="inline-flex items-center gap-2">
           <LogoMark className="size-4" /> AI Visibility Radar, a growth tool for AeroLeads
         </span>
-        <span>All figures on this site are demo data until live runs begin.</span>
+        {isDemoData() ? <span>All figures on this site are demo data until live runs begin.</span> : null}
       </div>
     </footer>
   );

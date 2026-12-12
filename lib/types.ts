@@ -17,18 +17,20 @@ export const OWN_BRAND: Brand = "AeroLeads";
 
 export type PromptCategory = "discovery" | "comparison" | "alternative" | "how-to";
 
-export const PROMPT_CATEGORIES: PromptCategory[] = [
+export const PROMPT_CATEGORIES = [
   "discovery",
   "comparison",
   "alternative",
   "how-to",
-];
+] as const satisfies readonly PromptCategory[];
 
 export interface Prompt {
   id: string;
   text: string;
   category: PromptCategory;
   active: boolean;
+  /** ISO 8601 timestamp. */
+  createdAt: string;
 }
 
 export interface Model {
@@ -37,9 +39,12 @@ export interface Model {
   openrouterId: string;
   displayName: string;
   hasWebSearch: boolean;
+  /** Inactive models are kept for history but skipped in new runs. */
+  active: boolean;
 }
 
-export type RunStatus = "queued" | "running" | "completed" | "failed";
+export const RUN_STATUSES = ["queued", "running", "completed", "failed"] as const;
+export type RunStatus = (typeof RUN_STATUSES)[number];
 
 export interface Run {
   id: string;
@@ -50,8 +55,11 @@ export interface Run {
   status: RunStatus;
   /** Estimated API cost in USD. */
   costEstimate: number;
+  /** Failure reason when status is "failed". */
+  error: string | null;
 }
 
+/** Field names are camelCase here and snake_case in SQL; see lib/supabase/mappers.ts. */
 export interface Response {
   id: string;
   runId: string;
@@ -62,7 +70,8 @@ export interface Response {
   latencyMs: number;
 }
 
-export type Sentiment = "positive" | "neutral" | "negative";
+export const SENTIMENTS = ["positive", "neutral", "negative"] as const;
+export type Sentiment = (typeof SENTIMENTS)[number];
 
 export interface Mention {
   id: string;
