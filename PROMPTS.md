@@ -739,12 +739,3 @@ Commit and push after each completed step.
 - Security: no secrets in the tree or git history; .env.local ignored; server modules guarded by server-only; admin cookie httpOnly, secure, sameSite strict.
 - Lint, 20 tests, findings:check and the build pass.
 
-## 10
-
-its just an assignment pls dont add more , now lets complete the dev part .and tell me how to manually check test website , do final push and commit and then tell me what to do manually , give me credential to check on website
-
-**Summary:**
-- No new features. Wrote the findings draft (`content/findings.md`, placeholders only; `findings:check` passes) and filled the README key results from the pilot with `npm run readme:results`.
-- Full website check on the production build (`npm run build && npm start`): every route at 1440 and 390 px in light and dark, plus visitor write protection. Fixed two mobile overflows (run detail answer card, insights cards) caused by grids without a minimum column width, and made the report headline match the 1.5% in the text. Result: 306 checks, 0 failed on live data; 327, 0 failed in mock mode.
-- Saved README screenshots (landing, dashboard, run detail, insights, report; light and dark) in `docs/screenshots`.
-- Dry run with the new token caps: Gemini 2/2 and Qwen 2/2 answered, 0 truncated (one Qwen answer continued once); Nemotron and Muse wait for the OpenRouter daily reset.
