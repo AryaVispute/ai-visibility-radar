@@ -2,7 +2,7 @@
 
 Buyers increasingly ask ChatGPT, Claude or Gemini "what's the best tool to find someone's work email?" instead of searching Google, and they act on the shortlist the model gives them. For AeroLeads, a B2B email and phone finder, being in that shortlist is a growth channel in its own right, and nobody measures it. AI Visibility Radar asks free AI models the questions real buyers ask every week, records which tools they recommend (AeroLeads vs Apollo, Hunter, Lusha, Snov.io, RocketReach, Kaspr and ZoomInfo), and turns the gaps into concrete content and outreach actions. It costs $0 to run.
 
-**Live demo:** _add the Vercel URL here after deploying_ · [Report](/report) · [Build log](/build-log)
+**Live demo:** https://radar.aryaaa.in · [Report](https://radar.aryaaa.in/report) · [Build log](https://radar.aryaaa.in/build-log)
 
 ![Report, light](docs/screenshots/report-light.png)
 
