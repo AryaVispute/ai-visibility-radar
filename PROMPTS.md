@@ -949,13 +949,3 @@ again on /report, then commit and push.
 ```
 
 **Summary.** No report section was hidden; only the hand-check paragraph is conditional. The report showed the pilot run with its label until Run 5 was analyzed and now shows Run 5. The full website check, /report included, passes.
-
----
-
-## 16
-
-```text
-how much time more left?
-```
-
-**Summary.** Gave a time estimate based on the analysis progress.
