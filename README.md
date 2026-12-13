@@ -2,8 +2,6 @@
 
 **Live demo:** [radar.aryaaa.in](https://radar.aryaaa.in) · [Report](https://radar.aryaaa.in/report) · [Dashboard](https://radar.aryaaa.in/dashboard) · [Build log](https://radar.aryaaa.in/build-log)
 
-**Walkthrough video:** _link coming soon_
-
 ## What is this?
 
 More and more people ask an AI chatbot which tool to buy instead of searching Google. AI Visibility Radar checks what those chatbots say. It asks free AI models the questions real buyers ask about finding emails and phone numbers. Then it counts how often they recommend **AeroLeads** compared with competitors like Apollo, Hunter, Lusha, Snov.io, RocketReach, Kaspr and ZoomInfo. Finally, it shows where AeroLeads is missing and what to do about it. It costs $0 to run.
