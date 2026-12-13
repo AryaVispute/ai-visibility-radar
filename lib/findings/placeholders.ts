@@ -42,6 +42,22 @@ function gapPlaceholders(rank: number): Record<string, Placeholder> {
   };
 }
 
+/** "5–6%" from the lowest to highest rate, or "6%" when they round the same. */
+export function rateRange(rates: number[]): string {
+  if (rates.length === 0) return DASH;
+  const lo = pct(Math.min(...rates), 0);
+  const hi = pct(Math.max(...rates), 0);
+  return lo === hi ? lo : `${lo.replace("%", "")}–${hi}`;
+}
+
+function modelHitsEach(d: FindingsData): string {
+  const hits = d.stats.modelRates.map((m) => m.hits);
+  if (hits.length === 0) return DASH;
+  const lo = Math.min(...hits);
+  const hi = Math.max(...hits);
+  return `${lo === hi ? lo : `${lo}–${hi}`} answer${hi === 1 ? "" : "s"} each`;
+}
+
 const rows = (d: FindingsData) => new Map(d.sov.map((r) => [r.brand, r]));
 
 export const PLACEHOLDERS: Record<string, Placeholder> = {
@@ -66,6 +82,10 @@ export const PLACEHOLDERS: Record<string, Placeholder> = {
   "model.best": { description: "Model that mentions AeroLeads most", value: (d) => (d.stats.bestModel ? modelName(d.stats.bestModel.model) : DASH) },
   "model.best.rate": { description: "The best model's AeroLeads mention rate", value: (d) => share(d.stats.bestModel?.rate, 0) },
   "model.worst": { description: "Model that mentions AeroLeads least", value: (d) => (d.stats.worstModel ? modelName(d.stats.worstModel.model) : DASH) },
+  "model.count": { description: "Models compared by AeroLeads mention rate", value: (d) => String(d.stats.modelRates.length) },
+  "model.rateRange": { description: "Lowest to highest AeroLeads mention rate across models", value: (d) => rateRange(d.stats.modelRates.map((m) => m.rate)) },
+  "model.hitsEach": { description: "Answers per model naming AeroLeads, e.g. \"1 answer each\"", value: (d) => modelHitsEach(d) },
+  "prompts.withAeroLeadsNamed": { description: "How many prompts with AeroLeads already name it in the question: \"every one\" or \"x of y\"", value: (d) => (d.stats.promptsAppearing > 0 && d.stats.promptsAppearingNamed === d.stats.promptsAppearing ? "every one" : `${d.stats.promptsAppearingNamed} of ${d.stats.promptsAppearing}`) },
   "model.worst.rate": { description: "The worst model's AeroLeads mention rate", value: (d) => share(d.stats.worstModel?.rate, 0) },
   "gaps.count": { description: "Prompts with a gap", value: (d) => String(d.gaps.length) },
   ...gapPlaceholders(1),

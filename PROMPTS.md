@@ -949,3 +949,25 @@ again on /report, then commit and push.
 ```
 
 **Summary.** No report section was hidden; only the hand-check paragraph is conditional. The report showed the pilot run with its label until Run 5 was analyzed and now shows Run 5. The full website check, /report included, passes.
+
+---
+
+## 16
+
+```text
+Final small fixes on /report, reply in short simple English:
+1. Remove "Draft write-up" text; keep "figures are live" if useful.
+2. Remove the empty "Ideas from the gaps" heading and the stray "6" before
+   "Where to get listed".
+3. Finding 4 and the "By model" heading: don't claim one model recommends
+   AeroLeads most or least. Say all 4 models are at about 5-6% (1 answer
+   each), so the gap is the same across models.
+4. Check if AeroLeads' only appearance comes from a prompt that names
+   AeroLeads in the question (like #15). If yes, add one plain sentence
+   saying so: when buyers don't name AeroLeads, the models didn't
+   recommend it.
+Use only real data, run findings:check and the build, re-check /report
+live, then commit and push.
+```
+
+**Summary.** Removed the draft note, the "Ideas from the gaps" heading and the group count on /report. Finding 4 and the "By model" heading now say all models name AeroLeads at about the same rate, using new live placeholders (`model.count`, `model.rateRange`, `model.hitsEach`). Live data confirmed every API answer naming AeroLeads came from "Compare RocketReach, Lusha and AeroLeads…", so finding 1 now says so (`prompts.withAeroLeadsNamed`). findings:check, tests, lint and build pass; /report checked live.

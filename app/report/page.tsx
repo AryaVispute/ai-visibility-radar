@@ -18,6 +18,7 @@ import { SampleSize } from "@/components/shared/sample-size";
 import { isDemoData } from "@/lib/config";
 import { getBrandModelMatrix, getModels, getPrompts, getTrend } from "@/lib/data";
 import { getFindingsData, getRenderedFindings } from "@/lib/findings/source";
+import { rateRange } from "@/lib/findings/placeholders";
 import { capitalize, formatDate, modelName, ordinalPosition, pct, pctOrDash, providerName } from "@/lib/format";
 import { MANUAL_APPS, MANUAL_PROMPT_COUNT, MANUAL_SETTING } from "@/lib/methodology";
 import { DEFAULT_MAX_OUTPUT_TOKENS, FREE_MODELS, LINEUP_CHECKED_ON } from "@/lib/models";
@@ -326,7 +327,6 @@ export default async function ReportPage() {
           AeroLeads gets {pctOrDash(stats.ownShare.value)} of AI recommendations for contact-data tools.
         </h1>
         <div className="mt-10 space-y-10">
-          {findings.draft ? <p className="text-sm text-muted-foreground">Draft write-up; figures are live.</p> : null}
           <FindingsSection text={findings.sections.get("executive summary")} />
           <FindingsSection text={findings.sections.get("what we found")} title="What we found" />
         </div>
@@ -379,7 +379,7 @@ export default async function ReportPage() {
 
       <Chapter
         title="By model"
-        heading={stats.bestModel && stats.worstModel ? `${modelName(stats.bestModel.model)} names AeroLeads most, ${modelName(stats.worstModel.model)} least.` : "How each model answers."}
+        heading={stats.modelRates.length > 1 ? `All ${stats.modelRates.length} models name AeroLeads in about ${rateRange(stats.modelRates.map((m) => m.rate))} of answers.` : "How each model answers."}
       >
         <Prose>
           <p>
@@ -439,10 +439,7 @@ export default async function ReportPage() {
         <div className="space-y-12">
           <FindingsSection text={findings.sections.get("experiments for next week")} title="Experiments for next week" />
           {shownIdeas.length > 0 ? (
-            <div className="space-y-4">
-              <h3 className="font-semibold">Ideas from the gaps</h3>
-              <InsightGroups insights={shownIdeas} prompts={prompts} />
-            </div>
+            <InsightGroups insights={shownIdeas} prompts={prompts} showCounts={false} />
           ) : null}
           <p className="text-muted-foreground">
             All {insights.cards.length} insights, with evidence, are on the{" "}

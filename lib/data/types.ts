@@ -42,10 +42,14 @@ export interface DashboardStats {
   pendingAnalysis: number;
   includeManual: boolean;
   promptsAppearing: number;
+  /** Of promptsAppearing, prompts whose question itself names AeroLeads. */
+  promptsAppearingNamed: number;
   promptsTotal: number;
   /** Best/worst model by AeroLeads mention rate in the selected run (ignores model filter). */
   bestModel: ModelRate | null;
   worstModel: ModelRate | null;
+  /** AeroLeads mention rate for every model in the run, highest first. */
+  modelRates: ModelRate[];
 }
 
 export interface BrandModelMatrix {

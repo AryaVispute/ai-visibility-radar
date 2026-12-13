@@ -14,10 +14,10 @@ AeroLeads was left out of {{gaps.count}} of the {{n.prompts}} questions, even th
 
 ## What we found
 
-1. **AeroLeads is almost invisible.** Only {{rate.recommend.AeroLeads}} of {{n.responses}} answers recommend it. It shows up in {{prompts.withAeroLeads}} questions. When it does show up, it's around position {{position.AeroLeads}} in the list. That's based on only {{position.n}} answers, so it's a hint, not a fact.
+1. **AeroLeads is almost invisible.** Only {{rate.recommend.AeroLeads}} of {{n.responses}} answers recommend it. It shows up in {{prompts.withAeroLeads}} questions. When it does show up, it's around position {{position.AeroLeads}} in the list. That's based on only {{position.n}} answers, so it's a hint, not a fact. In {{prompts.withAeroLeadsNamed}} of those questions, the buyer had already named AeroLeads, like "Compare RocketReach, Lusha and AeroLeads". When buyers don't name AeroLeads, the models didn't recommend it.
 2. **We're missing from our most basic use cases.** For {{gaps.top1.prompt}}, AeroLeads was missing from {{gaps.top1.missing}} answers. The models picked {{gaps.top1.winners}} instead. For {{gaps.top2.prompt}}, it was missing from {{gaps.top2.missing}}, and {{gaps.top2.winners}} won. These are exactly the questions AeroLeads should own.
 3. **There are more competitors than we thought.** The models recommended {{discovered.count}} tools that aren't on my list. The most common was {{discovered.top}} ({{discovered.topCount}} answers). The top five were {{discovered.list}}. Some of them only check emails rather than find them, but a few compete with us directly.
-4. **Different models behave differently.** {{model.best}} recommended AeroLeads most often ({{model.best.rate}} of its answers). {{model.worst}} did it least ({{model.worst.rate}}). So one fix won't move every model the same way.
+4. **The gap is the same across models.** All {{model.count}} models name AeroLeads in about {{model.rateRange}} of their answers ({{model.hitsEach}}). No model is clearly better or worse for us, so the fix is the same everywhere: get onto the pages these models learn from.
 
 ## A small manual sample
 

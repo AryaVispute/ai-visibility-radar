@@ -24,6 +24,8 @@ import {
 } from "../metrics";
 import { reviewSample, reviewStats } from "../review";
 import { isOutreachKind, type SourceMeta } from "../sources";
+import { BRAND_DEFS } from "../brands";
+import { OWN_BRAND } from "../types";
 import type { DataFilter, DiscoveredBrand, Insight, Mention, Model, Prompt, Response, Review, Run } from "../types";
 import type {
   BrandModelMatrix,
@@ -155,6 +157,14 @@ export function buildFilterOptions(s: IndexedSnapshot, filter: DataFilter): Filt
   };
 }
 
+const OWN_ALIASES = BRAND_DEFS.find((b) => b.name === OWN_BRAND)?.aliases ?? [OWN_BRAND];
+
+/** True when a prompt's question itself names AeroLeads (e.g. "Compare ... and AeroLeads"). */
+function namesOwnBrand(text: string): boolean {
+  const lower = text.toLowerCase();
+  return OWN_ALIASES.some((a) => lower.includes(a.toLowerCase()));
+}
+
 export function buildDashboardStats(s: IndexedSnapshot, filter: DataFilter): DashboardStats | null {
   const run = resolveRun(s, filter.runId);
   if (!run) return null;
@@ -170,6 +180,7 @@ export function buildDashboardStats(s: IndexedSnapshot, filter: DataFilter): Das
   const ownShareDelta = ownShare.value !== null && prevShare !== null ? ownShare.value - prevShare : null;
 
   const runModels = modelsInRun(s, run.id).filter((m) => includeManual || m.provider !== "manual");
+  const appearing = promptsWithBrand(responses, s.byResponse);
   const ranked = rateByModel(responsesFor(s, run.id, undefined, includeManual), s.byResponse, runModels);
 
   return {
@@ -186,10 +197,12 @@ export function buildDashboardStats(s: IndexedSnapshot, filter: DataFilter): Das
     manualCount: responsesFor(s, run.id, undefined, true).filter((r) => r.source === "manual").length,
     pendingAnalysis: s.responses.filter((r) => r.runId === run.id && r.status === "ok" && r.analysisStatus !== "done").length,
     includeManual,
-    promptsAppearing: promptsWithBrand(responses, s.byResponse).size,
+    promptsAppearing: appearing.size,
+    promptsAppearingNamed: [...appearing].filter((id) => namesOwnBrand(s.prompts.find((p) => p.id === id)?.text ?? "")).length,
     promptsTotal: new Set(responses.map((r) => r.promptId)).size,
     bestModel: ranked[0] ?? null,
     worstModel: ranked[ranked.length - 1] ?? null,
+    modelRates: ranked,
   };
 }
 

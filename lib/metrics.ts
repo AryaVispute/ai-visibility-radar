@@ -77,6 +77,10 @@ export interface SourceComparison {
 export interface ModelRate {
   model: Model;
   rate: number;
+  /** Answers from this model that name the brand. */
+  hits: number;
+  /** Answers from this model. */
+  n: number;
 }
 
 /** Group mentions by response id for fast lookup. */
@@ -156,7 +160,11 @@ export function brandModelMatrix(responses: Response[], byResponse: Map<string, 
 /** AeroLeads mention rate per model, highest first. */
 export function rateByModel(responses: Response[], byResponse: Map<string, Mention[]>, models: Model[], brand: Brand = OWN_BRAND): ModelRate[] {
   return models
-    .map((model) => ({ model, rate: mentionRate(responses.filter((r) => r.modelId === model.id), byResponse, brand) }))
+    .map((model) => {
+      const own = responses.filter((r) => r.modelId === model.id);
+      const hits = own.filter((r) => byResponse.get(r.id)?.some((m) => m.brand === brand)).length;
+      return { model, rate: mentionRate(own, byResponse, brand), hits, n: own.length };
+    })
     .sort((a, b) => b.rate - a.rate);
 }
 

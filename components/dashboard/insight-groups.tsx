@@ -93,7 +93,16 @@ function InsightCard({ insight, promptText }: { insight: Insight; promptText: Ma
 }
 
 /** Insight cards grouped by kind, each group sorted by priority. */
-export function InsightGroups({ insights, prompts }: { insights: Insight[]; prompts: Pick<Prompt, "id" | "text">[] }) {
+export function InsightGroups({
+  insights,
+  prompts,
+  showCounts = true,
+}: {
+  insights: Insight[];
+  prompts: Pick<Prompt, "id" | "text">[];
+  /** Show each group's item count (off where only a subset is shown, as on /report). */
+  showCounts?: boolean;
+}) {
   const promptText = new Map(prompts.map((p) => [p.id, p.text]));
   return (
     <div className="space-y-10">
@@ -109,7 +118,7 @@ export function InsightGroups({ insights, prompts }: { insights: Insight[]; prom
                 </h2>
                 <p className="text-sm text-muted-foreground">{g.description}</p>
               </div>
-              <p className="num text-sm text-muted-foreground">{items.length}</p>
+              {showCounts ? <p className="num text-sm text-muted-foreground">{items.length}</p> : null}
             </div>
             {items.map((i) => (
               <InsightCard key={i.id} insight={i} promptText={promptText} />
