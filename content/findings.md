@@ -6,16 +6,33 @@ status: draft
 
 ## Executive summary
 
-When buyers ask free AI models which contact-data tool to use, AeroLeads gets {{sov.AeroLeads}} of the {{n.recommendations}} recommendations, ranking {{rank.AeroLeads}}, while {{sov.leader}} leads with {{sov.leaderShare}}. AeroLeads is missing from {{gaps.count}} of {{n.prompts}} prompts where competitors are recommended, including the most basic one: finding a work email from a LinkedIn profile. The fix is less about the product and more about being on the pages and comparisons these models learned from.
+I asked {{run.models}} free AI models {{n.prompts}} questions that real buyers ask, like "what's the best tool to find someone's work email?". Then I counted which tools they recommended.
+
+AeroLeads got {{sov.AeroLeads}} of the {{n.recommendations}} recommendations. That puts it at {{rank.AeroLeads}} among the tools I track. {{sov.leader}} came first with {{sov.leaderShare}}.
+
+AeroLeads was left out of {{gaps.count}} of the {{n.prompts}} questions, even though competitors were recommended there. In short: when a buyer asks an AI for a tool like ours, they almost never hear our name. I think the main fix is not the product. It's getting AeroLeads onto the web pages and comparisons these models learn from.
 
 ## What we found
 
-1. **AeroLeads is almost invisible.** Only {{rate.recommend.AeroLeads}} of {{n.responses}} answers recommend it, and it shows up in {{prompts.withAeroLeads}} prompts. When it is recommended it sits around position {{position.AeroLeads}} (n = {{position.n}}, so treat that as a hint, not a fact).
-2. **The biggest gaps are our core use cases.** {{gaps.top1.prompt}} misses AeroLeads in {{gaps.top1.missing}} answers, won by {{gaps.top1.winners}}. {{gaps.top2.prompt}} misses it in {{gaps.top2.missing}}, won by {{gaps.top2.winners}}. These are exactly the questions AeroLeads should own.
-3. **The competitive set is bigger than we track.** Models recommended {{discovered.count}} tools outside our list, led by {{discovered.top}} ({{discovered.topCount}} answers). The top five are {{discovered.list}}. Some are verifiers rather than finders, but several compete head-on.
+1. **AeroLeads is almost invisible.** Only {{rate.recommend.AeroLeads}} of {{n.responses}} answers recommend it. It shows up in {{prompts.withAeroLeads}} questions. When it does show up, it's around position {{position.AeroLeads}} in the list. That's based on only {{position.n}} answers, so it's a hint, not a fact.
+2. **We're missing from our most basic use cases.** For {{gaps.top1.prompt}}, AeroLeads was missing from {{gaps.top1.missing}} answers. The models picked {{gaps.top1.winners}} instead. For {{gaps.top2.prompt}}, it was missing from {{gaps.top2.missing}}, and {{gaps.top2.winners}} won. These are exactly the questions AeroLeads should own.
+3. **There are more competitors than we thought.** The models recommended {{discovered.count}} tools that aren't on my list. The most common was {{discovered.top}} ({{discovered.topCount}} answers). The top five were {{discovered.list}}. Some of them only check emails rather than find them, but a few compete with us directly.
+4. **Different models behave differently.** {{model.best}} recommended AeroLeads most often ({{model.best.rate}} of its answers). {{model.worst}} did it least ({{model.worst.rate}}). So one fix won't move every model the same way.
+
+## A small manual sample
+
+This is a small qualitative sample: {{comparison.sharedPrompts}} questions asked in each of the free web apps of ChatGPT, Claude and DeepSeek, in incognito mode. That's {{n.manual}} answers in total. It is not a measurement. It is kept apart from the numbers above and never mixed into them.
+
+On those questions, {{manual.recommendRate}} of the web-app answers recommended AeroLeads, compared with {{api.recommendRate}} of the API answers. With this few answers, treat it as a sanity check that the free API models aren't telling a completely different story.
+
+## How much to trust this
+
+- Each answer was checked by rules first: a brand only counts if its name is really in the text. The AI classifier can't add brands on its own.
+- {{n.truncated}} answers were cut off because they hit the length limit. They are still counted, but marked on the run page.
+- These are free models only. Paid ChatGPT or Claude with web search might answer differently.
 
 ## Experiments for next week
 
-1. **Publish a "LinkedIn email finder" comparison page.** What changes: one honest page comparing AeroLeads with {{gaps.top1.winners}} for finding work emails from LinkedIn. Metric: AeroLeads' recommend rate on that prompt, currently missing in {{gaps.top1.missing}} answers. How to measure: rerun the weekly radar and compare the prompt's row; every link we place carries a tagged URL (utm_source=ai_comparison) so visits from it show up in analytics.
-2. **Get listed on the pages models cite.** What changes: pitch the listicles and review directories on the insights page that rank {{sov.leader}} and peers but not AeroLeads. Metric: AeroLeads' share of voice, now {{sov.AeroLeads}}. How to measure: track placements in a sheet, give each one its own tagged link (utm_source=listicle, utm_content set to the site name), and compare share of voice over the next runs.
-3. **Answer the phone-number question directly.** What changes: a mobile-coverage page with clear numbers and method, aimed at {{gaps.top2.prompt}}. Metric: recommend rate on phone-number prompts, where {{gaps.top2.winners}} win today. How to measure: weekly radar rows for those prompts, plus signups from the page's tagged links (utm_source=mobile_coverage).
+1. **Publish a "LinkedIn email finder" comparison page.** What changes: one honest page comparing AeroLeads with {{gaps.top1.winners}} for finding work emails from LinkedIn. What to watch: how often AeroLeads is recommended for that question. Right now it's missing from {{gaps.top1.missing}} answers. How to measure: rerun the weekly radar and compare that question's row. Every link we place gets a tagged URL (utm_source=ai_comparison), so visits from it show up in analytics.
+2. **Get listed on the pages the models cite.** What changes: ask the "best tools" lists and review sites on the insights page to include AeroLeads. Many of them rank {{sov.leader}} and others but not us. What to watch: AeroLeads' share of voice, now {{sov.AeroLeads}}. How to measure: track each listing in a sheet, give each one its own tagged link (utm_source=listicle, utm_content set to the site name), and compare share of voice over the next runs.
+3. **Answer the phone-number question directly.** What changes: a page about mobile number coverage, with clear numbers and how we got them, aimed at {{gaps.top2.prompt}}. What to watch: how often we're recommended on phone-number questions, where {{gaps.top2.winners}} win today. How to measure: the weekly radar rows for those questions, plus signups from the page's tagged links (utm_source=mobile_coverage).

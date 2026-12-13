@@ -1,10 +1,78 @@
 # AI Visibility Radar
 
-Buyers increasingly ask ChatGPT, Claude or Gemini "what's the best tool to find someone's work email?" instead of searching Google, and they act on the shortlist the model gives them. For AeroLeads, a B2B email and phone finder, being in that shortlist is a growth channel in its own right, and nobody measures it. AI Visibility Radar asks free AI models the questions real buyers ask every week, records which tools they recommend (AeroLeads vs Apollo, Hunter, Lusha, Snov.io, RocketReach, Kaspr and ZoomInfo), and turns the gaps into concrete content and outreach actions. It costs $0 to run.
+**Live demo:** [radar.aryaaa.in](https://radar.aryaaa.in) · [Report](https://radar.aryaaa.in/report) · [Dashboard](https://radar.aryaaa.in/dashboard) · [Build log](https://radar.aryaaa.in/build-log)
 
-**Live demo:** https://radar.aryaaa.in · [Report](https://radar.aryaaa.in/report) · [Build log](https://radar.aryaaa.in/build-log)
+**Walkthrough video:** _link coming soon_
+
+## What is this?
+
+More and more people ask an AI chatbot which tool to buy instead of searching Google. AI Visibility Radar checks what those chatbots say. It asks free AI models the questions real buyers ask about finding emails and phone numbers. Then it counts how often they recommend **AeroLeads** compared with competitors like Apollo, Hunter, Lusha, Snov.io, RocketReach, Kaspr and ZoomInfo. Finally, it shows where AeroLeads is missing and what to do about it. It costs $0 to run.
 
 ![Report, light](docs/screenshots/report-light.png)
+
+## A simple example
+
+A salesperson opens ChatGPT and types: *"What's the best tool to find someone's work email?"*
+
+The AI answers with a short list: say, Hunter, Apollo and Lusha. The salesperson tries one of those and never hears about AeroLeads. **If AeroLeads isn't on that list, AeroLeads loses that buyer without ever knowing it.**
+
+This tool asks that question, and many like it, automatically, and records who made the list.
+
+## Why it matters for AeroLeads
+
+AI answers are becoming a new kind of search results page, and there's only room for a few names on it. Being one of those names is a growth channel, just like ranking on Google. Right now almost nobody measures it. This project gives AeroLeads a number to track week by week, a list of the exact questions where it's missing, and concrete actions to fix them.
+
+## How it works
+
+1. **Ask questions.** 20 real buyer questions, like "Apollo vs Lusha for phone numbers?", sent exactly as written.
+2. **Collect AI answers.** Four free AI models answer every question. A few answers from the free ChatGPT, Claude and DeepSeek apps are added by hand.
+3. **Find which tools were recommended.** Simple rules find every brand name in each answer. Then a free AI model labels each one: recommended, just mentioned, or warned against.
+4. **Double-check, so the AI can't invent brands.** If the AI labels a brand that the rules didn't find in the text, that claim is thrown out and counted.
+5. **Show scores, gaps and actions.** Share of voice, the questions where AeroLeads is missing, new competitors, and suggested next steps.
+
+```mermaid
+flowchart LR
+  P[20 buyer questions] --> M[Free AI models<br/>+ a few manual answers<br/>from free web apps]
+  M --> R[Rules find<br/>brand names]
+  R --> L[Free AI labels them<br/>recommended / mentioned /<br/>warned against]
+  L --> V[Double-check<br/>drop anything not<br/>really in the text]
+  V --> X[Scores and gaps]
+  X --> I[Insights and<br/>next steps]
+```
+
+## Key results
+
+These numbers come straight from the live data (`npm run readme:results`). None of them is typed by hand. The full picture is in the [live report](https://radar.aryaaa.in/report).
+
+<!-- results:start -->
+_Snapshot of the run of Dec 13, 2026 (4 models, 78 analyzed answers). The [live report](https://radar.aryaaa.in/report) is always current._
+
+| Metric | Value |
+|---|---|
+| AeroLeads share of voice (of 277 recommendations) | 1.4% |
+| AeroLeads rank among tracked brands | 8 of 8 |
+| Leader | Apollo (22.4%) |
+| Answers recommending AeroLeads | 5% |
+| Average position when recommended (n = 4) | #3.0 |
+| Prompts with a gap (two or more competitors, no AeroLeads) | 19 of 20 |
+| Biggest gap | “What's the best tool to find someone's work email from their LinkedIn profile?”: 4 of 4 answers, won by RocketReach, Apollo, Hunter |
+| Untracked tools recommended | 161 (top: Cognism, Clay, MillionVerifier, ZeroBounce, Findymail) |
+| Answers cut off at the output cap | 4 |
+<!-- results:end -->
+
+The manual answers from the ChatGPT, Claude and DeepSeek web apps are a small qualitative sample: 3 prompts in each app. They're shown separately in the report and never mixed into these numbers.
+
+## How to use it
+
+If you're visiting for the first time, open these pages in this order:
+
+| Page | What it shows |
+|---|---|
+| [Report](https://radar.aryaaa.in/report) | The whole story on one page: results, gaps, actions and method. Start here. |
+| [Dashboard](https://radar.aryaaa.in/dashboard) | The key numbers and charts, with filters for run and model. |
+| [Runs](https://radar.aryaaa.in/dashboard/runs) | Every run. Click one to read each AI answer, with brand names underlined. |
+| [Insights](https://radar.aryaaa.in/dashboard/insights) | Gaps, new competitors, and content and outreach ideas. |
+| [Build log](https://radar.aryaaa.in/build-log) | Every prompt I gave Claude Code to build this, in order. |
 
 | | |
 |---|---|
@@ -12,144 +80,75 @@ Buyers increasingly ask ChatGPT, Claude or Gemini "what's the best tool to find 
 | ![Run detail](docs/screenshots/run-light.png) | ![Insights](docs/screenshots/insights-light.png) |
 | ![Dashboard, dark](docs/screenshots/dashboard-dark.png) | ![Report, dark](docs/screenshots/report-dark.png) |
 
-## Key results
+## Visitor vs admin
 
-Rendered from live data by `npm run readme:results`. No number below is typed by hand.
-
-<!-- results:start -->
-_Snapshot of the run of Dec 12, 2026 (4 models, 80 analyzed answers). The [live report](/report) is always current._
-
-| Metric | Value |
-|---|---|
-| AeroLeads share of voice (of 269 recommendations) | 1.5% |
-| AeroLeads rank among tracked brands | 8 of 8 |
-| Leader | Apollo (21.2%) |
-| Answers recommending AeroLeads | 5% |
-| Average position when recommended (n = 4) | #3.0 |
-| Prompts with a gap (two or more competitors, no AeroLeads) | 19 of 20 |
-| Biggest gap | “What's the best tool to find someone's work email from their LinkedIn profile?”: 4 of 4 answers, won by Hunter, Apollo, Lusha |
-| Untracked tools recommended | 140 (top: Cognism, Clay, ZeroBounce, NeverBounce, DropContact) |
-| Answers cut off at the output cap | 32 |
-| Extraction hand-check (0 answers) | — precision, — recall |
-<!-- results:end -->
-
-## How it works
-
-```mermaid
-flowchart LR
-  P[20 buyer prompts] --> M[Free models<br/>OpenRouter, Gemini, Groq<br/>+ manual web-app samples]
-  M --> R[Rule extraction<br/>aliases, word boundaries,<br/>own-domain links ignored]
-  R --> L[LLM classification<br/>recommended / named / warned against<br/>free model, temperature 0]
-  L --> V[Verification<br/>drop brands the rules didn't find<br/>and names not in the text]
-  V --> X[Metrics<br/>share of voice, gaps,<br/>n and low-sample flags]
-  X --> I[Insights<br/>gap actions, content ideas,<br/>search queries, new competitors]
-```
-
-1. **Prompts.** 20 active buyer-intent questions (discovery, comparison, alternative, how-to), sent exactly as written with no system prompt.
-2. **Free models.** Four free API models answer every prompt; ChatGPT, Claude and DeepSeek have no free API, so their answers are pasted by hand from the free web apps.
-3. **Rule extraction.** Tracked brands are found by alias matching, never by a model, so a model can't invent a mention.
-4. **LLM classification.** A free model labels each found brand as recommended, named only or warned against, and lists other tools it recommends.
-5. **Verification.** Claims about brands the rules didn't find are dropped and counted; "other tools" must appear literally in the answer.
-6. **Metrics.** Share of voice counts recommendations only. Every number shows its n, and n < 5 is flagged as a low sample.
-7. **Insights.** Rule-based cards plus up to 10 free-model ideas, each kept only if every prompt and answer id it cites is real.
-
-## Free-only design and its trade-offs
-
-The project never uses paid models, so it can run every week forever at $0.
-
-| Choice | Why | Trade-off |
+| | Visitor | Admin |
 |---|---|---|
-| Only `:free` OpenRouter models, Gemini on the AI Studio free tier, Groq on the free plan | Zero cost; the runner refuses any model not marked free and stops if a provider reports a cost | The lineup is whatever is free today, not the most-used consumer models |
-| No web search | It costs money | Answers reflect training data, not today's web |
-| Manual samples for ChatGPT, Claude, DeepSeek (10 prompts each, logged out or incognito) | No free API | Small, hand-collected sample; shown and compared separately, never mixed silently |
-| Daily request limits per model below each provider's free limit | Never exceed the free tier | A run can pause at a limit and resume the next day |
-| Output caps per model (Muse Ember gets more because it always reasons; Qwen on Groq is continued because Groq caps output per minute) | Avoid cut-off answers within free limits | Some answers may still stop early; they're flagged and counted |
+| View the report, dashboard, runs, insights and build log | Yes | Yes |
+| Edit the questions | No | Yes |
+| Start and analyze runs | No | Yes |
+| Add manual answers from the web apps | No | Yes |
+| Hand-check answers for accuracy | No | Yes |
+
+The admin signs in at `/admin` with the admin password (set as `ADMIN_SECRET`; it's never shown anywhere). Everyone else sees everything read-only.
+
+## Free-only design
+
+I decided this project would never pay for an AI model, so it can run every week forever at $0.
+
+| What I chose | Why | The trade-off |
+|---|---|---|
+| Only free models (free OpenRouter models, Gemini's free tier, Groq's free plan) | Zero cost. The runner refuses any model not marked free, and stops if a provider ever reports a cost. | These aren't the exact chatbots most people use. |
+| No web search | Web search costs money. | Answers reflect what the models learned, not today's web. |
+| A few answers copied by hand from the free ChatGPT, Claude and DeepSeek apps | They have no free API. | It's a small sample: 3 prompts in each app. It's kept separate. |
+| A daily request limit for each model, set below the free limit | Never go over the free tier. | A big run can pause and finish the next day. |
+| A length limit tuned per model | Avoid answers being cut off while staying free. | A few answers still stop early. They're marked and counted. |
 
 ## Tech stack
 
-Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · shadcn/ui · Recharts · Supabase (Postgres + RLS) · Zod · Node's built-in test runner · GitHub Actions for the weekly schedule. Built with Claude Code.
-
-## Project structure
-
-```
-app/                     routes: landing, /report, /build-log, /dashboard/*, /admin, /api/runs/*
-components/              UI (shadcn primitives in ui/, charts/, dashboard/, marketing/, shared/)
-content/findings.md      the written findings, with {{placeholders}} filled from live data
-lib/
-  data.ts, data/         the only data layer pages use (mock or Supabase)
-  metrics.ts             every metric, pure and unit-tested
-  analysis/              rule extraction, free-model classification, verification
-  insights*.ts           rule-based insight cards + verified free-model ideas
-  findings/              placeholder registry and checker
-  providers/             free model clients (OpenRouter, Gemini, Groq)
-  runner.ts, usage.ts    resumable runs, daily-limit accounting
-scripts/                 seed, run, analyze, weekly pipeline, findings check, README results
-supabase/migrations/     SQL, run in order in the Supabase SQL Editor
-tests/                   unit tests on six hand-made answers
-.github/workflows/       weekly-radar.yml (weekly run + manual trigger)
-```
-
-## Local setup
-
-1. **Requirements:** Node 22+ and a free [Supabase](https://supabase.com) project.
-2. **Install:** `npm install`
-3. **Environment:** `cp .env.example .env.local` and fill in the values (table below).
-4. **Free API keys:**
-   - OpenRouter: create a key at openrouter.ai; no credits needed for `:free` models.
-   - Gemini: create a key in Google AI Studio and leave billing **off**, so it stays on the free tier.
-   - Groq: create a key at console.groq.com on the free plan with no payment method.
-5. **Database:** in the Supabase SQL Editor, run the migrations in order:
-   `0001_init.sql`, `0002_runner.sql`, `0003_truncation.sql`, `0004_analysis.sql`, `0005_pilot_runs.sql`.
-6. **Seed:** `npm run db:seed` (prompts, the free model lineup, tracked brands).
-7. **Run:** `npm run dev` and open http://localhost:3000. Without `DATA_SOURCE=supabase` the site shows seeded demo data.
-8. **Collect data:** `npm run radar:run -- --dry-run` (a small test), then `npm run radar:run` and `npm run radar:analyze`.
-
-## Environment variables
-
-| Name | Purpose |
+| Tool | What it does here |
 |---|---|
-| `DATA_SOURCE` | `supabase` for live data, `mock` (default) for demo data |
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key, used for reads (RLS allows reads only) |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service role key, server-only, used for writes |
-| `ADMIN_SECRET` | Password for /admin (prompt editing, runs, manual answers, review) |
-| `OPENROUTER_API_KEY` | OpenRouter key for the free models |
-| `GEMINI_API_KEY` | Google AI Studio key (free tier, no billing) |
-| `GROQ_API_KEY` | Groq key (free plan) |
-| `APP_URL` | Public site URL for link previews and OpenRouter attribution |
+| Next.js 16 + TypeScript | The website and the server code |
+| Tailwind CSS + shadcn/ui | Styling and UI components (strict black and white) |
+| Recharts | Charts |
+| Supabase (Postgres) | Stores questions, answers, brands and results. Visitors can only read. |
+| Zod | Checks every form and write before it reaches the database |
+| OpenRouter, Gemini, Groq | Free AI models that answer the questions and label brands |
+| Node test runner | Unit tests on hand-made sample answers |
+| Vercel | Hosting, at radar.aryaaa.in |
+| Claude Code | Built the whole thing from written prompts |
 
-### Weekly schedule (GitHub Actions)
+## Run it yourself
 
-`.github/workflows/weekly-radar.yml` runs every Monday at 06:00 UTC and can be started by hand (Actions → Weekly radar run → Run workflow, with mode `auto`, `resume` or `analyze`). It creates the run, collects answers, analyzes them and generates insights. If a free daily limit is hit it stops cleanly and the job summary shows the resume command and when each limit resets.
+1. **Install** Node 22 or newer, then run `npm install`.
+2. **Create a free Supabase project** at [supabase.com](https://supabase.com).
+3. **Get 3 free API keys:**
+   - OpenRouter: create a key at openrouter.ai. No credits needed for free models.
+   - Gemini: create a key in Google AI Studio and leave billing **off**.
+   - Groq: create a key at console.groq.com on the free plan, with no payment method.
+4. **Add your settings:** `cp .env.example .env.local`, then fill in these variables: `DATA_SOURCE` (set it to `supabase`), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_SECRET`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, and optionally `APP_URL`.
+5. **Set up the database:** in the Supabase SQL Editor, run the files in `supabase/migrations/` in order: `0001_init.sql`, `0002_runner.sql`, `0003_truncation.sql`, `0004_analysis.sql`, `0005_pilot_runs.sql`.
+6. **Add the questions, models and brands:** `npm run db:seed`
+7. **Start the site:** `npm run dev`, then open http://localhost:3000. Without `DATA_SOURCE=supabase` it shows demo data.
+8. **Collect and analyze answers:** `npm run radar:run -- --dry-run` (a small test), then `npm run radar:run`, then `npm run radar:analyze -- --run <runId>`.
 
-Add these **repository secrets** (Settings → Secrets and variables → Actions): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, and optionally `APP_URL`.
+Other useful commands: `npm test`, `npm run lint`, `npm run findings:check` (makes sure the findings text has no typed numbers), `npm run readme:results` (refreshes the key results above), and `npm run radar:weekly` (the whole run → analyze → insights pipeline in one go).
 
-## npm scripts
+## Limitations and what I'd do next
 
-| Script | What it does |
-|---|---|
-| `npm run dev` / `build` / `start` | Next.js dev server, production build, production server |
-| `npm run lint` | ESLint |
-| `npm test` | Unit tests (rule extraction, verification, metrics, findings check) |
-| `npm run db:seed` | Seed prompts, models and brands (idempotent) |
-| `npm run radar:run` | Full run; `-- --dry-run [--all-models]` for a test, `-- --resume <id> [--retry-errors]` to continue |
-| `npm run radar:analyze` | Analyze a run and generate insights (`-- --run <id>`, `--insights-only`) |
-| `npm run radar:weekly` | The whole weekly pipeline (used by GitHub Actions) |
-| `npm run findings:check` | Fails if `content/findings.md` has an unknown placeholder or a typed number |
-| `npm run readme:results` | Fill the README's key results from live data |
+**Limitations**
+- Each question is asked once per model per run. AI answers change from one try to the next.
+- Free API models aren't the same as the ChatGPT or Claude apps people use, and they don't search the web.
+- The manual sample is small (3 prompts in each app), so it's only a sanity check.
+- I wrote the questions myself, so they may not match every real buyer.
 
-## Methodology and limitations
+**What I'd do next**
+- Ask each question several times to measure how much answers vary.
+- Run it automatically every week (the `npm run radar:weekly` pipeline is ready; it just needs a scheduler).
+- Add tagged links to AeroLeads pages so AI visibility can be tied to visits and signups.
+- Start tracking the new competitors that keep showing up.
+- Compare with chatbots that have web search turned on.
 
-In short: one answer per prompt and model per run, from free models without web search, plus a small hand-collected sample from free web apps. API answers aren't the same as consumer-app answers, the sample is small, answers vary between runs and over time, and the prompts are written by us. Extraction accuracy is checked by hand on 15 answers per run. The full methodology, model ids and limitations are in the [report](/report).
+## Built with Claude Code
 
-## Build log
-
-Every prompt used to build this with Claude Code is published verbatim, with a summary of what was done: [/build-log](/build-log) (source: [PROMPTS.md](PROMPTS.md)).
-
-## What I'd do next
-
-- Run each prompt several times per week to measure answer variance instead of relying on one sample.
-- Add tagged links (UTM) to AeroLeads pages cited in AI answers, to tie visibility to traffic and signups.
-- Track the untracked tools that keep coming up, and add their pages as competitors.
-- Re-check the free model lineup monthly and add free models as they appear.
-- Sample consumer apps with web search on, to compare with the training-data-only answers here.
+I built this whole project by giving Claude Code a series of written prompts, checking the plan each time, and testing the result in the browser. Every prompt is published in order on the [build log](https://radar.aryaaa.in/build-log) (source: [PROMPTS.md](PROMPTS.md)).

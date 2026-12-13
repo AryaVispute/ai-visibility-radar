@@ -24,7 +24,7 @@ export default async function RunsPage() {
         title="Runs"
         description="Each run asks every active prompt to every free model, exactly as written, with no system prompt."
       />
-      <StartRunControls blocker={blocker} />
+      {blocker ? null : <StartRunControls blocker={blocker} />}
       {runs.length === 0 ? (
         <EmptyState
           icon={History}
@@ -80,7 +80,11 @@ export default async function RunsPage() {
                     <Count value={run.manualCount} />
                   </TableCell>
                   <TableCell className="num text-right font-medium">
-                    {run.ownShare === null ? <span className="font-sans text-xs font-normal text-muted-foreground">Not analyzed</span> : pct(run.ownShare)}
+                    {run.ownShare !== null ? (
+                      pct(run.ownShare)
+                    ) : (
+                      <span className="font-sans text-xs font-normal text-muted-foreground">{run.isDryRun ? "Test run" : "Scoring"}</span>
+                    )}
                   </TableCell>
                   <TableCell className="num">{formatDuration(run.startedAt, run.finishedAt)}</TableCell>
                   <TableCell className="num pr-4 text-right">{formatUsd(run.costEstimate)}</TableCell>

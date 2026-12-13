@@ -22,7 +22,7 @@ import { capitalize, formatDate, modelName, ordinalPosition, pct, pctOrDash, pro
 import { MANUAL_APPS, MANUAL_PROMPT_COUNT, MANUAL_SETTING } from "@/lib/methodology";
 import { DEFAULT_MAX_OUTPUT_TOKENS, FREE_MODELS, LINEUP_CHECKED_ON } from "@/lib/models";
 import type { ReviewStats } from "@/lib/review";
-import { REPO_URL, SITE_DESCRIPTION } from "@/lib/site";
+import { LIVE_URL, REPO_URL, SITE_DESCRIPTION } from "@/lib/site";
 import { OWN_BRAND, PROMPT_CATEGORIES, type Model, type Prompt } from "@/lib/types";
 
 export const metadata: Metadata = {
@@ -94,15 +94,16 @@ function Methodology({ prompts, models: allModels, runAt, truncated, answers, ma
               NVIDIA&apos;s Nemotron was added, and DeepSeek is sampled by hand from its free web app.
             </li>
             <li>
-              Manual samples: {MANUAL_APPS.join(", ").replace(/, ([^,]*)$/, " and $1")} have no free API, so the same{" "}
-              <span className="num">{MANUAL_PROMPT_COUNT}</span> prompts are asked in each free web app, {MANUAL_SETTING}, and the answers pasted in.
+              A small qualitative sample: <span className="num">{MANUAL_PROMPT_COUNT}</span> prompts in each of{" "}
+              {MANUAL_APPS.join(", ").replace(/, ([^,]*)$/, " and $1")}. These apps have no free API, so the same prompts are asked in each free web app,{" "}
+              {MANUAL_SETTING}, and the answers pasted in.
               {manualAnswers !== null ? (
                 <>
                   {" "}
                   This run has <span className="num">{manualAnswers}</span> manual answers.
                 </>
               ) : null}{" "}
-              They&apos;re labelled wherever they appear and compared with API answers separately.
+              They&apos;re shown separately from the API results and never counted in the headline numbers.
             </li>
             <li>
               Answers are capped at <span className="num">{DEFAULT_MAX_OUTPUT_TOKENS.toLocaleString("en-US")}</span> output tokens unless noted below.
@@ -141,8 +142,8 @@ function Methodology({ prompts, models: allModels, runAt, truncated, answers, ma
             any brand it claims that the rules didn&apos;t find is dropped, and so is any untracked tool name that doesn&apos;t appear in the answer. Share of
             voice counts recommendations only. Every figure shows its n, and anything based on fewer than five observations is flagged as a low sample.
           </p>
-          <p>
-            {review && review.reviewedAnswers > 0 ? (
+          {review && review.reviewedAnswers > 0 ? (
+            <p>
               <>
                 Extraction checked by hand on <span className="num">{review.answers}</span> answers:{" "}
                 <strong className="num">{review.precision.value === null ? "—" : pct(review.precision.value, 0)}</strong> precision (
@@ -160,10 +161,8 @@ function Methodology({ prompts, models: allModels, runAt, truncated, answers, ma
                 </span>
                 ).
               </>
-            ) : (
-              "Extraction hasn't been checked by hand yet. Once 15 sampled answers are reviewed, precision and recall appear here."
-            )}
-          </p>
+            </p>
+          ) : null}
 
           <h3 className="pt-4 text-base font-semibold">Limitations</h3>
           <ul className="list-disc space-y-2 pl-5">
@@ -194,7 +193,7 @@ function Methodology({ prompts, models: allModels, runAt, truncated, answers, ma
                       {providerName(m.provider)}
                       {m.provider === "manual" ? <span className="block">Free web app, pasted by hand</span> : <span className="num block break-all">{m.apiModelId}</span>}
                     </td>
-                    <td className="num py-2 text-right">{m.provider === "manual" ? "—" : capOf(m).toLocaleString("en-US")}</td>
+                    <td className="num py-2 text-right">{m.provider === "manual" ? <span className="font-sans text-muted-foreground">App default</span> : capOf(m).toLocaleString("en-US")}</td>
                   </tr>
                 ))}
               </tbody>
@@ -243,6 +242,10 @@ function BuiltWith() {
           <a href={REPO_URL} className="underline underline-offset-4">
             GitHub
           </a>
+          . The live site is{" "}
+          <a href={LIVE_URL} className="underline underline-offset-4">
+            radar.aryaaa.in
+          </a>
           .
         </p>
       </Prose>
@@ -280,7 +283,7 @@ function Shell({ children }: { children: ReactNode }) {
 }
 
 export default async function ReportPage() {
-  const [data, matrix, trend, models, prompts] = await Promise.all([getFindingsData(), getBrandModelMatrix(), getTrend(), getModels(), getPrompts()]);
+  const [data, matrix, trend, models, prompts] = await Promise.all([getFindingsData(), getBrandModelMatrix({ includeManual: true }), getTrend(), getModels(), getPrompts()]);
 
   if (!data || !matrix) {
     return (

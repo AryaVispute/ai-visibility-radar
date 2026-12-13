@@ -164,7 +164,7 @@ does not list it; `git status --ignored` shows it as ignored via the `.env*` rul
 
 ---
 
-## 4
+## 3
 
 ```text
 Prompt 2 — Connect Supabase. My Supabase credentials and ADMIN_SECRET are
@@ -270,7 +270,7 @@ files in sql editor of supabase aswell then run npm run db:seed", then "done".
 
 ---
 
-## 5
+## 4
 
 ```text
 DATA_SOURCE=supabase in .env.local done , run the server and open browser automatically after each change test it and show me the flow
@@ -283,7 +283,7 @@ sign-in, add and delete a prompt, report, sign out) with no console errors. Save
 
 ---
 
-## 6
+## 5
 
 ```text
 Prompt 3 — Build a FREE-ONLY multi-model runner. This project must cost $0.
@@ -425,7 +425,7 @@ substitutions and today's date to the report's Methodology; "Build it now."; the
 
 ---
 
-## 7
+## 6
 
 ```text
 1. Muse Ember: option 1. Raise the cap to 2,500 tokens with low reasoning
@@ -469,7 +469,7 @@ Then tell me the migration to run and I'll run it before the full run.
   underlines and no console errors.
 
 
-## 8
+## 7
 
 **Prompt (verbatim):**
 
@@ -583,7 +583,7 @@ Plan first.
 - `npm run radar:analyze`, `POST /api/runs/[id]/analyze`, an "Analyze run" button with a progress bar; `npm test` (15 tests on 6 fixture answers). Lint, tests and the mock build pass.
 
 
-## 9
+## 8
 
 Prompt 6 — Final polish before deployment: public report, findings
 write-up, build log, README, weekly schedule, security check, and a full
@@ -739,3 +739,223 @@ Commit and push after each completed step.
 - Security: no secrets in the tree or git history; .env.local ignored; server modules guarded by server-only; admin cookie httpOnly, secure, sameSite strict.
 - Lint, 20 tests, findings:check and the build pass.
 
+---
+
+## 9
+
+```text
+continue
+
+Updates since last time:
+- I rotated all keys and the admin secret; the new values are in .env.local
+  (read them from there, never print them). DATA_SOURCE is supabase.
+- The site is deployed on Vercel with a custom domain: https://radar.aryaaa.in
+  Use this as the live URL everywhere (README, report "Built with" section,
+  Open Graph/metadata). The old vercel.app link still works.
+- Skip the GitHub Actions workflow push for now.
+
+I want to submit TODAY, so go in this order:
+1. Dry run with the new token settings: show truncation per model.
+2. Start the OFFICIAL run and give me its run ID immediately, so I can add
+   my 30 manual answers while it runs.
+3. When the API answers are done, wait for me to say "manual answers done",
+   then analyze, generate insights, regenerate the findings draft and the
+   README results, and retake the screenshots.
+4. Mark the pilot run as excluded and make sure /report and /dashboard show
+   the official run by default.
+5. Run the full website check against the official run, then commit and push
+   (Vercel redeploys automatically).
+6. Final message: pass/fail table, the official run's key numbers (share of
+   voice for AeroLeads and the top competitor, gap count, discovered brands,
+   truncation per model, LLM claims rejected), and anything left for me.
+Keep me updated with short progress messages.
+```
+
+**Summary.**
+- Dry run on all four API models (2 prompts each): 8/8 answered, 0 truncated.
+- Raised the Nemotron and Muse daily limits from 20 to 22, so the dry run and the 20-prompt official run fit in one day (44 of OpenRouter's 50 free requests).
+- Official run `cc735478` (Run 5): 78/80 answered. Two Nemotron requests timed out. 4 answers truncated (2 Nemotron, 2 Qwen), down from 32 in the pilot.
+- Live URL `https://radar.aryaaa.in` is now used in the README, the report's "Built with" section and the Open Graph base (`LIVE_URL` in `lib/site.ts`).
+- The pilot run was already excluded; pages default to the latest analyzed non-pilot run.
+
+---
+
+## 10
+
+```text
+open the website for manual checking locally
+```
+
+**Summary.** Started the dev server and opened the official run's page at http://localhost:3000, with the admin sign-in steps for adding manual answers.
+
+---
+
+## 11
+
+```text
+Plan update:
+- I WILL add a small manual sample: 3 prompts × 3 apps (ChatGPT, Claude,
+  DeepSeek free web apps, incognito) = 9 manual answers on the official run
+  (Run 5). Keep the 3 manual models active. Never write manual answers
+  yourself. Wait for me to say "manual answers done" before analyzing.
+- In the report, findings and README, describe it honestly as "a small
+  qualitative sample: 3 prompts in each of ChatGPT, Claude and DeepSeek",
+  shown separately from the API results and never mixed into the headline
+  numbers.
+
+After I say "manual answers done":
+1. Retry Run 5's 2 errored tasks if limits allow. Analyze Run 5 (API +
+   manual), generate insights, and make sure /report and /dashboard show it
+   by default.
+2. HAND REVIEW: then STOP and tell me to do the 15-answer review on
+   /dashboard/review myself. Do NOT mark any reviews yourself. Wait for
+   "review done", then make sure precision/recall appear in the report. If I
+   say "skip review", remove every claim about hand-checked accuracy.
+3. FINDINGS: rewrite content/findings.md in plain, simple, human English,
+   like a student intern explaining results to a founder. Short sentences,
+   no jargon, no hype. Placeholders for every number; run findings:check.
+4. README.md: rewrite it to be very human and easy for a non-technical
+   first-time reader:
+   - What is this? One plain paragraph.
+   - A simple example: a salesperson asks ChatGPT "What's the best tool to
+     find someone's work email?" The AI lists tools; if AeroLeads isn't
+     there, AeroLeads loses that buyer. This tool checks that automatically.
+   - Why it matters for AeroLeads (AI search as a growth channel).
+   - How it works in 5 simple steps (ask questions → collect AI answers →
+     find which tools were recommended → double-check so the AI can't invent
+     brands → show scores, gaps and actions), plus the Mermaid diagram.
+   - Key results (live placeholders + link to https://radar.aryaaa.in/report).
+   - How to use it, step by step for a first-time visitor: which pages to
+     open in order (report → dashboard → runs → insights → build log), one
+     line each on what it shows.
+   - Visitor vs Admin: a simple table. Admin logs in at /admin with the admin
+     password (never show it); admin can edit questions, start and analyze
+     runs, add manual answers and review accuracy. Visitors view everything
+     read-only.
+   - Free-only design: what I chose, why, and the trade-offs, in plain words.
+   - Tech stack: a simple table, one line per tool on what it does.
+   - Run it yourself: local setup step by step (free Supabase, 3 free API
+     keys, migrations in order, seed, run), env variable names only.
+   - Limitations and what I'd do next.
+   - Built with Claude Code: links to https://radar.aryaaa.in/build-log and
+     PROMPTS.md.
+   - Live demo: https://radar.aryaaa.in, plus a placeholder line for my
+     walkthrough video link.
+   Retake the screenshots from Run 5.
+5. PROMPTS.md: every prompt I gave, in order, with short summaries, and NO
+   secrets anywhere. Re-run the secret scan on the working tree and git
+   history and tell me the result.
+6. FINAL CHECK: lint, tests, findings:check, production build, then the full
+   website check (all routes, desktop and mobile, light and dark, visitor and
+   admin). Fix anything found.
+7. Commit and push to main (Vercel redeploys automatically).
+8. Final message, in simple words: pass/fail table, key numbers (AeroLeads
+   share of voice, top competitor, gap count, discovered brands, truncation
+   per model, LLM claims rejected, review precision/recall), the secret-scan
+   result, and anything left for me before submitting.
+```
+
+**Summary.**
+- Headline numbers are now API answers only. Manual samples are opt-in (`?manual=1`), shown in their own heatmap and in the API vs web-app comparison, and described as "a small qualitative sample: 3 prompts in each of ChatGPT, Claude and DeepSeek".
+- Rewrote `content/findings.md` (plain English, placeholders only) and `README.md` (what it is, an example, 5 steps, how to use it, visitor vs admin, free-only design, tech stack, setup, limitations, links, video placeholder).
+- Renumbered PROMPTS.md so entries run 1 to 12 with no gap.
+
+---
+
+## 12
+
+```text
+I accidentally added my 9 manual answers to Run 1 (the dry run) instead of
+Run 5 (the official run, id starting cc735478). Move all 9 manual responses
+(source=manual) from Run 1 to Run 5: change their run_id, keep the text,
+links and prompts exactly as I entered them, and don't create or edit any
+answer content. Check every prompt they use exists among Run 5's prompts,
+and that no manual model/prompt pair is duplicated on Run 5. Show me the
+before/after manual counts for both runs.
+
+Then treat this as "manual answers done" and continue with the plan:
+retry Run 5's 2 errored tasks if limits allow, analyze Run 5, generate
+insights, then STOP for my 15-answer review.
+```
+
+**Summary.**
+- Checked that all 3 prompts are in Run 5 and that none of the 9 model/prompt pairs exists there, then changed only `run_id`. Manual answers: Run 1 went from 9 to 0, Run 5 from 0 to 9. Text, links, prompts and models were compared before and after and are identical.
+- The 2 errored Nemotron tasks weren't retried: Nemotron had used its whole daily limit.
+- Analyzed Run 5 (87 answers: 78 API, 9 manual) and generated insights.
+
+---
+
+## 13
+
+```text
+review done
+```
+
+**Summary.** Checked the database: no reviews were saved, and Run 5 was still being analyzed, so nothing was built on the review.
+
+---
+
+## 14
+
+```text
+This is my final instruction. Finish everything on your own now, without
+waiting for me or asking me anything.
+
+1. Skip my manual review. Hide every hand-review / accuracy section and claim
+   (report, dashboard, findings, README) when Run 5 has no reviews, so
+   nothing shows "0" or "pending". Never mark reviews yourself.
+2. Let the Run 5 analysis finish, retry its 2 errored tasks if limits allow,
+   generate insights, and make Run 5 the default on /report and /dashboard
+   once analyzed. Until then, the pilot run is shown, clearly labelled.
+3. Polish every page so there are NO zeros, empty boxes, "not analyzed" or
+   placeholder text showing to visitors: hide empty sections or show a
+   short clean message instead. Every number shown must come from real data
+   — never invent, estimate or fake any value.
+4. Rewrite content/findings.md and README.md in plain, simple, human English
+   (what it is, a simple example, how it works in 5 steps, how to use it,
+   Visitor vs Admin table, free-only design, tech stack table, run it
+   yourself, limitations and next steps, links to
+   https://radar.aryaaa.in/report and /build-log). Describe the manual
+   sample honestly as 3 prompts in each of ChatGPT, Claude and DeepSeek.
+5. Make sure PROMPTS.md is complete and contains no secrets. Re-run the
+   secret scan on the working tree and git history.
+6. Run lint, tests, findings:check and the production build, then the full
+   website check (all routes, desktop and mobile, light and dark, visitor
+   and admin). Fix anything found.
+7. Commit and push to main.
+8. Final message in simple words: what's live, the key real numbers, the
+   secret-scan result, and confirmation that nothing shows fake, zero or
+   placeholder values.
+```
+
+**Summary.**
+- Hand review skipped: the report's accuracy paragraph only renders when answers have been reviewed; the accuracy lines are gone from the findings and README results; the Review link shows only to signed-in admins. No reviews were marked.
+- Run 5 is analyzed and is now the default on /report and /dashboard. The 2 errored Nemotron tasks stay unretried (daily limit used).
+- Visitor polish: no "Not analyzed" labels (dry runs say "Test run"), zero counts and empty "Cited sources" boxes are hidden on run pages, admin-only buttons and instructions are hidden from visitors, and the manual apps' output cap reads "App default" instead of a dash. Real 0% values in charts and heatmaps stay, because they are real data.
+- README key results filled from Run 5 and screenshots retaken.
+- Secret scan clean on the working tree and full git history.
+- Lint, 20 tests, findings:check and the production build pass; the website check gives 104 checks with 0 failures.
+
+---
+
+## 15
+
+```text
+Important: never hide the /report page or its main sections. Only the
+hand-review/accuracy section stays hidden. The report must always show real
+values: the pilot run (clearly labelled) until Run 5 is analyzed, then
+Run 5 automatically. Finish everything properly, run the full website check
+again on /report, then commit and push.
+```
+
+**Summary.** No report section was hidden; only the hand-check paragraph is conditional. The report showed the pilot run with its label until Run 5 was analyzed and now shows Run 5. The full website check, /report included, passes.
+
+---
+
+## 16
+
+```text
+how much time more left?
+```
+
+**Summary.** Gave a time estimate based on the analysis progress.

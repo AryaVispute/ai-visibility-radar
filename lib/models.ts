@@ -35,13 +35,13 @@ export interface ModelConfig {
  * - Groq: 1,000 requests/day on the free plan.
  */
 export const FREE_MODELS: ModelConfig[] = [
-  { key: "nemotron", provider: "openrouter", apiModelId: "nvidia/nemotron-3-ultra-550b-a55b:free", displayName: "Nemotron 3 Ultra (NVIDIA)", hasWebSearch: false, isFree: true, dailyLimit: 20, maxOutputTokens: 2500, reasoningEffort: null, maxContinuations: 0, active: true },
+  { key: "nemotron", provider: "openrouter", apiModelId: "nvidia/nemotron-3-ultra-550b-a55b:free", displayName: "Nemotron 3 Ultra (NVIDIA)", hasWebSearch: false, isFree: true, dailyLimit: 22, maxOutputTokens: 2500, reasoningEffort: null, maxContinuations: 0, active: true },
   /**
    * Exception: Muse Ember always reasons and can't turn it off. At 1,000 tokens it
    * spent the whole budget thinking; at 2,500 its longest pilot answer used 2,487.
    * 3,500 with low effort leaves room for a full answer.
    */
-  { key: "muse", provider: "openrouter", apiModelId: "meta/muse-ember-1.1:free", displayName: "Muse Ember 1.1 (Meta)", hasWebSearch: false, isFree: true, dailyLimit: 20, maxOutputTokens: 3500, reasoningEffort: "low", maxContinuations: 0, active: true },
+  { key: "muse", provider: "openrouter", apiModelId: "meta/muse-ember-1.1:free", displayName: "Muse Ember 1.1 (Meta)", hasWebSearch: false, isFree: true, dailyLimit: 22, maxOutputTokens: 3500, reasoningEffort: "low", maxContinuations: 0, active: true },
   { key: "gemini", provider: "google", apiModelId: "gemini-3.5-flash-lite", displayName: "Gemini 3.5 Flash Lite", hasWebSearch: false, isFree: true, dailyLimit: 40, maxOutputTokens: null, reasoningEffort: null, maxContinuations: 0, active: true },
   /**
    * Exception: Groq's free plan limits this model to 1,000 output tokens per

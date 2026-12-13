@@ -98,8 +98,8 @@ free-tier limits. Source of truth: `lib/models.ts` (seeded by `npm run db:seed`)
 
 | Model | Provider | API id | Daily limit | Pace | Output cap |
 |---|---|---|---|---|---|
-| Nemotron 3 Ultra (NVIDIA) | openrouter | `nvidia/nemotron-3-ultra-550b-a55b:free` | 20 | 15/min | **2,500** |
-| Muse Ember 1.1 (Meta) | openrouter | `meta/muse-ember-1.1:free` | 20 | 15/min | **3,500, reasoning effort low** |
+| Nemotron 3 Ultra (NVIDIA) | openrouter | `nvidia/nemotron-3-ultra-550b-a55b:free` | 22 | 15/min | **2,500** |
+| Muse Ember 1.1 (Meta) | openrouter | `meta/muse-ember-1.1:free` | 22 | 15/min | **3,500, reasoning effort low** |
 | Gemini 3.5 Flash Lite | google | `gemini-3.5-flash-lite` | 40 | 10/min | 2,000 |
 | Qwen3.8 27B | groq | `qwen/qwen3.8-27b` | 400 | 1/min | **950, reasoning off, 2 continuations** |
 | ChatGPT / Claude / DeepSeek (free web apps) | manual | `manual/*` | never called | | |
@@ -128,7 +128,7 @@ Free limits behind those numbers:
 - OpenRouter: 20 req/min, 50 req/day per account shared by all `:free` models (<$10 credits).
 - Gemini 3.5 Flash Lite: 15 req/min, 250K tokens/min; daily cap not shown in AI Studio.
 - Groq free: 1,000 req/day, 8,000 tokens/min, and 1,000 output tokens/min for qwen3.8-27b (the binding limit).
-- OpenRouter budget for one full run: 2 models x 20 prompts = 40 requests, plus 5 kept in reserve.
+- OpenRouter budget for one full run: 2 models x 20 prompts = 40 requests, plus a 2-prompt dry run (4) = 44 of 50, 6 kept in reserve (hence daily limit 22).
 
 Pilot runs (`runs.is_pilot`, migration 0005) are excluded from headline metrics and
 trends unless no official run exists; the first full run is labelled "Pilot (before token fixes)".

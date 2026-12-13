@@ -105,16 +105,17 @@ function resolveModel(s: IndexedSnapshot, modelId?: string): Model | undefined {
 /**
  * Answers that count toward metrics: analyzed answers with text (errors, skips
  * and answers still waiting for analysis are left out). Manual samples are
- * included unless the filter turns them off.
+ * left out unless asked for: they never feed headline numbers by default.
  */
-function responsesFor(s: IndexedSnapshot, runId: string, modelId?: string, includeManual = true): Response[] {
+function responsesFor(s: IndexedSnapshot, runId: string, modelId?: string, includeManual = false): Response[] {
   return s.responses.filter(
     (r) => r.runId === runId && r.status === "ok" && r.analysisStatus === "done" && (includeManual || r.source !== "manual") && (!modelId || r.modelId === modelId),
   );
 }
 
 function includeManualOf(filter: DataFilter): boolean {
-  return filter.includeManual !== false;
+  // Headline numbers are API answers only; manual samples are opt-in.
+  return filter.includeManual === true;
 }
 
 /** Responses for a filter, with the model filter and manual toggle applied. */
@@ -181,7 +182,8 @@ export function buildDashboardStats(s: IndexedSnapshot, filter: DataFilter): Das
     avgPosition: averagePosition(mentions),
     recommendRate: { value: responses.length ? recommendRate(responses, s.byResponse) : null, n: responses.length },
     truncatedCount: responses.filter((r) => r.truncated).length,
-    manualCount: responses.filter((r) => r.source === "manual").length,
+    // Manual answers in the run, whether or not this view includes them.
+    manualCount: responsesFor(s, run.id, undefined, true).filter((r) => r.source === "manual").length,
     pendingAnalysis: s.responses.filter((r) => r.runId === run.id && r.status === "ok" && r.analysisStatus !== "done").length,
     includeManual,
     promptsAppearing: promptsWithBrand(responses, s.byResponse).size,
@@ -200,7 +202,7 @@ export function buildShareOfVoice(s: IndexedSnapshot, filter: DataFilter): Share
 export function buildSourceComparison(s: IndexedSnapshot, filter: DataFilter): SourceComparison | null {
   const run = resolveRun(s, filter.runId);
   if (!run) return null;
-  return compareSources(responsesFor(s, run.id), s.byResponse);
+  return compareSources(responsesFor(s, run.id, undefined, true), s.byResponse);
 }
 
 export function buildBrandModelMatrix(s: IndexedSnapshot, filter: DataFilter): BrandModelMatrix | null {
@@ -368,7 +370,7 @@ export function buildInsights(s: IndexedSnapshot, filter: DataFilter): Insights 
 export function buildReview(s: IndexedSnapshot, runId?: string): ReviewData | null {
   const run = resolveRun(s, runId);
   if (!run) return null;
-  const sample = reviewSample(run.id, responsesFor(s, run.id));
+  const sample = reviewSample(run.id, responsesFor(s, run.id, undefined, true));
   const items = sample.map((r) => ({
     response: { ...r, mentions: s.byResponse.get(r.id) ?? [] },
     prompt: s.prompts.find((p) => p.id === r.promptId) ?? null,
@@ -381,7 +383,7 @@ export function buildReview(s: IndexedSnapshot, runId?: string): ReviewData | nu
 /** Accuracy from the newest metric run that has reviews. */
 export function buildReviewSummary(s: IndexedSnapshot): ReviewStats | null {
   for (const run of [...trendRuns(s)].reverse()) {
-    const sample = reviewSample(run.id, responsesFor(s, run.id));
+    const sample = reviewSample(run.id, responsesFor(s, run.id, undefined, true));
     const stats = reviewStats(sample, s.mentions, s.reviews);
     if (stats.reviewedAnswers > 0) return stats;
   }

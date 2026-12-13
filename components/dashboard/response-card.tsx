@@ -36,9 +36,8 @@ function Verdict({ response, analyzed }: Omit<ResponseCardProps, "model">) {
       </p>
     );
   }
-  if (!isAnalyzed(response, analyzed)) {
-    return <p className="text-sm text-muted-foreground">{response.analysisStatus === "error" ? "Analysis failed; retried next time" : "Not analyzed yet"}</p>;
-  }
+  // Nothing to say until the answer is scored (e.g. dry-run answers).
+  if (!isAnalyzed(response, analyzed)) return null;
   const own = response.mentions.find((m) => m.brand === OWN_BRAND);
   return (
     <p className={cn("text-sm", own?.mentionType === "recommended" ? "font-semibold" : "text-muted-foreground")}>
@@ -57,10 +56,7 @@ function Verdict({ response, analyzed }: Omit<ResponseCardProps, "model">) {
   );
 }
 
-function Mentions({ response, model, analyzed }: ResponseCardProps) {
-  if (!isAnalyzed(response, analyzed)) {
-    return <p className="text-muted-foreground">Not analyzed yet. Use Analyze run to extract brand mentions.</p>;
-  }
+function Mentions({ response, model }: Pick<ResponseCardProps, "response" | "model">) {
   if (response.mentions.length === 0) return <p className="text-muted-foreground">No tracked brands named.</p>;
   return (
     <table className="w-full">
@@ -93,11 +89,8 @@ function Mentions({ response, model, analyzed }: ResponseCardProps) {
   );
 }
 
-function CitedSources({ response, model }: Pick<ResponseCardProps, "response" | "model">) {
-  if (response.citedUrls.length === 0) {
-    const why = response.source === "manual" ? "None pasted with this answer." : model.hasWebSearch ? "None." : "None. No web search was used; links appear only if the model wrote them.";
-    return <p className="text-muted-foreground">{why}</p>;
-  }
+/** Links in the answer. Rendered only when there are some. */
+function CitedSources({ response }: Pick<ResponseCardProps, "response">) {
   return (
     <ul className="space-y-1.5">
       {response.citedUrls.map((url) => {
@@ -163,14 +156,18 @@ export function ResponseCard({ response, model, analyzed }: ResponseCardProps) {
         <div className="grid grid-cols-[minmax(0,1fr)] gap-6 p-5 xl:grid-cols-[minmax(0,1fr)_17rem]">
           <HighlightedResponse text={response.rawText} className="max-w-[70ch]" />
           <div className="space-y-5 text-sm">
-            <div>
-              <h4 className="mb-2 text-xs text-muted-foreground">Extracted mentions</h4>
-              <Mentions response={response} model={model} analyzed={analyzed} />
-            </div>
-            <div>
-              <h4 className="mb-2 text-xs text-muted-foreground">Cited sources</h4>
-              <CitedSources response={response} model={model} />
-            </div>
+            {isAnalyzed(response, analyzed) ? (
+              <div>
+                <h4 className="mb-2 text-xs text-muted-foreground">Extracted mentions</h4>
+                <Mentions response={response} model={model} />
+              </div>
+            ) : null}
+            {response.citedUrls.length > 0 ? (
+              <div>
+                <h4 className="mb-2 text-xs text-muted-foreground">Cited sources</h4>
+                <CitedSources response={response} />
+              </div>
+            ) : null}
           </div>
         </div>
       ) : (

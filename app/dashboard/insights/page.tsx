@@ -28,7 +28,7 @@ export default async function InsightsPage({ searchParams }: PageProps<"/dashboa
   const ideas = insights.cards.filter((c) => c.source === "llm").length;
   const status = insights.generated
     ? `Generated for this run: ${insights.cards.length} cards, ${ideas} of them free-model suggestions with checked evidence.`
-    : "Computed from the answers in this selection. Free-model ideas appear after insights are generated for the whole run (Analyze run on the run page, or npm run radar:analyze).";
+    : "Computed from the answers in this selection.";
 
   return (
     <div className="space-y-8">

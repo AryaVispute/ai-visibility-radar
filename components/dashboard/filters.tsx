@@ -37,7 +37,7 @@ export function Filters({
   selectedModelId,
   defaultRunId,
   showModel = true,
-  includeManual = true,
+  includeManual = false,
   hasManual = false,
   showManual = true,
 }: FiltersProps) {
@@ -53,7 +53,7 @@ export function Filters({
     if (!manual && models.find((m) => m.id === model)?.provider === "manual") model = null;
     if (run !== (defaultRunId ?? runs[0]?.id)) params.set("run", run);
     if (model) params.set("model", model);
-    if (!manual) params.set("manual", "0");
+    if (manual) params.set("manual", "1");
     const qs = params.toString();
     startTransition(() => router.push(qs ? `${basePath}?${qs}` : basePath, { scroll: false }));
   }

@@ -45,12 +45,13 @@ export default async function RunDetailPage({ params, searchParams }: PageProps<
   const facts = [
     { label: "Tasks done", value: `${run.doneTasks}/${run.totalTasks}` },
     { label: "Answered", value: String(run.okCount) },
-    { label: "Truncated", value: String(run.truncatedCount) },
-    { label: "Errors", value: String(run.errorCount) },
-    { label: "Skipped", value: String(run.skippedCount) },
-    { label: "Manual answers", value: String(run.manualCount) },
-    { label: "Analyzed", value: run.analysisDone + run.analysisPending > 0 ? `${run.analysisDone}/${run.analysisDone + run.analysisPending}` : "Not analyzed" },
-    run.analyzed && run.ownShare !== null ? { label: "AeroLeads share", value: pct(run.ownShare) } : { label: "AeroLeads share", value: "Not analyzed" },
+    // Counts that are zero are left out rather than shown as "0".
+    ...(run.truncatedCount > 0 ? [{ label: "Truncated", value: String(run.truncatedCount) }] : []),
+    ...(run.errorCount > 0 ? [{ label: "Errors", value: String(run.errorCount) }] : []),
+    ...(run.skippedCount > 0 ? [{ label: "Skipped", value: String(run.skippedCount) }] : []),
+    ...(run.manualCount > 0 ? [{ label: "Manual answers", value: String(run.manualCount) }] : []),
+    ...(run.analysisDone > 0 ? [{ label: "Analyzed", value: `${run.analysisDone}/${run.analysisDone + run.analysisPending}` }] : []),
+    ...(run.analyzed && run.ownShare !== null ? [{ label: "AeroLeads share", value: pct(run.ownShare) }] : []),
     { label: "Duration", value: formatDuration(run.startedAt, run.finishedAt) },
     { label: "Cost", value: formatUsd(run.costEstimate) },
   ];
@@ -85,25 +86,30 @@ export default async function RunDetailPage({ params, searchParams }: PageProps<
         {run.error ? <span className="font-medium">Stopped: {run.error}</span> : null}
       </div>
 
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-5 xl:grid-cols-10">
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-4 xl:grid-cols-8">
         {facts.map((f) => (
           <div key={f.label} className="bg-background p-4">
             <dt className="text-xs text-muted-foreground">{f.label}</dt>
-            <dd className={cn("mt-1 text-xl font-medium", f.value === "Not analyzed" ? "text-base text-muted-foreground" : "num")}>{f.value}</dd>
+            <dd className="num mt-1 text-xl font-medium">{f.value}</dd>
           </div>
         ))}
       </dl>
 
-      <RunActions runId={run.id} blocker={blocker} remaining={remaining} skipped={run.skippedCount} stopped={!!run.error} />
-      <AnalyzeRun
-        runId={run.id}
-        blocker={blocker}
-        total={run.analysisDone + run.analysisPending}
-        done={run.analysisDone}
-        pending={run.analysisPending}
-        insightCount={run.insightCount}
-        collecting={run.status === "running" && remaining > 0}
-      />
+      {/* Run and analysis controls are for admins only; visitors don't see disabled buttons. */}
+      {blocker ? null : (
+        <>
+          <RunActions runId={run.id} blocker={blocker} remaining={remaining} skipped={run.skippedCount} stopped={!!run.error} />
+          <AnalyzeRun
+            runId={run.id}
+            blocker={blocker}
+            total={run.analysisDone + run.analysisPending}
+            done={run.analysisDone}
+            pending={run.analysisPending}
+            insightCount={run.insightCount}
+            collecting={run.status === "running" && remaining > 0}
+          />
+        </>
+      )}
 
       {!selected ? (
         <EmptyState title="No answers yet" description="This run hasn't asked any prompts. Continue the run to start collecting answers." />
@@ -154,7 +160,7 @@ export default async function RunDetailPage({ params, searchParams }: PageProps<
                   </>
                 ) : (
                   <>
-                    <span className="num text-foreground">{answersFor(selected.id).length}</span> answers collected. Brand mentions are not analyzed yet.
+                    <span className="num text-foreground">{answersFor(selected.id).length}</span> answers collected{run.isDryRun ? " in this test run" : ""}.
                   </>
                 )}
               </p>

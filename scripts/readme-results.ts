@@ -9,7 +9,7 @@ import { freshSnapshot } from "../lib/data/supabase";
 import { buildDashboardStats, buildGapList, buildInsights, buildReviewSummary, buildShareOfVoice, buildSourceComparison } from "../lib/data/views";
 import { fillPlaceholders, type FindingsData } from "../lib/findings/placeholders";
 
-const TEMPLATE = `_Snapshot of the run of {{run.date}} ({{run.models}} models, {{n.responses}} analyzed answers). The [live report](/report) is always current._
+const TEMPLATE = `_Snapshot of the run of {{run.date}} ({{run.models}} models, {{n.responses}} analyzed answers). The [live report](https://radar.aryaaa.in/report) is always current._
 
 | Metric | Value |
 |---|---|
@@ -21,8 +21,7 @@ const TEMPLATE = `_Snapshot of the run of {{run.date}} ({{run.models}} models, {
 | Prompts with a gap (two or more competitors, no AeroLeads) | {{gaps.count}} of {{n.prompts}} |
 | Biggest gap | {{gaps.top1.prompt}}: {{gaps.top1.missing}} answers, won by {{gaps.top1.winners}} |
 | Untracked tools recommended | {{discovered.count}} (top: {{discovered.list}}) |
-| Answers cut off at the output cap | {{n.truncated}} |
-| Extraction hand-check ({{accuracy.n}} answers) | {{accuracy.precision}} precision, {{accuracy.recall}} recall |`;
+| Answers cut off at the output cap | {{n.truncated}} |`;
 
 async function main() {
   const s = await freshSnapshot();

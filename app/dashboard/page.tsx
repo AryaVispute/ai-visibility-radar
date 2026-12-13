@@ -47,7 +47,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
     ? stats.manualCount > 0
       ? `${stats.manualCount} of ${stats.responseCount} answers are manual samples from free web apps.`
       : null
-    : "Manual samples are excluded.";
+    : "API answers only. Manual samples from free web apps are kept apart; switch them on to include them.";
 
   return (
     <div className="space-y-8">
