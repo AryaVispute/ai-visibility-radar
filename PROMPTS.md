@@ -1269,3 +1269,9 @@ The reason is stored in `vendor_reason`. Independent sites now rank first, and t
 **README:** a new "Radar Actions" section (each tool in plain words, live links, screenshots). All screenshots were retaken (visitor view, light and dark), with 10 new ones for the Actions pages.
 
 **Final check:** lint, 71 tests, findings:check and the production build all pass. The full browser check passes (463 checks): 14 routes × desktop/mobile × light/dark × visitor/admin, no private strings for visitors, visitor CSVs without private columns, and admin APIs return 403 to visitors. One dev-only "instant navigation" notice on `/` for admins was already there before this change and is not an error.
+
+## 25
+
+> npm run actions:mention-gaps -- --upload
+
+The upload stored run 79a28cfa again in Supabase: 100 pages and 100 contact records, now with vendor tags and the new order (independent sites first). The upload's table check passed, so migration 0008 is in place. The live site now shows 11 independent pages and 51 vendor blogs among the 62 pages missing AeroLeads; the top independent pages are max-productive.ai, foundonai.com and siteprice.org.
