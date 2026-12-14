@@ -1,4 +1,4 @@
-import { FileText, Gauge, Lightbulb, ListChecks, type LucideIcon } from "lucide-react";
+import { FileText, Gauge, Lightbulb, ListChecks, SearchCheck, type LucideIcon } from "lucide-react";
 
 export interface NavItem {
   href: string;
@@ -6,9 +6,24 @@ export interface NavItem {
   icon: LucideIcon;
 }
 
-export const DASHBOARD_NAV: NavItem[] = [
-  { href: "/dashboard", label: "Overview", icon: Gauge },
-  { href: "/dashboard/prompts", label: "Prompts", icon: ListChecks },
-  { href: "/dashboard/runs", label: "Runs", icon: FileText },
-  { href: "/dashboard/insights", label: "Insights", icon: Lightbulb },
+export interface NavGroup {
+  /** Shown above the group; the first group has none. */
+  label: string | null;
+  items: NavItem[];
+}
+
+export const NAV_GROUPS: NavGroup[] = [
+  {
+    label: null,
+    items: [
+      { href: "/dashboard", label: "Overview", icon: Gauge },
+      { href: "/dashboard/prompts", label: "Prompts", icon: ListChecks },
+      { href: "/dashboard/runs", label: "Runs", icon: FileText },
+      { href: "/dashboard/insights", label: "Insights", icon: Lightbulb },
+    ],
+  },
+  {
+    label: "Radar actions",
+    items: [{ href: "/actions/index-health", label: "Index health", icon: SearchCheck }],
+  },
 ];

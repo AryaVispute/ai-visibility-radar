@@ -43,6 +43,7 @@ app/                     routes only; thin pages that call lib/data.ts
   page.tsx               landing (ChapterRail, FitTitle, PinnedSteps)
   report/                public read-only report (ChapterRail, RunningHead <1024px)
   dashboard/             sidebar layout: overview, prompts, runs, runs/[id], insights
+  actions/               Radar Actions (same sidebar): index-health (+ export CSV route)
 components/
   ui/                    shadcn primitives (generated; edit sparingly)
   *.tsx (root)           Aceternal components (notification-stack patched to monochrome)
@@ -75,6 +76,9 @@ lib/
   validation.ts          Zod schemas for every write
   sources.ts             classifies cited URLs (listicle, review site, ...)
 supabase/migrations/     SQL, run manually in the Supabase SQL Editor
+lib/actions/index-audit/ Radar Actions module 1: robots, sitemap, fetcher, html, check, issues, audit, store, read
+content/index-audit/     latest.json: committed snapshot of the last CLI audit
+scripts/index-audit.ts   npm run actions:index-audit
 scripts/seed.ts          npm run db:seed (idempotent; sets "active" only on first insert)
 scripts/run.ts           npm run radar:run (CLI runner)
 scripts/analyze.ts       npm run radar:analyze (analysis + insights)
@@ -152,6 +156,48 @@ database as inactive, not-free rows and as the mock demo's models.
   n; n < 5 is flagged "low sample". Manual samples are a toggle (`?manual=0`) and are
   compared with API answers on shared prompts, never mixed silently.
 
+## Phase 2: Radar Actions (started 2026-12-14)
+The radar found AeroLeads gets about 1.4% of AI recommendations. The founder shared
+his marketing task list; Radar Actions prototypes the most important automatable
+tasks for the US market. Same stack, black and white design, free-only rule and
+PROMPTS.md logging. Routes live under `/actions/*` (same sidebar as the dashboard,
+"Radar actions" group); code under `lib/actions/<module>/`, components in `components/actions/`.
+
+Rules for every module:
+- Real data only. Never invent numbers, emails, authors or page content.
+- Nothing is posted or sent automatically: tools produce lists and drafts for a human to approve.
+- Respect robots.txt, at most 1 request per second per domain (`lib/actions/index-audit/fetcher.ts`
+  paces per host), a clear user agent, capped sample sizes. Never retry with another user
+  agent or try to get past bot protection; record it instead.
+- No fake accounts, vote manipulation or paid links. Free sources only.
+
+Modules:
+1. **Index Health Audit** `/actions/index-health` (built). robots.txt → sitemap index →
+   sections → URL pool (≤1,000 per section, hash order) → deterministic sample (≤300, spread
+   evenly across sections) → per-page checks (status, redirects, noindex, canonical, title,
+   description, H1, main-text words, internal links, response time, MinHash fingerprint) →
+   cross-page issues (duplicate titles/descriptions, near-duplicates within a section) →
+   ranked fixes + CSV. Outside-in only: no Search Console. Storage: migration 0006
+   (`index_audits`, `index_audit_urls`); until it has an audit the page shows the committed
+   snapshot `content/index-audit/latest.json` (real crawl output, not demo data).
+   `npm run actions:index-audit` (CLI, ~6 min) or the admin "Run audit" button
+   (`POST /api/actions/index-audit`, 50 s chunks, lease lock). First run: Cloudflare served a
+   bot challenge on the programmatic templates (/in/, /c/, /company/, /list/).
+2. **Mention Gap Finder** (planned) `/actions/mention-gaps`. For ~20 US buyer keywords, find
+   pages that rank or get cited (sources from radar answers + free search APIs within free
+   quota) that mention competitors but not AeroLeads; group by site type (listicle, review
+   site, blog). Competitor backlinks only from free sources (pages citing competitors that
+   we can fetch). Author and contact found only on the page itself (byline, author page);
+   draft a pitch email per author for human review. Never guess emails, never send.
+3. **Community Radar** (planned) `/actions/community`. Reddit (official API, free tier) and
+   public Quora pages, US-heavy subreddits (r/sales, r/coldemail, r/startups, r/smallbusiness,
+   r/Entrepreneur, r/b2bmarketing): threads asking how to find emails/phones or for Apollo /
+   Hunter / ZoomInfo alternatives. Score by recency and intent; draft a helpful, disclosed
+   reply for a human to post. No auto-posting, no votes, no alt accounts.
+4. **Growth Plan** (planned) `/actions/plan`. The founder's task list summarized, each task
+   marked keep / skip / later with the reason, the prototype results from modules 1–3, and an
+   agent execution plan per task (inputs, steps, human approval point, cadence, cost $0).
+
 ## Design system — strict black and white
 - Monochrome only: black, white, neutral grays. No brand colors, no gradients.
   Hierarchy comes from typography, weight, spacing and 1px borders.
@@ -188,6 +234,8 @@ database as inactive, not-free rows and as the mock demo's models.
 - `npm run findings:check` — placeholders only, no typed numbers in content/findings.md
 - `npm run readme:results` — fill README key results from live data
 - `npm run radar:weekly` — create/resume run → process → analyze → insights (GitHub Actions)
+- `npm run actions:index-audit` — Index Health Audit of aeroleads.com (`--sample N` ≤ 300, `--no-db`);
+  saves to Supabase when migration 0006 is run, always writes content/index-audit/latest.json
 - `/admin` — sign in with ADMIN_SECRET to edit prompts
 
 Never print values from `.env.local`; refer to variables by name only.

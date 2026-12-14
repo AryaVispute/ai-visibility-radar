@@ -971,3 +971,61 @@ live, then commit and push.
 ```
 
 **Summary.** Removed the draft note, the "Ideas from the gaps" heading and the group count on /report. Finding 4 and the "By model" heading now say all models name AeroLeads at about the same rate, using new live placeholders (`model.count`, `model.rateRange`, `model.hitsEach`). Live data confirmed every API answer naming AeroLeads came from "Compare RocketReach, Lusha and AeroLeads…", so finding 1 now says so (`prompts.withAeroLeadsNamed`). findings:check, tests, lint and build pass; /report checked live.
+
+---
+
+## 17
+
+```text
+New phase: "Radar Actions". Radar found AeroLeads gets 1.4% of AI
+recommendations. The founder shared his marketing task list and asked me
+to prototype the most important, automatable tasks, focused on the US
+market. Deadline: tomorrow morning. Keep the same stack, the black and
+white design, the free-only rule, and PROMPTS.md logging. Use the
+frontend-design and webapp-testing skills. Update CLAUDE.md with this phase.
+
+Modules (plan all 4 briefly now, build ONLY module 1 in this prompt):
+1. Index Health Audit — his task: "we created a lot of pages but they keep
+   getting indexed/deindexed" (sitemap: https://aeroleads.com/sitemap.xml)
+2. Mention Gap Finder — his tasks: get web mentions for target keywords,
+   use competitors' backlinks, email blog authors (US keywords)
+3. Community Radar — his tasks: Reddit/Quora, find people asking about
+   finding emails (US-heavy communities)
+4. Growth Plan page — summary of his list, which tasks to keep or skip, the
+   prototype results, and an agent execution plan per task
+
+Rules for every module:
+- Real data only. Never invent numbers, emails, authors or page content.
+- Nothing is posted or sent automatically: tools produce lists and drafts
+  for a human to approve.
+- Respect robots.txt, at most 1 request per second per domain, a clear user
+  agent, capped sample sizes.
+- No fake accounts, vote manipulation or paid links.
+
+MODULE 1 — Index Health Audit at /actions/index-health:
+- Check robots.txt, then fetch the sitemap (handle sitemap index files).
+  Store every URL with its sitemap section.
+- Sample up to 300 URLs spread across sections (deterministic). For each:
+  HTTP status, redirects, final URL, meta robots / X-Robots-Tag noindex,
+  canonical (self / other / missing), title, meta description, H1, main-text
+  word count, duplicate titles/descriptions, near-duplicate content between
+  pages of the same template (simple similarity), internal links, response
+  time.
+- Classify likely deindex causes: thin content, near-duplicates, canonical
+  pointing elsewhere, noindex, non-200, redirect chains, slow pages.
+- Be clear this is an outside-in audit: without Search Console we can't see
+  Google's real index. Add a short section "With Search Console access, I
+  would…".
+- Show: summary cards (pages checked, % with each issue), a table of issues
+  with example URLs, the top 10 fixes ranked by pages affected, and a CSV
+  export.
+- Store results in Supabase with a new migration (don't run it; tell me to)
+  and the same RLS pattern. Add "npm run actions:index-audit" and an admin
+  button on the page.
+
+Plan first. Then build module 1, run the audit for real, show me the
+summary in short simple English, run lint, build and webapp-testing, then
+commit and push.
+```
+
+**Summary.** Planned all 4 Radar Actions modules in CLAUDE.md (new "Phase 2" section with rules) and built module 1, Index Health Audit, at `/actions/index-health` (new "Radar actions" group in the shared sidebar). It checks robots.txt, walks the sitemap index, reads three files per large section, keeps up to 1,000 URLs per section in a fixed hash order, samples 300 spread evenly across sections, and checks each page at 1 request per second with a clear user agent. Issues are computed in pure code (`lib/actions/index-audit/issues.ts`); the page shows summary cards, a per-URL "what a crawler sees" strip, the top fixes, the issue table with example URLs, a sitemap/robots panel, a "With Search Console access, I would…" section, and a CSV export. Storage: migration `0006_index_audit.sql` (not run yet). Until it is run, the page shows the committed real snapshot `content/index-audit/latest.json`. Added `npm run actions:index-audit` and an admin-only "Run audit" button (50 s chunks, lease lock). Real run: the sitemap lists about 29.3M URLs in 7 sections. Cloudflare served a bot challenge on 274 of 300 sampled URLs (every programmatic template), so only 26 marketing pages were readable; 14 of those are under 250 words, and /api has no canonical. No noindex, bad canonicals, redirects, duplicates or slow pages were found in what we could read. Lint, 32 tests, findings:check and the build pass; the website check passes 30 of 30.
