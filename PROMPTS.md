@@ -1145,3 +1145,16 @@ Fixes found while testing:
 - Contact links were too loose; the stricter rule removed 30 wrong ones from the stored run.
 
 Real run: 18 searches, 177 results, 100 pages, 84 read. 62 of 68 pages that list competitors (91%) don't mention AeroLeads; 6 do. Apollo appears on 58 pages, ZoomInfo on 53, Lusha on 42. 16 of 20 drafts passed the checks and 4 were rejected. Lint, 49 tests, findings:check and the build pass; the website check passes 29 of 29.
+
+---
+
+## 22
+
+```text
+npm run actions:mention-gaps -- --upload
+```
+
+**Summary.** Uploaded the last local Mention Gap run to Supabase after the user ran migration 0007. The run (79a28cfa) has 100 pages and 100 contact records.
+- `/actions/mention-gaps` now shows "Loaded from Supabase."
+- The public key can read the 100 pages but gets "permission denied" on `mention_gap_contacts`.
+- The browser check passes 29 of 29.
