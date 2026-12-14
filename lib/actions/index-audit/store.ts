@@ -55,8 +55,7 @@ export const PAGE_COLUMNS =
   "url, section, sample_rank, check_status, http_status, redirect_chain, final_url, response_ms, x_robots_tag, meta_robots, noindex, canonical, canonical_kind, title, meta_description, h1, h1_count, word_count, internal_links, issues, similar_url, similarity, error, checked_at";
 
 export function toMeta(r: AuditRow): AuditMeta {
-  const robots = { ...r.robots };
-  delete robots.text;
+  const robots = r.robots;
   return {
     id: r.id,
     site: r.site,

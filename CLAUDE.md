@@ -183,6 +183,8 @@ Modules:
    `npm run actions:index-audit` (CLI, ~6 min) or the admin "Run audit" button
    (`POST /api/actions/index-audit`, 50 s chunks, lease lock). First run: Cloudflare served a
    bot challenge on the programmatic templates (/in/, /c/, /company/, /list/).
+   "AI crawler access" panel (`ai-crawlers.ts`): reads the stored robots.txt text for 8 AI
+   crawlers (allowed / blocked / not mentioned). Never spoofs a crawler's user agent.
 2. **Mention Gap Finder** (planned) `/actions/mention-gaps`. For ~20 US buyer keywords, find
    pages that rank or get cited (sources from radar answers + free search APIs within free
    quota) that mention competitors but not AeroLeads; group by site type (listicle, review

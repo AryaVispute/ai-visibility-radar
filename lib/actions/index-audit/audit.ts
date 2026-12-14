@@ -56,6 +56,7 @@ export async function prepareAudit(opts: { sample?: number; source: "cli" | "adm
     crawlDelay: delay,
     sitemaps: robots?.sitemaps ?? [],
     rules: robots ? ruleCountFor(robots, USER_AGENT) : 0,
+    text: robotsText,
   };
   log(`  status ${robotsStatus ?? "—"}, crawl-delay ${delay ?? "none"}, ${robotsSummary.rules} rules for us, ${robotsSummary.sitemaps.length} Sitemap lines`);
 

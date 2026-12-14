@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Download } from "lucide-react";
+import { AiCrawlerPanel } from "@/components/actions/ai-crawler-panel";
 import { AuditControls } from "@/components/actions/audit-controls";
 import { FixList } from "@/components/actions/fix-list";
 import { IssueTable } from "@/components/actions/issue-table";
@@ -10,7 +11,10 @@ import { Panel } from "@/components/dashboard/panel";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { Button } from "@/components/ui/button";
 import { buildReport, inSentence, NEAR_DUPLICATE, SLOW_MS, THIN_WORDS } from "@/lib/actions/index-audit/issues";
+import { aiCrawlerAccess } from "@/lib/actions/index-audit/ai-crawlers";
 import { getIndexAudit } from "@/lib/actions/index-audit/read";
+import { parseRobots } from "@/lib/actions/index-audit/robots";
+import { getDashboardStats } from "@/lib/data";
 import { estimateUrls } from "@/lib/actions/index-audit/sitemap";
 import { formatDate, formatTime, pct } from "@/lib/format";
 
@@ -28,8 +32,10 @@ const SEARCH_CONSOLE_STEPS = [
 ];
 
 export default async function IndexHealthPage() {
-  const { result, from, note } = await getIndexAudit();
+  const [{ result, from, note }, stats] = await Promise.all([getIndexAudit(), getDashboardStats()]);
   const { meta, pages } = result;
+  const crawlers = meta.robots.text ? aiCrawlerAccess(parseRobots(meta.robots.text), meta.site) : null;
+  const sov = stats?.ownShare.value;
   const report = buildReport(pages);
   const sections = meta.sections.map((s) => ({ ...s, estimatedUrls: estimateUrls(s) }));
   const listed = sections.reduce((a, s) => a + s.estimatedUrls, 0);
@@ -81,6 +87,12 @@ export default async function IndexHealthPage() {
       <Panel id="coverage" title="What a crawler sees" description="Every sampled URL, by sitemap section. Hover a cell for the URL and its issues.">
         <SampleStrip pages={pages} />
       </Panel>
+
+      {crawlers ? (
+        <Panel id="ai-crawlers" title="AI crawler access" description="What aeroleads.com’s robots.txt tells each AI crawler, read during this audit.">
+          <AiCrawlerPanel crawlers={crawlers} challenged={report.challenged} sampled={report.sampled} shareOfVoice={sov == null ? null : pct(sov)} />
+        </Panel>
+      ) : null}
 
       <Panel id="fixes" title="Top fixes" description="Ranked by sampled pages affected. Each fix comes from an issue in the table below.">
         {report.fixes.length ? <FixList fixes={report.fixes} /> : <p className="text-sm text-muted-foreground">No issues found in this sample.</p>}

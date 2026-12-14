@@ -1039,3 +1039,27 @@ npm run actions:index-audit
 ```
 
 **Summary.** Ran the audit against Supabase (migration 0006 was in place). The first save failed: a bulk insert that mixed checked and unchecked URLs sent null for `redirect_chain`. Fixed with explicit defaults and `defaultToNull: false`; a failed save now deletes its half-saved audit, and the half-saved row from the failed run was removed. The rerun saved audit `95316dff` (6,027 pool URLs, 300 checked) with the same results: Cloudflare challenge on 274 of 300, 26 readable marketing pages, 14 thin, 1 without a canonical. The snapshot was refreshed with per-file counts. /actions/index-health now says "Loaded from Supabase", and the website check passes 30 of 30.
+
+---
+
+## 19
+
+```text
+Migration 0006 is run and I ran npm run actions:index-audit. Confirm the
+page now reads the stored Supabase audit, not the committed snapshot.
+
+Add one small check to module 1: an "AI crawler access" panel.
+- Parse robots.txt for AI crawlers (GPTBot, ChatGPT-User, OAI-SearchBot,
+  ClaudeBot, Claude-User, PerplexityBot, Google-Extended, CCBot) and show
+  allowed / blocked / not mentioned for each.
+- Do NOT spoof any crawler's user agent or try to bypass Cloudflare.
+- Explain in plain English: the bot challenge that blocked our audit may
+  also block AI crawlers, which would make AeroLeads hard for AI tools to
+  read and could help explain its 1.4% share of voice. Recommend the
+  founder check Cloudflare's bot and AI-crawler settings and Search
+  Console crawl stats.
+Keep it short, run checks, commit and push, then reply in short simple
+English.
+```
+
+**Summary.** Confirmed the page reads the stored Supabase audit ("Loaded from Supabase", audit 95316dff). Added an "AI crawler access" panel: the audit now keeps the robots.txt text it read, and pure code (`lib/actions/index-audit/ai-crawlers.ts`) reports each of the 8 crawlers. Blocked: GPTBot, ClaudeBot, CCBot. Allowed: ChatGPT-User, OAI-SearchBot, Claude-User, PerplexityBot. Not mentioned, so it follows the * rules (allowed): Google-Extended. A plain-English note explains that the Cloudflare challenge (274 of 300 pages) may also stop allowed AI crawlers, which could help explain the 1.4% share (read live from the radar). It recommends checking Cloudflare's bot and AI-crawler settings, Security events and Search Console crawl stats. No user agent is spoofed. The snapshot got the same robots.txt text from the stored audit. Lint, 33 tests, findings:check and the build pass; the website check passes 35 of 35.

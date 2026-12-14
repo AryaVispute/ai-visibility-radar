@@ -101,3 +101,9 @@ export function crawlDelayFor(robots: Robots, userAgent: string): number | null 
 export function ruleCountFor(robots: Robots, userAgent: string): number {
   return groupFor(robots, userAgent)?.rules.length ?? 0;
 }
+
+/** True when a group names this user agent exactly (not just "*"). */
+export function namesAgent(robots: Robots, agent: string): boolean {
+  const a = agent.toLowerCase();
+  return robots.groups.some((g) => g.agents.includes(a));
+}

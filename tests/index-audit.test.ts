@@ -135,3 +135,20 @@ describe("issues", () => {
     assert.match(csv, /"'=HYPERLINK\(""x""\)"/);
   });
 });
+
+describe("AI crawler access", () => {
+  it("reports allowed, blocked and not mentioned from robots.txt", async () => {
+    const { aiCrawlerAccess } = await import("../lib/actions/index-audit/ai-crawlers");
+    const robots = parseRobots(
+      `User-agent: *\nAllow: /\nDisallow: /api/\n\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /api/\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: CCBot\nUser-agent: ClaudeBot\nDisallow: /`,
+    );
+    const byAgent = Object.fromEntries(aiCrawlerAccess(robots, "https://x.com").map((c) => [c.agent, [c.status, c.fallbackAllowed]]));
+    assert.deepEqual(byAgent["GPTBot"], ["blocked", null]);
+    assert.deepEqual(byAgent["ClaudeBot"], ["blocked", null]);
+    assert.deepEqual(byAgent["CCBot"], ["blocked", null]);
+    assert.deepEqual(byAgent["ChatGPT-User"], ["allowed", null]);
+    assert.deepEqual(byAgent["OAI-SearchBot"], ["allowed", null]);
+    assert.deepEqual(byAgent["Google-Extended"], ["not_mentioned", true]);
+    assert.deepEqual(byAgent["Claude-User"], ["not_mentioned", true]);
+  });
+});

@@ -41,6 +41,8 @@ export interface RobotsSummary {
   sitemaps: string[];
   /** Number of Allow / Disallow rules in the group that applies to us. */
   rules: number;
+  /** The robots.txt text read (capped at 100 KB), for the AI crawler panel. */
+  text?: string | null;
 }
 
 export interface PoolUrl {
