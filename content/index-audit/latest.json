@@ -1,13 +1,13 @@
 {
  "meta": {
-  "id": "c91c0626-832d-4243-8703-9699b1faed23",
+  "id": "95316dff-3846-4d8f-91dc-d2c9fc6ce6e7",
   "site": "https://aeroleads.com",
   "sitemapUrl": "https://aeroleads.com/sitemap.xml",
   "userAgent": "AIVisibilityRadar-IndexAudit/1.0 (+https://radar.aryaaa.in/actions/index-health)",
   "status": "done",
   "source": "cli",
-  "startedAt": "2026-12-14T15:18:30.223Z",
-  "finishedAt": "2026-12-14T15:23:30.167Z",
+  "startedAt": "2026-12-14T15:35:39.472Z",
+  "finishedAt": "2026-12-14T15:40:39.849Z",
   "sampleTarget": 300,
   "robots": {
    "url": "https://aeroleads.com/robots.txt",
@@ -27,16 +27,16 @@
     "filesListed": 56,
     "filesRead": 3,
     "urlsInFilesRead": 114614,
-    "estimatedUrls": 2764614,
-    "exact": false,
-    "urlsStored": 1000,
-    "robotsBlocked": 0,
-    "sampled": 46,
     "fileUrlCounts": [
      50000,
      50000,
      14614
-    ]
+    ],
+    "estimatedUrls": 2764614,
+    "exact": false,
+    "urlsStored": 1000,
+    "robotsBlocked": 0,
+    "sampled": 46
    },
    {
     "name": "c-management",
@@ -44,16 +44,16 @@
     "filesListed": 18,
     "filesRead": 3,
     "urlsInFilesRead": 131244,
-    "estimatedUrls": 881244,
-    "exact": false,
-    "urlsStored": 1000,
-    "robotsBlocked": 0,
-    "sampled": 46,
     "fileUrlCounts": [
      50000,
      50000,
      31244
-    ]
+    ],
+    "estimatedUrls": 881244,
+    "exact": false,
+    "urlsStored": 1000,
+    "robotsBlocked": 0,
+    "sampled": 46
    },
    {
     "name": "company-email-format",
@@ -61,16 +61,16 @@
     "filesListed": 56,
     "filesRead": 3,
     "urlsInFilesRead": 114618,
-    "estimatedUrls": 2764618,
-    "exact": false,
-    "urlsStored": 1000,
-    "robotsBlocked": 0,
-    "sampled": 46,
     "fileUrlCounts": [
      50000,
      50000,
      14618
-    ]
+    ],
+    "estimatedUrls": 2764618,
+    "exact": false,
+    "urlsStored": 1000,
+    "robotsBlocked": 0,
+    "sampled": 46
    },
    {
     "name": "in",
@@ -78,16 +78,16 @@
     "filesListed": 451,
     "filesRead": 3,
     "urlsInFilesRead": 133546,
-    "estimatedUrls": 22533546,
-    "exact": false,
-    "urlsStored": 1000,
-    "robotsBlocked": 0,
-    "sampled": 45,
     "fileUrlCounts": [
      50000,
      50000,
      33546
-    ]
+    ],
+    "estimatedUrls": 22533546,
+    "exact": false,
+    "urlsStored": 1000,
+    "robotsBlocked": 0,
+    "sampled": 45
    },
    {
     "name": "list-v2",
@@ -95,16 +95,16 @@
     "filesListed": 7,
     "filesRead": 3,
     "urlsInFilesRead": 122377,
-    "estimatedUrls": 322377,
-    "exact": false,
-    "urlsStored": 1000,
-    "robotsBlocked": 0,
-    "sampled": 45,
     "fileUrlCounts": [
      50000,
      50000,
      22377
-    ]
+    ],
+    "estimatedUrls": 322377,
+    "exact": false,
+    "urlsStored": 1000,
+    "robotsBlocked": 0,
+    "sampled": 45
    },
    {
     "name": "business-lists",
@@ -112,14 +112,14 @@
     "filesListed": 1,
     "filesRead": 1,
     "urlsInFilesRead": 1053,
+    "fileUrlCounts": [
+     1053
+    ],
     "estimatedUrls": 1053,
     "exact": true,
     "urlsStored": 1000,
     "robotsBlocked": 0,
-    "sampled": 45,
-    "fileUrlCounts": [
-     1053
-    ]
+    "sampled": 45
    },
    {
     "name": "marketing-sitemap",
@@ -127,14 +127,14 @@
     "filesListed": 1,
     "filesRead": 1,
     "urlsInFilesRead": 27,
+    "fileUrlCounts": [
+     27
+    ],
     "estimatedUrls": 27,
     "exact": true,
     "urlsStored": 27,
     "robotsBlocked": 0,
-    "sampled": 27,
-    "fileUrlCounts": [
-     27
-    ]
+    "sampled": 27
    }
   ],
   "error": null
@@ -147,7 +147,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/wemeglobal",
-   "responseMs": 27,
+   "responseMs": 21,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -160,7 +160,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:30.605Z",
+   "checkedAt": "2026-12-14T15:35:40.231Z",
    "sampleRank": 0,
    "issues": [
     "challenged"
@@ -188,7 +188,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:31.597Z",
+   "checkedAt": "2026-12-14T15:35:41.228Z",
    "sampleRank": 1,
    "issues": [
     "challenged"
@@ -203,7 +203,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/resiliaco",
-   "responseMs": 22,
+   "responseMs": 14,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -216,7 +216,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:32.602Z",
+   "checkedAt": "2026-12-14T15:35:42.227Z",
    "sampleRank": 2,
    "issues": [
     "challenged"
@@ -231,7 +231,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/behavioral-learning-systems",
-   "responseMs": 18,
+   "responseMs": 26,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -244,7 +244,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:33.603Z",
+   "checkedAt": "2026-12-14T15:35:43.254Z",
    "sampleRank": 3,
    "issues": [
     "challenged"
@@ -259,7 +259,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/jasper-city-schools",
-   "responseMs": 29,
+   "responseMs": 18,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -272,7 +272,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:34.613Z",
+   "checkedAt": "2026-12-14T15:35:44.229Z",
    "sampleRank": 4,
    "issues": [
     "challenged"
@@ -287,7 +287,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/team-hope",
-   "responseMs": 35,
+   "responseMs": 36,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -300,7 +300,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:35.619Z",
+   "checkedAt": "2026-12-14T15:35:45.248Z",
    "sampleRank": 5,
    "issues": [
     "challenged"
@@ -315,7 +315,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/ctitleco",
-   "responseMs": 41,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -328,7 +328,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:36.625Z",
+   "checkedAt": "2026-12-14T15:35:46.226Z",
    "sampleRank": 6,
    "issues": [
     "challenged"
@@ -343,7 +343,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/pes",
-   "responseMs": 45,
+   "responseMs": 14,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -356,7 +356,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:37.631Z",
+   "checkedAt": "2026-12-14T15:35:47.228Z",
    "sampleRank": 7,
    "issues": [
     "challenged"
@@ -371,7 +371,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/uol-business-society",
-   "responseMs": 24,
+   "responseMs": 15,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -384,7 +384,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:38.609Z",
+   "checkedAt": "2026-12-14T15:35:48.230Z",
    "sampleRank": 8,
    "issues": [
     "challenged"
@@ -399,7 +399,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/chelsea-tower-hotel-apartments",
-   "responseMs": 16,
+   "responseMs": 20,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -412,7 +412,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:39.603Z",
+   "checkedAt": "2026-12-14T15:35:49.236Z",
    "sampleRank": 9,
    "issues": [
     "challenged"
@@ -427,7 +427,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/%EF%BC%88%E6%A0%AA%EF%BC%89%E4%B8%89%E6%A9%9F%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9",
-   "responseMs": 51,
+   "responseMs": 19,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -440,7 +440,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:40.638Z",
+   "checkedAt": "2026-12-14T15:35:50.238Z",
    "sampleRank": 10,
    "issues": [
     "challenged"
@@ -455,7 +455,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/blockchain-research-institute",
-   "responseMs": 14,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -468,7 +468,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:41.603Z",
+   "checkedAt": "2026-12-14T15:35:51.231Z",
    "sampleRank": 11,
    "issues": [
     "challenged"
@@ -483,7 +483,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/neukirchener-erziehungsverein",
-   "responseMs": 22,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -496,7 +496,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:42.611Z",
+   "checkedAt": "2026-12-14T15:35:52.234Z",
    "sampleRank": 12,
    "issues": [
     "challenged"
@@ -511,7 +511,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/sri-bio-tech-laboratories-india-limited",
-   "responseMs": 12,
+   "responseMs": 16,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -524,7 +524,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:43.604Z",
+   "checkedAt": "2026-12-14T15:35:53.240Z",
    "sampleRank": 13,
    "issues": [
     "challenged"
@@ -539,7 +539,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/pranger-rosier-installaties-bv",
-   "responseMs": 40,
+   "responseMs": 15,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -552,7 +552,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:44.632Z",
+   "checkedAt": "2026-12-14T15:35:54.238Z",
    "sampleRank": 14,
    "issues": [
     "challenged"
@@ -567,7 +567,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/kghm-metraco-s-a",
-   "responseMs": 9,
+   "responseMs": 14,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -580,7 +580,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:45.606Z",
+   "checkedAt": "2026-12-14T15:35:55.237Z",
    "sampleRank": 15,
    "issues": [
     "challenged"
@@ -595,7 +595,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/metamarketing-service",
-   "responseMs": 20,
+   "responseMs": 39,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -608,7 +608,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:46.614Z",
+   "checkedAt": "2026-12-14T15:35:56.263Z",
    "sampleRank": 16,
    "issues": [
     "challenged"
@@ -623,7 +623,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/centre-for-health-and-rejuvenation",
-   "responseMs": 11,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -636,7 +636,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:47.608Z",
+   "checkedAt": "2026-12-14T15:35:57.236Z",
    "sampleRank": 17,
    "issues": [
     "challenged"
@@ -651,7 +651,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/proofficeeg",
-   "responseMs": 16,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -664,7 +664,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:48.613Z",
+   "checkedAt": "2026-12-14T15:35:58.239Z",
    "sampleRank": 18,
    "issues": [
     "challenged"
@@ -679,7 +679,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/all-superior-roofing",
-   "responseMs": 108,
+   "responseMs": 16,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -692,7 +692,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:49.705Z",
+   "checkedAt": "2026-12-14T15:35:59.243Z",
    "sampleRank": 19,
    "issues": [
     "challenged"
@@ -707,7 +707,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/engaging-networks",
-   "responseMs": 17,
+   "responseMs": 23,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -720,7 +720,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:50.617Z",
+   "checkedAt": "2026-12-14T15:36:00.251Z",
    "sampleRank": 20,
    "issues": [
     "challenged"
@@ -735,7 +735,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/vasant-realty",
-   "responseMs": 12,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -748,7 +748,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:51.613Z",
+   "checkedAt": "2026-12-14T15:36:01.242Z",
    "sampleRank": 21,
    "issues": [
     "challenged"
@@ -763,7 +763,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/grupojbb",
-   "responseMs": 43,
+   "responseMs": 21,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -776,7 +776,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:52.642Z",
+   "checkedAt": "2026-12-14T15:36:02.253Z",
    "sampleRank": 22,
    "issues": [
     "challenged"
@@ -791,7 +791,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/parque-del-cafe-colombia",
-   "responseMs": 14,
+   "responseMs": 17,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -804,7 +804,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:53.615Z",
+   "checkedAt": "2026-12-14T15:36:03.250Z",
    "sampleRank": 23,
    "issues": [
     "challenged"
@@ -819,7 +819,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/choicelunch",
-   "responseMs": 14,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -832,7 +832,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:54.615Z",
+   "checkedAt": "2026-12-14T15:36:04.247Z",
    "sampleRank": 24,
    "issues": [
     "challenged"
@@ -847,7 +847,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/reliable-life-insurance",
-   "responseMs": 22,
+   "responseMs": 8,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -860,7 +860,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:55.624Z",
+   "checkedAt": "2026-12-14T15:36:05.243Z",
    "sampleRank": 25,
    "issues": [
     "challenged"
@@ -875,7 +875,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/azurentinc",
-   "responseMs": 154,
+   "responseMs": 19,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -888,7 +888,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:56.758Z",
+   "checkedAt": "2026-12-14T15:36:06.255Z",
    "sampleRank": 26,
    "issues": [
     "challenged"
@@ -903,7 +903,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/gwdadvogados",
-   "responseMs": 14,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -916,7 +916,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:57.619Z",
+   "checkedAt": "2026-12-14T15:36:07.249Z",
    "sampleRank": 27,
    "issues": [
     "challenged"
@@ -931,7 +931,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/yunnan-haoxin-aluminum-foil-co-ltd-",
-   "responseMs": 24,
+   "responseMs": 21,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -944,7 +944,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:58.630Z",
+   "checkedAt": "2026-12-14T15:36:08.258Z",
    "sampleRank": 28,
    "issues": [
     "challenged"
@@ -959,7 +959,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/rdtxgroup",
-   "responseMs": 16,
+   "responseMs": 41,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -972,7 +972,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:18:59.623Z",
+   "checkedAt": "2026-12-14T15:36:09.279Z",
    "sampleRank": 29,
    "issues": [
     "challenged"
@@ -987,7 +987,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/xmds",
-   "responseMs": 14,
+   "responseMs": 21,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1000,7 +1000,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:00.623Z",
+   "checkedAt": "2026-12-14T15:36:10.261Z",
    "sampleRank": 30,
    "issues": [
     "challenged"
@@ -1028,7 +1028,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:01.627Z",
+   "checkedAt": "2026-12-14T15:36:11.258Z",
    "sampleRank": 31,
    "issues": [
     "challenged"
@@ -1043,7 +1043,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/competitive-enterprise-institute",
-   "responseMs": 58,
+   "responseMs": 43,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1056,7 +1056,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:02.671Z",
+   "checkedAt": "2026-12-14T15:36:12.285Z",
    "sampleRank": 32,
    "issues": [
     "challenged"
@@ -1071,7 +1071,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/castleview-group-training-ltd",
-   "responseMs": 13,
+   "responseMs": 30,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1084,7 +1084,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:03.627Z",
+   "checkedAt": "2026-12-14T15:36:13.273Z",
    "sampleRank": 33,
    "issues": [
     "challenged"
@@ -1112,7 +1112,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:04.626Z",
+   "checkedAt": "2026-12-14T15:36:14.258Z",
    "sampleRank": 34,
    "issues": [
     "challenged"
@@ -1127,7 +1127,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/trilliant-food-%26-nutrition-llc",
-   "responseMs": 18,
+   "responseMs": 15,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1140,7 +1140,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:05.634Z",
+   "checkedAt": "2026-12-14T15:36:15.260Z",
    "sampleRank": 35,
    "issues": [
     "challenged"
@@ -1155,7 +1155,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/pudusolar",
-   "responseMs": 17,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1168,7 +1168,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:06.634Z",
+   "checkedAt": "2026-12-14T15:36:16.257Z",
    "sampleRank": 36,
    "issues": [
     "challenged"
@@ -1196,7 +1196,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:07.633Z",
+   "checkedAt": "2026-12-14T15:36:17.261Z",
    "sampleRank": 37,
    "issues": [
     "challenged"
@@ -1211,7 +1211,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/ascendexglobal",
-   "responseMs": 22,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1224,7 +1224,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:08.643Z",
+   "checkedAt": "2026-12-14T15:36:18.261Z",
    "sampleRank": 38,
    "issues": [
     "challenged"
@@ -1239,7 +1239,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/ramsons-inc.",
-   "responseMs": 16,
+   "responseMs": 36,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1252,7 +1252,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:09.637Z",
+   "checkedAt": "2026-12-14T15:36:19.286Z",
    "sampleRank": 39,
    "issues": [
     "challenged"
@@ -1267,7 +1267,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/sic-s-r-l",
-   "responseMs": 17,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1280,7 +1280,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:10.638Z",
+   "checkedAt": "2026-12-14T15:36:20.262Z",
    "sampleRank": 40,
    "issues": [
     "challenged"
@@ -1295,7 +1295,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/%E6%98%9F%E9%87%8E%E7%89%A9%E7%94%A3%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE",
-   "responseMs": 17,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1308,7 +1308,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:11.641Z",
+   "checkedAt": "2026-12-14T15:36:21.264Z",
    "sampleRank": 41,
    "issues": [
     "challenged"
@@ -1323,7 +1323,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/hello-meals-on-me",
-   "responseMs": 82,
+   "responseMs": 26,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1336,7 +1336,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:12.706Z",
+   "checkedAt": "2026-12-14T15:36:22.280Z",
    "sampleRank": 42,
    "issues": [
     "challenged"
@@ -1351,7 +1351,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/excel-engfab-india-private-limited",
-   "responseMs": 26,
+   "responseMs": 14,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1364,7 +1364,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:13.653Z",
+   "checkedAt": "2026-12-14T15:36:23.270Z",
    "sampleRank": 43,
    "issues": [
     "challenged"
@@ -1379,7 +1379,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/american-elite-molding",
-   "responseMs": 25,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1392,7 +1392,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:14.654Z",
+   "checkedAt": "2026-12-14T15:36:24.270Z",
    "sampleRank": 44,
    "issues": [
     "challenged"
@@ -1407,7 +1407,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/vitolus",
-   "responseMs": 28,
+   "responseMs": 23,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1420,7 +1420,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:15.657Z",
+   "checkedAt": "2026-12-14T15:36:25.281Z",
    "sampleRank": 45,
    "issues": [
     "challenged"
@@ -1435,7 +1435,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/ncm-demolition-remediation/management",
-   "responseMs": 23,
+   "responseMs": 19,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1448,7 +1448,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:16.654Z",
+   "checkedAt": "2026-12-14T15:36:26.278Z",
    "sampleRank": 46,
    "issues": [
     "challenged"
@@ -1463,7 +1463,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/lullabot/management",
-   "responseMs": 19,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1476,7 +1476,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:17.674Z",
+   "checkedAt": "2026-12-14T15:36:27.270Z",
    "sampleRank": 47,
    "issues": [
     "challenged"
@@ -1491,7 +1491,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/coa-holdings-inc./management",
-   "responseMs": 25,
+   "responseMs": 28,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1504,7 +1504,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:18.657Z",
+   "checkedAt": "2026-12-14T15:36:28.291Z",
    "sampleRank": 48,
    "issues": [
     "challenged"
@@ -1519,7 +1519,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/jedicrm/management",
-   "responseMs": 24,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1532,7 +1532,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:19.657Z",
+   "checkedAt": "2026-12-14T15:36:29.272Z",
    "sampleRank": 49,
    "issues": [
     "challenged"
@@ -1547,7 +1547,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/southern-geoscience-consultants/management",
-   "responseMs": 23,
+   "responseMs": 14,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1560,7 +1560,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:20.658Z",
+   "checkedAt": "2026-12-14T15:36:30.278Z",
    "sampleRank": 50,
    "issues": [
     "challenged"
@@ -1575,7 +1575,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/metro-fire/management",
-   "responseMs": 14,
+   "responseMs": 17,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1588,7 +1588,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:21.649Z",
+   "checkedAt": "2026-12-14T15:36:31.283Z",
    "sampleRank": 51,
    "issues": [
     "challenged"
@@ -1603,7 +1603,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/metalicas-bmm-sa/management",
-   "responseMs": 12,
+   "responseMs": 22,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1616,7 +1616,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:22.651Z",
+   "checkedAt": "2026-12-14T15:36:32.287Z",
    "sampleRank": 52,
    "issues": [
     "challenged"
@@ -1631,7 +1631,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/serraverdeexpress/management",
-   "responseMs": 25,
+   "responseMs": 17,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1644,7 +1644,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:23.663Z",
+   "checkedAt": "2026-12-14T15:36:33.285Z",
    "sampleRank": 53,
    "issues": [
     "challenged"
@@ -1659,7 +1659,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/fugmann/management",
-   "responseMs": 48,
+   "responseMs": 14,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1672,7 +1672,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:24.687Z",
+   "checkedAt": "2026-12-14T15:36:34.285Z",
    "sampleRank": 54,
    "issues": [
     "challenged"
@@ -1700,7 +1700,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:25.655Z",
+   "checkedAt": "2026-12-14T15:36:35.283Z",
    "sampleRank": 55,
    "issues": [
     "challenged"
@@ -1715,7 +1715,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/call-centre-sales/management",
-   "responseMs": 30,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1728,7 +1728,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:26.673Z",
+   "checkedAt": "2026-12-14T15:36:36.281Z",
    "sampleRank": 56,
    "issues": [
     "challenged"
@@ -1743,7 +1743,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/south-brooklyn-legal-services-inc./management",
-   "responseMs": 16,
+   "responseMs": 14,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1756,7 +1756,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:27.657Z",
+   "checkedAt": "2026-12-14T15:36:37.286Z",
    "sampleRank": 57,
    "issues": [
     "challenged"
@@ -1771,7 +1771,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/gsmoutdoors/management",
-   "responseMs": 20,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1784,7 +1784,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:28.664Z",
+   "checkedAt": "2026-12-14T15:36:38.283Z",
    "sampleRank": 58,
    "issues": [
     "challenged"
@@ -1799,7 +1799,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/christensen-kjaerulff/management",
-   "responseMs": 13,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1812,7 +1812,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:29.659Z",
+   "checkedAt": "2026-12-14T15:36:39.284Z",
    "sampleRank": 59,
    "issues": [
     "challenged"
@@ -1827,7 +1827,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/eredi-maggi-impianti-srl/management",
-   "responseMs": 16,
+   "responseMs": 29,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1840,7 +1840,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:30.666Z",
+   "checkedAt": "2026-12-14T15:36:40.304Z",
    "sampleRank": 60,
    "issues": [
     "challenged"
@@ -1855,7 +1855,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/aluko-%26-oyebode/management",
-   "responseMs": 37,
+   "responseMs": 19,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1868,7 +1868,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:31.687Z",
+   "checkedAt": "2026-12-14T15:36:41.294Z",
    "sampleRank": 61,
    "issues": [
     "challenged"
@@ -1883,7 +1883,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/zeal-for-life/management",
-   "responseMs": 37,
+   "responseMs": 42,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1896,7 +1896,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:32.688Z",
+   "checkedAt": "2026-12-14T15:36:42.317Z",
    "sampleRank": 62,
    "issues": [
     "challenged"
@@ -1911,7 +1911,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/craftsmen-in-wood-mfg./management",
-   "responseMs": 13,
+   "responseMs": 18,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1924,7 +1924,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:33.664Z",
+   "checkedAt": "2026-12-14T15:36:43.294Z",
    "sampleRank": 63,
    "issues": [
     "challenged"
@@ -1952,7 +1952,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:34.663Z",
+   "checkedAt": "2026-12-14T15:36:44.288Z",
    "sampleRank": 64,
    "issues": [
     "challenged"
@@ -1967,7 +1967,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/grupo-aura/management",
-   "responseMs": 14,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -1980,7 +1980,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:35.668Z",
+   "checkedAt": "2026-12-14T15:36:45.291Z",
    "sampleRank": 65,
    "issues": [
     "challenged"
@@ -1995,7 +1995,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/seitz-stahlbau/management",
-   "responseMs": 20,
+   "responseMs": 18,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2008,7 +2008,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:36.674Z",
+   "checkedAt": "2026-12-14T15:36:46.300Z",
    "sampleRank": 66,
    "issues": [
     "challenged"
@@ -2023,7 +2023,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/lariche-chevrolet-cadillac/management",
-   "responseMs": 23,
+   "responseMs": 22,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2036,7 +2036,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:37.678Z",
+   "checkedAt": "2026-12-14T15:36:47.302Z",
    "sampleRank": 67,
    "issues": [
     "challenged"
@@ -2051,7 +2051,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/frontendcafe/management",
-   "responseMs": 11,
+   "responseMs": 22,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2064,7 +2064,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:38.671Z",
+   "checkedAt": "2026-12-14T15:36:48.303Z",
    "sampleRank": 68,
    "issues": [
     "challenged"
@@ -2079,7 +2079,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/space-and-aeronautics-activity-centre/management",
-   "responseMs": 10,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2092,7 +2092,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:39.669Z",
+   "checkedAt": "2026-12-14T15:36:49.294Z",
    "sampleRank": 69,
    "issues": [
     "challenged"
@@ -2120,7 +2120,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:40.673Z",
+   "checkedAt": "2026-12-14T15:36:50.296Z",
    "sampleRank": 70,
    "issues": [
     "challenged"
@@ -2135,7 +2135,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/motel-6/management",
-   "responseMs": 13,
+   "responseMs": 21,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2148,7 +2148,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:41.675Z",
+   "checkedAt": "2026-12-14T15:36:51.304Z",
    "sampleRank": 71,
    "issues": [
     "challenged"
@@ -2163,7 +2163,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/swiftswitch-ltd/management",
-   "responseMs": 13,
+   "responseMs": 19,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2176,7 +2176,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:42.684Z",
+   "checkedAt": "2026-12-14T15:36:52.303Z",
    "sampleRank": 72,
    "issues": [
     "challenged"
@@ -2204,7 +2204,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:43.681Z",
+   "checkedAt": "2026-12-14T15:36:53.295Z",
    "sampleRank": 73,
    "issues": [
     "challenged"
@@ -2219,7 +2219,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/sailanitours/management",
-   "responseMs": 17,
+   "responseMs": 14,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2232,7 +2232,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:44.685Z",
+   "checkedAt": "2026-12-14T15:36:54.299Z",
    "sampleRank": 74,
    "issues": [
     "challenged"
@@ -2247,7 +2247,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/vp-sales-mfg/management",
-   "responseMs": 17,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2260,7 +2260,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:45.685Z",
+   "checkedAt": "2026-12-14T15:36:55.297Z",
    "sampleRank": 75,
    "issues": [
     "challenged"
@@ -2275,7 +2275,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/auto-logistics/management",
-   "responseMs": 20,
+   "responseMs": 18,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2288,7 +2288,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:46.690Z",
+   "checkedAt": "2026-12-14T15:36:56.306Z",
    "sampleRank": 76,
    "issues": [
     "challenged"
@@ -2303,7 +2303,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/hkseytas/management",
-   "responseMs": 23,
+   "responseMs": 17,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2316,7 +2316,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:47.695Z",
+   "checkedAt": "2026-12-14T15:36:57.307Z",
    "sampleRank": 77,
    "issues": [
     "challenged"
@@ -2331,7 +2331,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/clarkconstructiongroup/management",
-   "responseMs": 42,
+   "responseMs": 18,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2344,7 +2344,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:48.715Z",
+   "checkedAt": "2026-12-14T15:36:58.309Z",
    "sampleRank": 78,
    "issues": [
     "challenged"
@@ -2359,7 +2359,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/marquee-club-group/management",
-   "responseMs": 28,
+   "responseMs": 17,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2372,7 +2372,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:49.704Z",
+   "checkedAt": "2026-12-14T15:36:59.307Z",
    "sampleRank": 79,
    "issues": [
     "challenged"
@@ -2387,7 +2387,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/schwarz-excavations/management",
-   "responseMs": 16,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2400,7 +2400,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:50.693Z",
+   "checkedAt": "2026-12-14T15:37:00.303Z",
    "sampleRank": 80,
    "issues": [
     "challenged"
@@ -2415,7 +2415,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/associazioneitalianabrokers/management",
-   "responseMs": 19,
+   "responseMs": 57,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2428,7 +2428,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:51.697Z",
+   "checkedAt": "2026-12-14T15:37:01.350Z",
    "sampleRank": 81,
    "issues": [
     "challenged"
@@ -2443,7 +2443,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/big-bear-cool-cabins/management",
-   "responseMs": 41,
+   "responseMs": 122,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2456,7 +2456,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:52.720Z",
+   "checkedAt": "2026-12-14T15:37:02.415Z",
    "sampleRank": 82,
    "issues": [
     "challenged"
@@ -2471,7 +2471,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/gingroup-corporativo/management",
-   "responseMs": 11,
+   "responseMs": 84,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2484,7 +2484,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:53.692Z",
+   "checkedAt": "2026-12-14T15:37:03.379Z",
    "sampleRank": 83,
    "issues": [
     "challenged"
@@ -2499,7 +2499,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/geneva-finance-limited/management",
-   "responseMs": 18,
+   "responseMs": 35,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2512,7 +2512,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:54.699Z",
+   "checkedAt": "2026-12-14T15:37:04.333Z",
    "sampleRank": 84,
    "issues": [
     "challenged"
@@ -2527,7 +2527,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/re-max-right-choice/management",
-   "responseMs": 10,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2540,7 +2540,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:55.695Z",
+   "checkedAt": "2026-12-14T15:37:05.313Z",
    "sampleRank": 85,
    "issues": [
     "challenged"
@@ -2555,7 +2555,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/tomato-system/management",
-   "responseMs": 13,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2568,7 +2568,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:56.696Z",
+   "checkedAt": "2026-12-14T15:37:06.310Z",
    "sampleRank": 86,
    "issues": [
     "challenged"
@@ -2583,7 +2583,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/suzhou-powersite-electric-co-ltd/management",
-   "responseMs": 40,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2596,7 +2596,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:57.722Z",
+   "checkedAt": "2026-12-14T15:37:07.315Z",
    "sampleRank": 87,
    "issues": [
     "challenged"
@@ -2611,7 +2611,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/nextore-inc/management",
-   "responseMs": 17,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2624,7 +2624,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:58.700Z",
+   "checkedAt": "2026-12-14T15:37:08.315Z",
    "sampleRank": 88,
    "issues": [
     "challenged"
@@ -2639,7 +2639,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/nine-circles-community-health-centre/management",
-   "responseMs": 12,
+   "responseMs": 18,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2652,7 +2652,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:19:59.696Z",
+   "checkedAt": "2026-12-14T15:37:09.326Z",
    "sampleRank": 89,
    "issues": [
     "challenged"
@@ -2680,7 +2680,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:00.697Z",
+   "checkedAt": "2026-12-14T15:37:10.322Z",
    "sampleRank": 90,
    "issues": [
     "challenged"
@@ -2695,7 +2695,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/c/l.m.-henderson-%26-company-llp/management",
-   "responseMs": 25,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2708,7 +2708,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:01.711Z",
+   "checkedAt": "2026-12-14T15:37:11.323Z",
    "sampleRank": 91,
    "issues": [
     "challenged"
@@ -2736,7 +2736,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:02.699Z",
+   "checkedAt": "2026-12-14T15:37:12.325Z",
    "sampleRank": 92,
    "issues": [
     "challenged"
@@ -2751,7 +2751,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/talent-hub-jobs-email-format",
-   "responseMs": 21,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2764,7 +2764,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:03.710Z",
+   "checkedAt": "2026-12-14T15:37:13.326Z",
    "sampleRank": 93,
    "issues": [
     "challenged"
@@ -2779,7 +2779,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/a-v-mula-construction-compan-email-format",
-   "responseMs": 14,
+   "responseMs": 15,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2792,7 +2792,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:04.703Z",
+   "checkedAt": "2026-12-14T15:37:14.335Z",
    "sampleRank": 94,
    "issues": [
     "challenged"
@@ -2820,7 +2820,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:05.701Z",
+   "checkedAt": "2026-12-14T15:37:15.329Z",
    "sampleRank": 95,
    "issues": [
     "challenged"
@@ -2835,7 +2835,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/cgcint-email-format",
-   "responseMs": 12,
+   "responseMs": 21,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2848,7 +2848,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:06.705Z",
+   "checkedAt": "2026-12-14T15:37:16.342Z",
    "sampleRank": 96,
    "issues": [
     "challenged"
@@ -2863,7 +2863,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/incap-int-email-format",
-   "responseMs": 17,
+   "responseMs": 34,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2876,7 +2876,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:07.711Z",
+   "checkedAt": "2026-12-14T15:37:17.358Z",
    "sampleRank": 97,
    "issues": [
     "challenged"
@@ -2891,7 +2891,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/agence-nationale-de-financement-des-collectivit%C3%A9s-locales-email-format",
-   "responseMs": 12,
+   "responseMs": 15,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2904,7 +2904,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:08.708Z",
+   "checkedAt": "2026-12-14T15:37:18.340Z",
    "sampleRank": 98,
    "issues": [
     "challenged"
@@ -2919,7 +2919,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/grupolacana-email-format",
-   "responseMs": 17,
+   "responseMs": 14,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2932,7 +2932,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:09.712Z",
+   "checkedAt": "2026-12-14T15:37:19.342Z",
    "sampleRank": 99,
    "issues": [
     "challenged"
@@ -2947,7 +2947,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/european-agency-for-debt-recovery-email-format",
-   "responseMs": 16,
+   "responseMs": 19,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2960,7 +2960,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:10.713Z",
+   "checkedAt": "2026-12-14T15:37:20.349Z",
    "sampleRank": 100,
    "issues": [
     "challenged"
@@ -2975,7 +2975,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/odmantis-email-format",
-   "responseMs": 11,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -2988,7 +2988,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:11.710Z",
+   "checkedAt": "2026-12-14T15:37:21.345Z",
    "sampleRank": 101,
    "issues": [
     "challenged"
@@ -3003,7 +3003,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/shark-pressure-washers-email-format",
-   "responseMs": 14,
+   "responseMs": 15,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3016,7 +3016,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:12.711Z",
+   "checkedAt": "2026-12-14T15:37:22.349Z",
    "sampleRank": 102,
    "issues": [
     "challenged"
@@ -3044,7 +3044,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:13.712Z",
+   "checkedAt": "2026-12-14T15:37:23.348Z",
    "sampleRank": 103,
    "issues": [
     "challenged"
@@ -3059,7 +3059,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/%E6%98%A5%E4%BF%9D%E6%A3%AE%E6%8B%89%E5%A4%A9%E6%99%82-cb-ceratizit-email-format",
-   "responseMs": 12,
+   "responseMs": 38,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3072,7 +3072,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:14.712Z",
+   "checkedAt": "2026-12-14T15:37:24.375Z",
    "sampleRank": 104,
    "issues": [
     "challenged"
@@ -3087,7 +3087,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/follow-fox-events-email-format",
-   "responseMs": 11,
+   "responseMs": 14,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3100,7 +3100,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:15.713Z",
+   "checkedAt": "2026-12-14T15:37:25.352Z",
    "sampleRank": 105,
    "issues": [
     "challenged"
@@ -3115,7 +3115,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/kassia-email-format",
-   "responseMs": 14,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3128,7 +3128,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:16.718Z",
+   "checkedAt": "2026-12-14T15:37:26.351Z",
    "sampleRank": 106,
    "issues": [
     "challenged"
@@ -3143,7 +3143,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/mtop-email-format",
-   "responseMs": 16,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3156,7 +3156,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:17.718Z",
+   "checkedAt": "2026-12-14T15:37:27.353Z",
    "sampleRank": 107,
    "issues": [
     "challenged"
@@ -3171,7 +3171,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/addmore-group-email-format",
-   "responseMs": 11,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3184,7 +3184,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:18.717Z",
+   "checkedAt": "2026-12-14T15:37:28.355Z",
    "sampleRank": 108,
    "issues": [
     "challenged"
@@ -3199,7 +3199,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/college-les-denteliers-email-format",
-   "responseMs": 12,
+   "responseMs": 15,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3212,7 +3212,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:19.718Z",
+   "checkedAt": "2026-12-14T15:37:29.360Z",
    "sampleRank": 109,
    "issues": [
     "challenged"
@@ -3227,7 +3227,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/appodeal-email-format",
-   "responseMs": 29,
+   "responseMs": 18,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3240,7 +3240,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:20.735Z",
+   "checkedAt": "2026-12-14T15:37:30.369Z",
    "sampleRank": 110,
    "issues": [
     "challenged"
@@ -3255,7 +3255,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/feu-vert-france-email-format",
-   "responseMs": 12,
+   "responseMs": 22,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3268,7 +3268,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:21.720Z",
+   "checkedAt": "2026-12-14T15:37:31.371Z",
    "sampleRank": 111,
    "issues": [
     "challenged"
@@ -3283,7 +3283,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/jaat-solutions-email-format",
-   "responseMs": 11,
+   "responseMs": 16,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3296,7 +3296,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:22.724Z",
+   "checkedAt": "2026-12-14T15:37:32.366Z",
    "sampleRank": 112,
    "issues": [
     "challenged"
@@ -3311,7 +3311,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/virtual-buddy-ph-email-format",
-   "responseMs": 28,
+   "responseMs": 16,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3324,7 +3324,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:23.739Z",
+   "checkedAt": "2026-12-14T15:37:33.369Z",
    "sampleRank": 113,
    "issues": [
     "challenged"
@@ -3339,7 +3339,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/dogmangroup-email-format",
-   "responseMs": 17,
+   "responseMs": 20,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3352,7 +3352,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:24.731Z",
+   "checkedAt": "2026-12-14T15:37:34.375Z",
    "sampleRank": 114,
    "issues": [
     "challenged"
@@ -3380,7 +3380,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:25.732Z",
+   "checkedAt": "2026-12-14T15:37:35.376Z",
    "sampleRank": 115,
    "issues": [
     "challenged"
@@ -3395,7 +3395,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/schuster-gmbh-sonderschrauben-email-format",
-   "responseMs": 17,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3408,7 +3408,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:26.730Z",
+   "checkedAt": "2026-12-14T15:37:36.371Z",
    "sampleRank": 116,
    "issues": [
     "challenged"
@@ -3423,7 +3423,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/jalecototaalprojectafbouw-email-format",
-   "responseMs": 14,
+   "responseMs": 17,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3436,7 +3436,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:27.730Z",
+   "checkedAt": "2026-12-14T15:37:37.376Z",
    "sampleRank": 117,
    "issues": [
     "challenged"
@@ -3464,7 +3464,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:28.731Z",
+   "checkedAt": "2026-12-14T15:37:38.376Z",
    "sampleRank": 118,
    "issues": [
     "challenged"
@@ -3479,7 +3479,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/ethiopian-orthodox-tewahedo-medical-association-eotma-email-format",
-   "responseMs": 35,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3492,7 +3492,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:29.753Z",
+   "checkedAt": "2026-12-14T15:37:39.374Z",
    "sampleRank": 119,
    "issues": [
     "challenged"
@@ -3507,7 +3507,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/rileydecker-email-format",
-   "responseMs": 13,
+   "responseMs": 14,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3520,7 +3520,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:30.733Z",
+   "checkedAt": "2026-12-14T15:37:40.379Z",
    "sampleRank": 120,
    "issues": [
     "challenged"
@@ -3535,7 +3535,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/setecinvivo-email-format",
-   "responseMs": 12,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3548,7 +3548,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:31.731Z",
+   "checkedAt": "2026-12-14T15:37:41.379Z",
    "sampleRank": 121,
    "issues": [
     "challenged"
@@ -3563,7 +3563,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/chiniot-gymkhana-club-email-format",
-   "responseMs": 12,
+   "responseMs": 18,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3576,7 +3576,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:32.732Z",
+   "checkedAt": "2026-12-14T15:37:42.389Z",
    "sampleRank": 122,
    "issues": [
     "challenged"
@@ -3591,7 +3591,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/river-community-bank-na-email-format",
-   "responseMs": 12,
+   "responseMs": 18,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3604,7 +3604,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:33.734Z",
+   "checkedAt": "2026-12-14T15:37:43.391Z",
    "sampleRank": 123,
    "issues": [
     "challenged"
@@ -3619,7 +3619,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/esb-international-email-format",
-   "responseMs": 29,
+   "responseMs": 19,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3632,7 +3632,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:34.766Z",
+   "checkedAt": "2026-12-14T15:37:44.394Z",
    "sampleRank": 124,
    "issues": [
     "challenged"
@@ -3647,7 +3647,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/don-kelly-construction-inc.-email-format",
-   "responseMs": 13,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3660,7 +3660,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:35.736Z",
+   "checkedAt": "2026-12-14T15:37:45.388Z",
    "sampleRank": 125,
    "issues": [
     "challenged"
@@ -3675,7 +3675,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/adonis-carry-le-rouet-email-format",
-   "responseMs": 11,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3688,7 +3688,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:36.736Z",
+   "checkedAt": "2026-12-14T15:37:46.390Z",
    "sampleRank": 126,
    "issues": [
     "challenged"
@@ -3703,7 +3703,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/administr.-en-technisch-uitzendburo-axel-b.v.-email-format",
-   "responseMs": 13,
+   "responseMs": 17,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3716,7 +3716,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:37.739Z",
+   "checkedAt": "2026-12-14T15:37:47.396Z",
    "sampleRank": 127,
    "issues": [
     "challenged"
@@ -3744,7 +3744,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:38.738Z",
+   "checkedAt": "2026-12-14T15:37:48.394Z",
    "sampleRank": 128,
    "issues": [
     "challenged"
@@ -3772,7 +3772,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:39.744Z",
+   "checkedAt": "2026-12-14T15:37:49.398Z",
    "sampleRank": 129,
    "issues": [
     "challenged"
@@ -3787,7 +3787,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/derma-sculpt-clinic-email-format",
-   "responseMs": 12,
+   "responseMs": 14,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3800,7 +3800,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:40.740Z",
+   "checkedAt": "2026-12-14T15:37:50.399Z",
    "sampleRank": 130,
    "issues": [
     "challenged"
@@ -3815,7 +3815,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/total-repair-express-llc-email-format",
-   "responseMs": 24,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3828,7 +3828,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:41.753Z",
+   "checkedAt": "2026-12-14T15:37:51.399Z",
    "sampleRank": 131,
    "issues": [
     "challenged"
@@ -3843,7 +3843,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/psionet-email-format",
-   "responseMs": 15,
+   "responseMs": 20,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3856,7 +3856,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:42.744Z",
+   "checkedAt": "2026-12-14T15:37:52.409Z",
    "sampleRank": 132,
    "issues": [
     "challenged"
@@ -3871,7 +3871,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/kingscumin-infotech-pvt-ltd-email-format",
-   "responseMs": 17,
+   "responseMs": 22,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3884,7 +3884,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:43.748Z",
+   "checkedAt": "2026-12-14T15:37:53.412Z",
    "sampleRank": 133,
    "issues": [
     "challenged"
@@ -3912,7 +3912,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:44.748Z",
+   "checkedAt": "2026-12-14T15:37:54.411Z",
    "sampleRank": 134,
    "issues": [
     "challenged"
@@ -3927,7 +3927,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/2bopco-email-format",
-   "responseMs": 55,
+   "responseMs": 47,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3940,7 +3940,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:45.789Z",
+   "checkedAt": "2026-12-14T15:37:55.442Z",
    "sampleRank": 135,
    "issues": [
     "challenged"
@@ -3955,7 +3955,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/eventsafetydk-email-format",
-   "responseMs": 14,
+   "responseMs": 26,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3968,7 +3968,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:46.748Z",
+   "checkedAt": "2026-12-14T15:37:56.423Z",
    "sampleRank": 136,
    "issues": [
     "challenged"
@@ -3983,7 +3983,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/company/gemeente-enschede-email-format",
-   "responseMs": 19,
+   "responseMs": 17,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -3996,7 +3996,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:47.753Z",
+   "checkedAt": "2026-12-14T15:37:57.416Z",
    "sampleRank": 137,
    "issues": [
     "challenged"
@@ -4011,7 +4011,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/fl%C3%A1vio-panace-026588aa",
-   "responseMs": 12,
+   "responseMs": 35,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4024,7 +4024,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:48.747Z",
+   "checkedAt": "2026-12-14T15:37:58.437Z",
    "sampleRank": 138,
    "issues": [
     "challenged"
@@ -4039,7 +4039,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/megodell",
-   "responseMs": 18,
+   "responseMs": 14,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4052,7 +4052,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:49.758Z",
+   "checkedAt": "2026-12-14T15:37:59.417Z",
    "sampleRank": 139,
    "issues": [
     "challenged"
@@ -4067,7 +4067,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/nikhil-chandrapal",
-   "responseMs": 14,
+   "responseMs": 17,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4080,7 +4080,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:50.751Z",
+   "checkedAt": "2026-12-14T15:38:00.423Z",
    "sampleRank": 140,
    "issues": [
     "challenged"
@@ -4095,7 +4095,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/karen-wang-87224812",
-   "responseMs": 17,
+   "responseMs": 21,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4108,7 +4108,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:51.757Z",
+   "checkedAt": "2026-12-14T15:38:01.427Z",
    "sampleRank": 141,
    "issues": [
     "challenged"
@@ -4123,7 +4123,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/michel-za-bi-4a33b144",
-   "responseMs": 41,
+   "responseMs": 23,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4136,7 +4136,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:52.779Z",
+   "checkedAt": "2026-12-14T15:38:02.430Z",
    "sampleRank": 142,
    "issues": [
     "challenged"
@@ -4151,7 +4151,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/julian-antonecchia-63a95a200",
-   "responseMs": 13,
+   "responseMs": 27,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4164,7 +4164,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:53.752Z",
+   "checkedAt": "2026-12-14T15:38:03.435Z",
    "sampleRank": 143,
    "issues": [
     "challenged"
@@ -4179,7 +4179,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/monisha-murugan-897b38210",
-   "responseMs": 29,
+   "responseMs": 15,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4192,7 +4192,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:54.769Z",
+   "checkedAt": "2026-12-14T15:38:04.423Z",
    "sampleRank": 144,
    "issues": [
     "challenged"
@@ -4207,7 +4207,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/meizhi-lang",
-   "responseMs": 13,
+   "responseMs": 15,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4220,7 +4220,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:55.756Z",
+   "checkedAt": "2026-12-14T15:38:05.425Z",
    "sampleRank": 145,
    "issues": [
     "challenged"
@@ -4235,7 +4235,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/marija-polsinki-7a47011b0",
-   "responseMs": 10,
+   "responseMs": 15,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4248,7 +4248,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:56.753Z",
+   "checkedAt": "2026-12-14T15:38:06.429Z",
    "sampleRank": 146,
    "issues": [
     "challenged"
@@ -4276,7 +4276,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:57.757Z",
+   "checkedAt": "2026-12-14T15:38:07.430Z",
    "sampleRank": 147,
    "issues": [
     "challenged"
@@ -4291,7 +4291,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/juan-andr%C3%A9s-pailahueque-827bb817",
-   "responseMs": 11,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4304,7 +4304,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:58.756Z",
+   "checkedAt": "2026-12-14T15:38:08.428Z",
    "sampleRank": 148,
    "issues": [
     "challenged"
@@ -4332,7 +4332,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:20:59.758Z",
+   "checkedAt": "2026-12-14T15:38:09.432Z",
    "sampleRank": 149,
    "issues": [
     "challenged"
@@ -4347,7 +4347,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/kavanams17",
-   "responseMs": 10,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4360,7 +4360,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:00.760Z",
+   "checkedAt": "2026-12-14T15:38:10.431Z",
    "sampleRank": 150,
    "issues": [
     "challenged"
@@ -4375,7 +4375,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/gowrishankarduraisamy",
-   "responseMs": 13,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4388,7 +4388,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:01.759Z",
+   "checkedAt": "2026-12-14T15:38:11.435Z",
    "sampleRank": 151,
    "issues": [
     "challenged"
@@ -4403,7 +4403,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/mark-camp-329572192",
-   "responseMs": 14,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4416,7 +4416,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:02.766Z",
+   "checkedAt": "2026-12-14T15:38:12.438Z",
    "sampleRank": 152,
    "issues": [
     "challenged"
@@ -4431,7 +4431,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/jenna-lehan-m-a-9396bbb0",
-   "responseMs": 11,
+   "responseMs": 22,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4444,7 +4444,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:03.758Z",
+   "checkedAt": "2026-12-14T15:38:13.449Z",
    "sampleRank": 153,
    "issues": [
     "challenged"
@@ -4459,7 +4459,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/keyla-lamadrid-b85a899b",
-   "responseMs": 37,
+   "responseMs": 28,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4472,7 +4472,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:04.785Z",
+   "checkedAt": "2026-12-14T15:38:14.457Z",
    "sampleRank": 154,
    "issues": [
     "challenged"
@@ -4487,7 +4487,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/omar-ourhou-772856151",
-   "responseMs": 12,
+   "responseMs": 51,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4500,7 +4500,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:05.760Z",
+   "checkedAt": "2026-12-14T15:38:15.480Z",
    "sampleRank": 155,
    "issues": [
     "challenged"
@@ -4515,7 +4515,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/jean-pierre-bodrito-45b5414a",
-   "responseMs": 16,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4528,7 +4528,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:06.764Z",
+   "checkedAt": "2026-12-14T15:38:16.441Z",
    "sampleRank": 156,
    "issues": [
     "challenged"
@@ -4543,7 +4543,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/kevinlarger1",
-   "responseMs": 10,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4556,7 +4556,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:07.758Z",
+   "checkedAt": "2026-12-14T15:38:17.444Z",
    "sampleRank": 157,
    "issues": [
     "challenged"
@@ -4571,7 +4571,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/neha-chaturvedi-851bbb113",
-   "responseMs": 15,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4584,7 +4584,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:08.764Z",
+   "checkedAt": "2026-12-14T15:38:18.447Z",
    "sampleRank": 158,
    "issues": [
     "challenged"
@@ -4599,7 +4599,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/georgiana-grimm-63587a181",
-   "responseMs": 14,
+   "responseMs": 19,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4612,7 +4612,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:09.764Z",
+   "checkedAt": "2026-12-14T15:38:19.454Z",
    "sampleRank": 159,
    "issues": [
     "challenged"
@@ -4627,7 +4627,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/khush-rose-4ba05815a",
-   "responseMs": 21,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4640,7 +4640,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:10.773Z",
+   "checkedAt": "2026-12-14T15:38:20.448Z",
    "sampleRank": 160,
    "issues": [
     "challenged"
@@ -4655,7 +4655,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/michael-kock-andersen",
-   "responseMs": 14,
+   "responseMs": 20,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4668,7 +4668,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:11.766Z",
+   "checkedAt": "2026-12-14T15:38:21.459Z",
    "sampleRank": 161,
    "issues": [
     "challenged"
@@ -4683,7 +4683,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/krishna-s-288466174",
-   "responseMs": 13,
+   "responseMs": 92,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4696,7 +4696,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:12.767Z",
+   "checkedAt": "2026-12-14T15:38:22.531Z",
    "sampleRank": 162,
    "issues": [
     "challenged"
@@ -4711,7 +4711,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/geoff-brown-66118737",
-   "responseMs": 16,
+   "responseMs": 43,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4724,7 +4724,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:13.770Z",
+   "checkedAt": "2026-12-14T15:38:23.483Z",
    "sampleRank": 163,
    "issues": [
     "challenged"
@@ -4752,7 +4752,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:14.767Z",
+   "checkedAt": "2026-12-14T15:38:24.457Z",
    "sampleRank": 164,
    "issues": [
     "challenged"
@@ -4767,7 +4767,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/harry-lauer-2712277",
-   "responseMs": 22,
+   "responseMs": 25,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4780,7 +4780,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:15.776Z",
+   "checkedAt": "2026-12-14T15:38:25.470Z",
    "sampleRank": 165,
    "issues": [
     "challenged"
@@ -4795,7 +4795,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/gostner-thomas-b0668762",
-   "responseMs": 17,
+   "responseMs": 19,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4808,7 +4808,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:16.782Z",
+   "checkedAt": "2026-12-14T15:38:26.467Z",
    "sampleRank": 166,
    "issues": [
     "challenged"
@@ -4823,7 +4823,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/kelsey-reno-0bb1a0229",
-   "responseMs": 10,
+   "responseMs": 18,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4836,7 +4836,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:17.769Z",
+   "checkedAt": "2026-12-14T15:38:27.469Z",
    "sampleRank": 167,
    "issues": [
     "challenged"
@@ -4851,7 +4851,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/jebednar",
-   "responseMs": 16,
+   "responseMs": 20,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4864,7 +4864,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:18.775Z",
+   "checkedAt": "2026-12-14T15:38:28.475Z",
    "sampleRank": 168,
    "issues": [
     "challenged"
@@ -4879,7 +4879,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/kahpsales",
-   "responseMs": 21,
+   "responseMs": 34,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4892,7 +4892,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:19.782Z",
+   "checkedAt": "2026-12-14T15:38:29.491Z",
    "sampleRank": 169,
    "issues": [
     "challenged"
@@ -4907,7 +4907,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/lakshaypruthi",
-   "responseMs": 14,
+   "responseMs": 18,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4920,7 +4920,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:20.777Z",
+   "checkedAt": "2026-12-14T15:38:30.478Z",
    "sampleRank": 170,
    "issues": [
     "challenged"
@@ -4935,7 +4935,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/fajar-kurniawan-293a1b11a",
-   "responseMs": 11,
+   "responseMs": 23,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4948,7 +4948,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:21.775Z",
+   "checkedAt": "2026-12-14T15:38:31.485Z",
    "sampleRank": 171,
    "issues": [
     "challenged"
@@ -4963,7 +4963,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/leif-baker-a404056b",
-   "responseMs": 20,
+   "responseMs": 66,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -4976,7 +4976,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:22.786Z",
+   "checkedAt": "2026-12-14T15:38:32.527Z",
    "sampleRank": 172,
    "issues": [
     "challenged"
@@ -5004,7 +5004,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:23.783Z",
+   "checkedAt": "2026-12-14T15:38:33.479Z",
    "sampleRank": 173,
    "issues": [
     "challenged"
@@ -5019,7 +5019,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/mohamed-roshdi-47600b100",
-   "responseMs": 10,
+   "responseMs": 17,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5032,7 +5032,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:24.780Z",
+   "checkedAt": "2026-12-14T15:38:34.481Z",
    "sampleRank": 174,
    "issues": [
     "challenged"
@@ -5060,7 +5060,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:25.784Z",
+   "checkedAt": "2026-12-14T15:38:35.477Z",
    "sampleRank": 175,
    "issues": [
     "challenged"
@@ -5075,7 +5075,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/kirsty-robson-bb39a42a",
-   "responseMs": 14,
+   "responseMs": 46,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5088,7 +5088,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:26.784Z",
+   "checkedAt": "2026-12-14T15:38:36.512Z",
    "sampleRank": 176,
    "issues": [
     "challenged"
@@ -5103,7 +5103,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/meryem-guner-mba-pmi-acp-togaf-9-certified-95839b1a2",
-   "responseMs": 13,
+   "responseMs": 20,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5116,7 +5116,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:27.784Z",
+   "checkedAt": "2026-12-14T15:38:37.487Z",
    "sampleRank": 177,
    "issues": [
     "challenged"
@@ -5131,7 +5131,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/gina-berry-2741951b",
-   "responseMs": 13,
+   "responseMs": 16,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5144,7 +5144,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:28.785Z",
+   "checkedAt": "2026-12-14T15:38:38.483Z",
    "sampleRank": 178,
    "issues": [
     "challenged"
@@ -5159,7 +5159,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/denis-arashiro",
-   "responseMs": 11,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5172,7 +5172,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:29.784Z",
+   "checkedAt": "2026-12-14T15:38:39.480Z",
    "sampleRank": 179,
    "issues": [
     "challenged"
@@ -5187,7 +5187,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/moriom-hasnat-624713230",
-   "responseMs": 11,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5200,7 +5200,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:30.786Z",
+   "checkedAt": "2026-12-14T15:38:40.482Z",
    "sampleRank": 180,
    "issues": [
     "challenged"
@@ -5215,7 +5215,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/mathew-paulson",
-   "responseMs": 9,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5228,7 +5228,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:31.783Z",
+   "checkedAt": "2026-12-14T15:38:41.482Z",
    "sampleRank": 181,
    "issues": [
     "challenged"
@@ -5243,7 +5243,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/in/hayet-dhouib-438717224",
-   "responseMs": 22,
+   "responseMs": 40,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5256,7 +5256,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:32.796Z",
+   "checkedAt": "2026-12-14T15:38:42.513Z",
    "sampleRank": 182,
    "issues": [
     "challenged"
@@ -5271,7 +5271,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-independent-automotive-professional-in-edmonton",
-   "responseMs": 16,
+   "responseMs": 19,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5284,7 +5284,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:33.792Z",
+   "checkedAt": "2026-12-14T15:38:43.492Z",
    "sampleRank": 183,
    "issues": [
     "challenged"
@@ -5299,7 +5299,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-doctoral-student-in-lithuania",
-   "responseMs": 15,
+   "responseMs": 30,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5312,7 +5312,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:34.795Z",
+   "checkedAt": "2026-12-14T15:38:44.506Z",
    "sampleRank": 184,
    "issues": [
     "challenged"
@@ -5327,7 +5327,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-hongkong-companies-in-hong-kong",
-   "responseMs": 10,
+   "responseMs": 14,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5340,7 +5340,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:35.790Z",
+   "checkedAt": "2026-12-14T15:38:45.491Z",
    "sampleRank": 185,
    "issues": [
     "challenged"
@@ -5355,7 +5355,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-hem%C5%9Fire-in-siirt",
-   "responseMs": 11,
+   "responseMs": 23,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5368,7 +5368,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:36.796Z",
+   "checkedAt": "2026-12-14T15:38:46.502Z",
    "sampleRank": 186,
    "issues": [
     "challenged"
@@ -5383,7 +5383,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-graphic-designer-in-ipswich",
-   "responseMs": 12,
+   "responseMs": 17,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5396,7 +5396,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:37.794Z",
+   "checkedAt": "2026-12-14T15:38:47.497Z",
    "sampleRank": 187,
    "issues": [
     "challenged"
@@ -5411,7 +5411,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-mortgage-loan-processor-in-cebu",
-   "responseMs": 12,
+   "responseMs": 23,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5424,7 +5424,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:38.799Z",
+   "checkedAt": "2026-12-14T15:38:48.505Z",
    "sampleRank": 188,
    "issues": [
     "challenged"
@@ -5439,7 +5439,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-instalaciones-el%C3%A9ctricas-companies-in-bajo",
-   "responseMs": 17,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5452,7 +5452,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:39.801Z",
+   "checkedAt": "2026-12-14T15:38:49.493Z",
    "sampleRank": 189,
    "issues": [
     "challenged"
@@ -5467,7 +5467,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-editor-in-birmingham",
-   "responseMs": 8,
+   "responseMs": 15,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5480,7 +5480,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:40.796Z",
+   "checkedAt": "2026-12-14T15:38:50.497Z",
    "sampleRank": 190,
    "issues": [
     "challenged"
@@ -5495,7 +5495,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-independent-alternative-medicine-professional-in-whitby",
-   "responseMs": 13,
+   "responseMs": 9,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5508,7 +5508,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:41.799Z",
+   "checkedAt": "2026-12-14T15:38:51.493Z",
    "sampleRank": 191,
    "issues": [
     "challenged"
@@ -5523,7 +5523,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-vice-president-operations-in-manchester",
-   "responseMs": 17,
+   "responseMs": 25,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5536,7 +5536,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:42.804Z",
+   "checkedAt": "2026-12-14T15:38:52.511Z",
    "sampleRank": 192,
    "issues": [
     "challenged"
@@ -5551,7 +5551,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-president-%26-ceo-in-atlanta",
-   "responseMs": 19,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5564,7 +5564,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:43.810Z",
+   "checkedAt": "2026-12-14T15:38:53.502Z",
    "sampleRank": 193,
    "issues": [
     "challenged"
@@ -5579,7 +5579,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-student-at-universitas-gadjah-mada-%28ugm%29-in-pati",
-   "responseMs": 12,
+   "responseMs": 26,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5592,7 +5592,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:44.804Z",
+   "checkedAt": "2026-12-14T15:38:54.514Z",
    "sampleRank": 194,
    "issues": [
     "challenged"
@@ -5607,7 +5607,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-doctoral-student-in-greece",
-   "responseMs": 25,
+   "responseMs": 19,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5620,7 +5620,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:45.815Z",
+   "checkedAt": "2026-12-14T15:38:55.508Z",
    "sampleRank": 195,
    "issues": [
     "challenged"
@@ -5635,7 +5635,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-chairman-in-kampala",
-   "responseMs": 14,
+   "responseMs": 17,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5648,7 +5648,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:46.807Z",
+   "checkedAt": "2026-12-14T15:38:56.509Z",
    "sampleRank": 196,
    "issues": [
     "challenged"
@@ -5663,7 +5663,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-truck-driver-in-antananarivo",
-   "responseMs": 10,
+   "responseMs": 20,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5676,7 +5676,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:47.805Z",
+   "checkedAt": "2026-12-14T15:38:57.514Z",
    "sampleRank": 197,
    "issues": [
     "challenged"
@@ -5691,7 +5691,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-country-manager-in-espoo",
-   "responseMs": 15,
+   "responseMs": 18,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5704,7 +5704,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:48.809Z",
+   "checkedAt": "2026-12-14T15:38:58.512Z",
    "sampleRank": 198,
    "issues": [
     "challenged"
@@ -5719,7 +5719,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-machinery-companies-in-ethiopia",
-   "responseMs": 18,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5732,7 +5732,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:49.813Z",
+   "checkedAt": "2026-12-14T15:38:59.505Z",
    "sampleRank": 199,
    "issues": [
     "challenged"
@@ -5747,7 +5747,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-independent-hospital-%26-health-care-professional-in-toronto",
-   "responseMs": 10,
+   "responseMs": 20,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5760,7 +5760,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:50.807Z",
+   "checkedAt": "2026-12-14T15:39:00.517Z",
    "sampleRank": 200,
    "issues": [
     "challenged"
@@ -5775,7 +5775,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-center-manager-in-gaborone",
-   "responseMs": 19,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5788,7 +5788,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:51.816Z",
+   "checkedAt": "2026-12-14T15:39:01.511Z",
    "sampleRank": 201,
    "issues": [
     "challenged"
@@ -5803,7 +5803,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-agronomist-in-liberia",
-   "responseMs": 11,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5816,7 +5816,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:52.811Z",
+   "checkedAt": "2026-12-14T15:39:02.512Z",
    "sampleRank": 202,
    "issues": [
     "challenged"
@@ -5831,7 +5831,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-independent-oil-%26-energy-professional-in-terengganu",
-   "responseMs": 10,
+   "responseMs": 26,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5844,7 +5844,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:53.809Z",
+   "checkedAt": "2026-12-14T15:39:03.528Z",
    "sampleRank": 203,
    "issues": [
     "challenged"
@@ -5859,7 +5859,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-automotive-companies-in-portsmouth",
-   "responseMs": 20,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5872,7 +5872,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:54.820Z",
+   "checkedAt": "2026-12-14T15:39:04.515Z",
    "sampleRank": 204,
    "issues": [
     "challenged"
@@ -5887,7 +5887,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-human-resources-generalist-in-finland",
-   "responseMs": 19,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5900,7 +5900,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:55.820Z",
+   "checkedAt": "2026-12-14T15:39:05.516Z",
    "sampleRank": 205,
    "issues": [
     "challenged"
@@ -5915,7 +5915,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-professional-training-%26-coaching-companies-in-wellington",
-   "responseMs": 12,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5928,7 +5928,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:56.814Z",
+   "checkedAt": "2026-12-14T15:39:06.518Z",
    "sampleRank": 206,
    "issues": [
     "challenged"
@@ -5943,7 +5943,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-food-delivery-apps-companies-in-india",
-   "responseMs": 11,
+   "responseMs": 19,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5956,7 +5956,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:57.812Z",
+   "checkedAt": "2026-12-14T15:39:07.527Z",
    "sampleRank": 207,
    "issues": [
     "challenged"
@@ -5971,7 +5971,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-charg%C3%A9-de-client%C3%A8le-in-lacroix-saint-ouen",
-   "responseMs": 10,
+   "responseMs": 58,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -5984,7 +5984,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:58.813Z",
+   "checkedAt": "2026-12-14T15:39:08.567Z",
    "sampleRank": 208,
    "issues": [
     "challenged"
@@ -5999,7 +5999,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-accounts-officer-in-bhutan",
-   "responseMs": 39,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6012,7 +6012,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:21:59.844Z",
+   "checkedAt": "2026-12-14T15:39:09.524Z",
    "sampleRank": 209,
    "issues": [
     "challenged"
@@ -6027,7 +6027,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-executive-director-in-rustenburg",
-   "responseMs": 10,
+   "responseMs": 27,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6040,7 +6040,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:00.816Z",
+   "checkedAt": "2026-12-14T15:39:10.539Z",
    "sampleRank": 210,
    "issues": [
     "challenged"
@@ -6055,7 +6055,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-customer-success-manager-in-helsinki",
-   "responseMs": 11,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6068,7 +6068,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:01.818Z",
+   "checkedAt": "2026-12-14T15:39:11.524Z",
    "sampleRank": 211,
    "issues": [
     "challenged"
@@ -6096,7 +6096,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:02.824Z",
+   "checkedAt": "2026-12-14T15:39:12.527Z",
    "sampleRank": 212,
    "issues": [
     "challenged"
@@ -6111,7 +6111,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-wine-and-spirits-companies-in-san-francisco",
-   "responseMs": 18,
+   "responseMs": 19,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6124,7 +6124,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:03.828Z",
+   "checkedAt": "2026-12-14T15:39:13.533Z",
    "sampleRank": 213,
    "issues": [
     "challenged"
@@ -6139,7 +6139,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-frontend-developer-in-surrey",
-   "responseMs": 24,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6152,7 +6152,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:04.837Z",
+   "checkedAt": "2026-12-14T15:39:14.527Z",
    "sampleRank": 214,
    "issues": [
     "challenged"
@@ -6180,7 +6180,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:05.824Z",
+   "checkedAt": "2026-12-14T15:39:15.527Z",
    "sampleRank": 215,
    "issues": [
     "challenged"
@@ -6195,7 +6195,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-director-in-leeds",
-   "responseMs": 9,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6208,7 +6208,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:06.825Z",
+   "checkedAt": "2026-12-14T15:39:16.530Z",
    "sampleRank": 216,
    "issues": [
     "challenged"
@@ -6223,7 +6223,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-independent-food-%26-beverages-professional-in-murfreesboro",
-   "responseMs": 13,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6236,7 +6236,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:07.828Z",
+   "checkedAt": "2026-12-14T15:39:17.532Z",
    "sampleRank": 217,
    "issues": [
     "challenged"
@@ -6251,7 +6251,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-front-desk-receptionist-in-lancashire",
-   "responseMs": 17,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6264,7 +6264,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:08.839Z",
+   "checkedAt": "2026-12-14T15:39:18.530Z",
    "sampleRank": 218,
    "issues": [
     "challenged"
@@ -6279,7 +6279,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-assistante-administrative-in-benin",
-   "responseMs": 9,
+   "responseMs": 22,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6292,7 +6292,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:09.826Z",
+   "checkedAt": "2026-12-14T15:39:19.542Z",
    "sampleRank": 219,
    "issues": [
     "challenged"
@@ -6307,7 +6307,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-employee-in-bristol",
-   "responseMs": 11,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6320,7 +6320,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:10.833Z",
+   "checkedAt": "2026-12-14T15:39:20.534Z",
    "sampleRank": 220,
    "issues": [
     "challenged"
@@ -6335,7 +6335,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-logistics-companies-in-russia",
-   "responseMs": 13,
+   "responseMs": 14,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6348,7 +6348,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:11.832Z",
+   "checkedAt": "2026-12-14T15:39:21.536Z",
    "sampleRank": 221,
    "issues": [
     "challenged"
@@ -6363,7 +6363,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-designer-in-phoenixville",
-   "responseMs": 15,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6376,7 +6376,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:12.836Z",
+   "checkedAt": "2026-12-14T15:39:22.534Z",
    "sampleRank": 222,
    "issues": [
     "challenged"
@@ -6391,7 +6391,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-president-%26-ceo-in-mississauga",
-   "responseMs": 25,
+   "responseMs": 19,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6404,7 +6404,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:13.847Z",
+   "checkedAt": "2026-12-14T15:39:23.545Z",
    "sampleRank": 223,
    "issues": [
     "challenged"
@@ -6419,7 +6419,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-building-materials-companies-in-switzerland",
-   "responseMs": 15,
+   "responseMs": 72,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6432,7 +6432,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:14.839Z",
+   "checkedAt": "2026-12-14T15:39:24.599Z",
    "sampleRank": 224,
    "issues": [
     "challenged"
@@ -6460,7 +6460,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:15.838Z",
+   "checkedAt": "2026-12-14T15:39:25.541Z",
    "sampleRank": 225,
    "issues": [
     "challenged"
@@ -6475,7 +6475,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-export-manager-in-zagreb",
-   "responseMs": 11,
+   "responseMs": 42,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6488,7 +6488,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:16.838Z",
+   "checkedAt": "2026-12-14T15:39:26.572Z",
    "sampleRank": 226,
    "issues": [
     "challenged"
@@ -6503,7 +6503,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/top-french-teacher-in-ghana",
-   "responseMs": 10,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6516,7 +6516,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:17.840Z",
+   "checkedAt": "2026-12-14T15:39:27.542Z",
    "sampleRank": 227,
    "issues": [
     "challenged"
@@ -6531,7 +6531,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/physicians-and-surgeons-in-philadelphia-pa",
-   "responseMs": 14,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6544,7 +6544,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:18.847Z",
+   "checkedAt": "2026-12-14T15:39:28.546Z",
    "sampleRank": 228,
    "issues": [
     "challenged"
@@ -6559,7 +6559,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/web-design-company-email-list",
-   "responseMs": 17,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6572,7 +6572,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:19.847Z",
+   "checkedAt": "2026-12-14T15:39:29.548Z",
    "sampleRank": 229,
    "issues": [
     "challenged"
@@ -6587,7 +6587,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/optometrists-in-las-vegas-nv",
-   "responseMs": 11,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6600,7 +6600,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:20.842Z",
+   "checkedAt": "2026-12-14T15:39:30.547Z",
    "sampleRank": 230,
    "issues": [
     "challenged"
@@ -6615,7 +6615,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/tax-preparers-in-las-vegas-nv",
-   "responseMs": 13,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6628,7 +6628,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:21.846Z",
+   "checkedAt": "2026-12-14T15:39:31.549Z",
    "sampleRank": 231,
    "issues": [
     "challenged"
@@ -6643,7 +6643,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/plumbers-in-tucson-az",
-   "responseMs": 14,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6656,7 +6656,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:22.850Z",
+   "checkedAt": "2026-12-14T15:39:32.550Z",
    "sampleRank": 232,
    "issues": [
     "challenged"
@@ -6671,7 +6671,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/mortgage-company-email-list",
-   "responseMs": 11,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6684,7 +6684,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:23.846Z",
+   "checkedAt": "2026-12-14T15:39:33.549Z",
    "sampleRank": 233,
    "issues": [
     "challenged"
@@ -6699,7 +6699,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/hotels-in-miami-fl",
-   "responseMs": 18,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6712,7 +6712,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:24.856Z",
+   "checkedAt": "2026-12-14T15:39:34.551Z",
    "sampleRank": 234,
    "issues": [
     "challenged"
@@ -6727,7 +6727,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/printing-companies-in-san-diego-ca",
-   "responseMs": 18,
+   "responseMs": 16,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6740,7 +6740,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:25.857Z",
+   "checkedAt": "2026-12-14T15:39:35.558Z",
    "sampleRank": 235,
    "issues": [
     "challenged"
@@ -6768,7 +6768,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:26.856Z",
+   "checkedAt": "2026-12-14T15:39:36.553Z",
    "sampleRank": 236,
    "issues": [
     "challenged"
@@ -6783,7 +6783,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/insurance-agencies-in-las-vegas-nv",
-   "responseMs": 16,
+   "responseMs": 23,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6796,7 +6796,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:27.859Z",
+   "checkedAt": "2026-12-14T15:39:37.565Z",
    "sampleRank": 237,
    "issues": [
     "challenged"
@@ -6811,7 +6811,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/massage-therapists-in-denver-co",
-   "responseMs": 12,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6824,7 +6824,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:28.859Z",
+   "checkedAt": "2026-12-14T15:39:38.555Z",
    "sampleRank": 238,
    "issues": [
     "challenged"
@@ -6839,7 +6839,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/auto-repair-shops-in-new-york-ny",
-   "responseMs": 12,
+   "responseMs": 14,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6852,7 +6852,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:29.859Z",
+   "checkedAt": "2026-12-14T15:39:39.558Z",
    "sampleRank": 239,
    "issues": [
     "challenged"
@@ -6867,7 +6867,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/hvac-contractors-in-las-vegas-nv",
-   "responseMs": 20,
+   "responseMs": 19,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6880,7 +6880,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:30.867Z",
+   "checkedAt": "2026-12-14T15:39:40.566Z",
    "sampleRank": 240,
    "issues": [
     "challenged"
@@ -6895,7 +6895,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/child-care-centers-in-philadelphia-pa",
-   "responseMs": 17,
+   "responseMs": 18,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6908,7 +6908,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:31.867Z",
+   "checkedAt": "2026-12-14T15:39:41.566Z",
    "sampleRank": 241,
    "issues": [
     "challenged"
@@ -6923,7 +6923,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/restaurants-in-austin-tx",
-   "responseMs": 13,
+   "responseMs": 16,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6936,7 +6936,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:32.863Z",
+   "checkedAt": "2026-12-14T15:39:42.565Z",
    "sampleRank": 242,
    "issues": [
     "challenged"
@@ -6951,7 +6951,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/real-estate-agents-in-chicago-il",
-   "responseMs": 18,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6964,7 +6964,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:33.870Z",
+   "checkedAt": "2026-12-14T15:39:43.564Z",
    "sampleRank": 243,
    "issues": [
     "challenged"
@@ -6979,7 +6979,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/flooring-contractors-in-san-diego-ca",
-   "responseMs": 13,
+   "responseMs": 16,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -6992,7 +6992,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:34.866Z",
+   "checkedAt": "2026-12-14T15:39:44.568Z",
    "sampleRank": 244,
    "issues": [
     "challenged"
@@ -7007,7 +7007,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/moving-companies-in-las-vegas-nv",
-   "responseMs": 25,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7020,7 +7020,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:35.876Z",
+   "checkedAt": "2026-12-14T15:39:45.566Z",
    "sampleRank": 245,
    "issues": [
     "challenged"
@@ -7035,7 +7035,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/pharmacies-in-atlanta-ga",
-   "responseMs": 11,
+   "responseMs": 18,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7048,7 +7048,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:36.864Z",
+   "checkedAt": "2026-12-14T15:39:46.574Z",
    "sampleRank": 246,
    "issues": [
     "challenged"
@@ -7063,7 +7063,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/accounting-firms-in-new-york-ny",
-   "responseMs": 9,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7076,7 +7076,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:37.867Z",
+   "checkedAt": "2026-12-14T15:39:47.568Z",
    "sampleRank": 247,
    "issues": [
     "challenged"
@@ -7091,7 +7091,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/plumbers-in-miami-fl",
-   "responseMs": 13,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7104,7 +7104,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:38.869Z",
+   "checkedAt": "2026-12-14T15:39:48.569Z",
    "sampleRank": 248,
    "issues": [
     "challenged"
@@ -7119,7 +7119,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/hvac-contractors-in-denver-co",
-   "responseMs": 16,
+   "responseMs": 34,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7132,7 +7132,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:39.874Z",
+   "checkedAt": "2026-12-14T15:39:49.593Z",
    "sampleRank": 249,
    "issues": [
     "challenged"
@@ -7147,7 +7147,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/auto-repair-shops-in-philadelphia-pa",
-   "responseMs": 24,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7160,7 +7160,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:40.884Z",
+   "checkedAt": "2026-12-14T15:39:50.569Z",
    "sampleRank": 250,
    "issues": [
     "challenged"
@@ -7175,7 +7175,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/home-health-care-agency-email-list",
-   "responseMs": 11,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7188,7 +7188,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:41.872Z",
+   "checkedAt": "2026-12-14T15:39:51.573Z",
    "sampleRank": 251,
    "issues": [
     "challenged"
@@ -7203,7 +7203,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/bars-in-atlanta-ga",
-   "responseMs": 14,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7216,7 +7216,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:42.876Z",
+   "checkedAt": "2026-12-14T15:39:52.573Z",
    "sampleRank": 252,
    "issues": [
     "challenged"
@@ -7231,7 +7231,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/grocery-stores-in-bronx-ny",
-   "responseMs": 12,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7244,7 +7244,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:43.876Z",
+   "checkedAt": "2026-12-14T15:39:53.572Z",
    "sampleRank": 253,
    "issues": [
     "challenged"
@@ -7259,7 +7259,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/tax-preparers-in-phoenix-az",
-   "responseMs": 16,
+   "responseMs": 21,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7272,7 +7272,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:44.880Z",
+   "checkedAt": "2026-12-14T15:39:54.584Z",
    "sampleRank": 254,
    "issues": [
     "challenged"
@@ -7287,7 +7287,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/trucking-companies-in-columbus-oh",
-   "responseMs": 19,
+   "responseMs": 20,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7300,7 +7300,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:45.891Z",
+   "checkedAt": "2026-12-14T15:39:55.584Z",
    "sampleRank": 255,
    "issues": [
     "challenged"
@@ -7315,7 +7315,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/web-design-companies-in-new-york-ny",
-   "responseMs": 9,
+   "responseMs": 15,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7328,7 +7328,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:46.879Z",
+   "checkedAt": "2026-12-14T15:39:56.580Z",
    "sampleRank": 256,
    "issues": [
     "challenged"
@@ -7343,7 +7343,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/coffee-shops-in-minneapolis-mn",
-   "responseMs": 18,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7356,7 +7356,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:47.885Z",
+   "checkedAt": "2026-12-14T15:39:57.579Z",
    "sampleRank": 257,
    "issues": [
     "challenged"
@@ -7371,7 +7371,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/tax-preparers-in-jacksonville-fl",
-   "responseMs": 10,
+   "responseMs": 15,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7384,7 +7384,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:48.881Z",
+   "checkedAt": "2026-12-14T15:39:58.583Z",
    "sampleRank": 258,
    "issues": [
     "challenged"
@@ -7399,7 +7399,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/financial-planners-in-los-angeles-ca",
-   "responseMs": 16,
+   "responseMs": 28,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7412,7 +7412,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:49.886Z",
+   "checkedAt": "2026-12-14T15:39:59.599Z",
    "sampleRank": 259,
    "issues": [
     "challenged"
@@ -7440,7 +7440,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:50.889Z",
+   "checkedAt": "2026-12-14T15:40:00.585Z",
    "sampleRank": 260,
    "issues": [
     "challenged"
@@ -7455,7 +7455,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/child-care-centers-in-columbus-oh",
-   "responseMs": 17,
+   "responseMs": 19,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7468,7 +7468,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:51.890Z",
+   "checkedAt": "2026-12-14T15:40:01.592Z",
    "sampleRank": 261,
    "issues": [
     "challenged"
@@ -7483,7 +7483,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/certified-public-accountants-in-san-francisco-ca",
-   "responseMs": 15,
+   "responseMs": 18,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7496,7 +7496,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:52.890Z",
+   "checkedAt": "2026-12-14T15:40:02.592Z",
    "sampleRank": 262,
    "issues": [
     "challenged"
@@ -7511,7 +7511,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/jewelry-stores-in-portland-or",
-   "responseMs": 14,
+   "responseMs": 21,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7524,7 +7524,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:53.889Z",
+   "checkedAt": "2026-12-14T15:40:03.596Z",
    "sampleRank": 263,
    "issues": [
     "challenged"
@@ -7539,7 +7539,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/trucking-companies-in-los-angeles-ca",
-   "responseMs": 10,
+   "responseMs": 17,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7552,7 +7552,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:54.886Z",
+   "checkedAt": "2026-12-14T15:40:04.593Z",
    "sampleRank": 264,
    "issues": [
     "challenged"
@@ -7567,7 +7567,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/used-car-dealers-in-chicago-il",
-   "responseMs": 18,
+   "responseMs": 47,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7580,7 +7580,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:55.896Z",
+   "checkedAt": "2026-12-14T15:40:05.624Z",
    "sampleRank": 265,
    "issues": [
     "challenged"
@@ -7595,7 +7595,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/new-car-dealers-in-marietta-ga",
-   "responseMs": 11,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7608,7 +7608,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:56.890Z",
+   "checkedAt": "2026-12-14T15:40:06.587Z",
    "sampleRank": 266,
    "issues": [
     "challenged"
@@ -7623,7 +7623,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/towing-companies-in-atlanta-ga",
-   "responseMs": 12,
+   "responseMs": 11,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7636,7 +7636,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:57.891Z",
+   "checkedAt": "2026-12-14T15:40:07.591Z",
    "sampleRank": 267,
    "issues": [
     "challenged"
@@ -7651,7 +7651,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/restaurants-in-chicago-il",
-   "responseMs": 18,
+   "responseMs": 28,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7664,7 +7664,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:58.898Z",
+   "checkedAt": "2026-12-14T15:40:08.606Z",
    "sampleRank": 268,
    "issues": [
     "challenged"
@@ -7679,7 +7679,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/towing-companies-in-san-antonio-tx",
-   "responseMs": 25,
+   "responseMs": 10,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7692,7 +7692,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:22:59.906Z",
+   "checkedAt": "2026-12-14T15:40:09.589Z",
    "sampleRank": 269,
    "issues": [
     "challenged"
@@ -7707,7 +7707,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/optometrists-in-miami-fl",
-   "responseMs": 19,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7720,7 +7720,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:00.901Z",
+   "checkedAt": "2026-12-14T15:40:10.594Z",
    "sampleRank": 270,
    "issues": [
     "challenged"
@@ -7735,7 +7735,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/coffee-shops-in-atlanta-ga",
-   "responseMs": 42,
+   "responseMs": 13,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7748,7 +7748,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:01.924Z",
+   "checkedAt": "2026-12-14T15:40:11.596Z",
    "sampleRank": 271,
    "issues": [
     "challenged"
@@ -7763,7 +7763,7 @@
    "httpStatus": 403,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/list/real-estate-agents-in-denver-co",
-   "responseMs": 17,
+   "responseMs": 12,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -7776,7 +7776,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:02.902Z",
+   "checkedAt": "2026-12-14T15:40:12.595Z",
    "sampleRank": 272,
    "issues": [
     "challenged"
@@ -7791,7 +7791,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/email-lists/brazil",
-   "responseMs": 641,
+   "responseMs": 244,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -7804,7 +7804,7 @@
    "wordCount": 202,
    "internalLinks": 50,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:04.699Z",
+   "checkedAt": "2026-12-14T15:40:13.840Z",
    "sampleRank": 273,
    "issues": [
     "thin_content"
@@ -7819,7 +7819,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/email-lists/uk-construction",
-   "responseMs": 363,
+   "responseMs": 285,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -7832,7 +7832,7 @@
    "wordCount": 179,
    "internalLinks": 50,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:05.250Z",
+   "checkedAt": "2026-12-14T15:40:14.871Z",
    "sampleRank": 274,
    "issues": [
     "thin_content"
@@ -7847,7 +7847,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/email-lists/cto",
-   "responseMs": 233,
+   "responseMs": 230,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -7860,7 +7860,7 @@
    "wordCount": 175,
    "internalLinks": 50,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:06.125Z",
+   "checkedAt": "2026-12-14T15:40:15.817Z",
    "sampleRank": 275,
    "issues": [
     "thin_content"
@@ -7888,7 +7888,7 @@
    "wordCount": 146,
    "internalLinks": 46,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:07.117Z",
+   "checkedAt": "2026-12-14T15:40:16.810Z",
    "sampleRank": 276,
    "issues": [
     "thin_content"
@@ -7903,7 +7903,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/jobs/1-growth-hacker-ai-first-remote-india-lead-our-growth-experiments-aeroleads",
-   "responseMs": 229,
+   "responseMs": 236,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -7916,7 +7916,7 @@
    "wordCount": 546,
    "internalLinks": 48,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:08.127Z",
+   "checkedAt": "2026-12-14T15:40:17.824Z",
    "sampleRank": 277,
    "issues": [],
    "similarUrl": null,
@@ -7929,7 +7929,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/email-lists/mexico",
-   "responseMs": 229,
+   "responseMs": 234,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -7942,7 +7942,7 @@
    "wordCount": 241,
    "internalLinks": 50,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:09.142Z",
+   "checkedAt": "2026-12-14T15:40:18.823Z",
    "sampleRank": 278,
    "issues": [
     "thin_content"
@@ -7957,7 +7957,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/refund-policy",
-   "responseMs": 224,
+   "responseMs": 225,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -7970,7 +7970,7 @@
    "wordCount": 728,
    "internalLinks": 47,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:10.136Z",
+   "checkedAt": "2026-12-14T15:40:19.819Z",
    "sampleRank": 279,
    "issues": [],
    "similarUrl": null,
@@ -7996,7 +7996,7 @@
    "wordCount": null,
    "internalLinks": null,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:10.916Z",
+   "checkedAt": "2026-12-14T15:40:20.610Z",
    "sampleRank": 280,
    "issues": [
     "challenged"
@@ -8011,7 +8011,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/integrations",
-   "responseMs": 231,
+   "responseMs": 227,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8024,7 +8024,7 @@
    "wordCount": 220,
    "internalLinks": 49,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:12.140Z",
+   "checkedAt": "2026-12-14T15:40:21.822Z",
    "sampleRank": 281,
    "issues": [
     "thin_content"
@@ -8039,7 +8039,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/email-lists/germany",
-   "responseMs": 238,
+   "responseMs": 246,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8052,7 +8052,7 @@
    "wordCount": 222,
    "internalLinks": 50,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:13.143Z",
+   "checkedAt": "2026-12-14T15:40:22.845Z",
    "sampleRank": 282,
    "issues": [
     "thin_content"
@@ -8067,7 +8067,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/nonprofits",
-   "responseMs": 225,
+   "responseMs": 228,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8080,7 +8080,7 @@
    "wordCount": 153,
    "internalLinks": 46,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:14.136Z",
+   "checkedAt": "2026-12-14T15:40:23.822Z",
    "sampleRank": 283,
    "issues": [
     "thin_content"
@@ -8095,7 +8095,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/pricing",
-   "responseMs": 277,
+   "responseMs": 356,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8108,7 +8108,7 @@
    "wordCount": 884,
    "internalLinks": 47,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:15.189Z",
+   "checkedAt": "2026-12-14T15:40:24.954Z",
    "sampleRank": 284,
    "issues": [],
    "similarUrl": null,
@@ -8121,7 +8121,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo",
-   "responseMs": 227,
+   "responseMs": 229,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8134,7 +8134,7 @@
    "wordCount": 271,
    "internalLinks": 46,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:16.139Z",
+   "checkedAt": "2026-12-14T15:40:25.828Z",
    "sampleRank": 285,
    "issues": [],
    "similarUrl": null,
@@ -8147,7 +8147,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/email-lists/facility-managers",
-   "responseMs": 232,
+   "responseMs": 234,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8160,7 +8160,7 @@
    "wordCount": 193,
    "internalLinks": 50,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:17.146Z",
+   "checkedAt": "2026-12-14T15:40:26.834Z",
    "sampleRank": 286,
    "issues": [
     "thin_content"
@@ -8175,7 +8175,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/b2b-data",
-   "responseMs": 246,
+   "responseMs": 282,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8188,7 +8188,7 @@
    "wordCount": 1012,
    "internalLinks": 46,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:18.168Z",
+   "checkedAt": "2026-12-14T15:40:27.883Z",
    "sampleRank": 287,
    "issues": [],
    "similarUrl": null,
@@ -8201,7 +8201,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/compare/aeroleads-vs-lusha",
-   "responseMs": 235,
+   "responseMs": 222,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8214,7 +8214,7 @@
    "wordCount": 288,
    "internalLinks": 46,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:19.152Z",
+   "checkedAt": "2026-12-14T15:40:28.825Z",
    "sampleRank": 288,
    "issues": [],
    "similarUrl": null,
@@ -8227,7 +8227,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/email-lists/italy",
-   "responseMs": 233,
+   "responseMs": 236,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8240,7 +8240,7 @@
    "wordCount": 210,
    "internalLinks": 50,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:20.151Z",
+   "checkedAt": "2026-12-14T15:40:29.841Z",
    "sampleRank": 289,
    "issues": [
     "thin_content"
@@ -8255,7 +8255,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/",
-   "responseMs": 258,
+   "responseMs": 276,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8268,7 +8268,7 @@
    "wordCount": 4201,
    "internalLinks": 51,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:21.378Z",
+   "checkedAt": "2026-12-14T15:40:30.888Z",
    "sampleRank": 290,
    "issues": [],
    "similarUrl": null,
@@ -8281,7 +8281,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/mcp-server",
-   "responseMs": 225,
+   "responseMs": 224,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8294,7 +8294,7 @@
    "wordCount": 1064,
    "internalLinks": 46,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:22.145Z",
+   "checkedAt": "2026-12-14T15:40:31.827Z",
    "sampleRank": 291,
    "issues": [],
    "similarUrl": null,
@@ -8307,7 +8307,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/compare/aeroleads-vs-zoominfo",
-   "responseMs": 223,
+   "responseMs": 261,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8320,7 +8320,7 @@
    "wordCount": 263,
    "internalLinks": 46,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:23.145Z",
+   "checkedAt": "2026-12-14T15:40:32.865Z",
    "sampleRank": 292,
    "issues": [],
    "similarUrl": null,
@@ -8333,7 +8333,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/email-lists/australia",
-   "responseMs": 242,
+   "responseMs": 243,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8346,7 +8346,7 @@
    "wordCount": 192,
    "internalLinks": 50,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:24.161Z",
+   "checkedAt": "2026-12-14T15:40:33.848Z",
    "sampleRank": 293,
    "issues": [
     "thin_content"
@@ -8361,7 +8361,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/about",
-   "responseMs": 225,
+   "responseMs": 224,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8374,7 +8374,7 @@
    "wordCount": 130,
    "internalLinks": 46,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:25.146Z",
+   "checkedAt": "2026-12-14T15:40:34.832Z",
    "sampleRank": 294,
    "issues": [
     "thin_content"
@@ -8389,7 +8389,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/email-lists/fleet-managers",
-   "responseMs": 230,
+   "responseMs": 227,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8402,7 +8402,7 @@
    "wordCount": 162,
    "internalLinks": 50,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:26.156Z",
+   "checkedAt": "2026-12-14T15:40:35.836Z",
    "sampleRank": 295,
    "issues": [
     "thin_content"
@@ -8417,7 +8417,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/api",
-   "responseMs": 238,
+   "responseMs": 254,
    "xRobotsTag": null,
    "metaRobots": null,
    "noindex": false,
@@ -8430,7 +8430,7 @@
    "wordCount": 1068,
    "internalLinks": 46,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:27.163Z",
+   "checkedAt": "2026-12-14T15:40:36.869Z",
    "sampleRank": 296,
    "issues": [
     "canonical_missing"
@@ -8445,7 +8445,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/research/job-title-trap",
-   "responseMs": 224,
+   "responseMs": 236,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8458,7 +8458,7 @@
    "wordCount": 713,
    "internalLinks": 49,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:28.151Z",
+   "checkedAt": "2026-12-14T15:40:37.847Z",
    "sampleRank": 297,
    "issues": [],
    "similarUrl": null,
@@ -8471,7 +8471,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/email-lists",
-   "responseMs": 252,
+   "responseMs": 261,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8484,7 +8484,7 @@
    "wordCount": 251,
    "internalLinks": 56,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:29.175Z",
+   "checkedAt": "2026-12-14T15:40:38.873Z",
    "sampleRank": 298,
    "issues": [],
    "similarUrl": null,
@@ -8497,7 +8497,7 @@
    "httpStatus": 200,
    "redirectChain": [],
    "finalUrl": "https://aeroleads.com/email-lists/ceo",
-   "responseMs": 230,
+   "responseMs": 226,
    "xRobotsTag": null,
    "metaRobots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, index, follow",
    "noindex": false,
@@ -8510,7 +8510,7 @@
    "wordCount": 179,
    "internalLinks": 50,
    "error": null,
-   "checkedAt": "2026-12-14T15:23:30.156Z",
+   "checkedAt": "2026-12-14T15:40:39.837Z",
    "sampleRank": 299,
    "issues": [
     "thin_content"

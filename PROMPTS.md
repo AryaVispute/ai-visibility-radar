@@ -1029,3 +1029,13 @@ commit and push.
 ```
 
 **Summary.** Planned all 4 Radar Actions modules in CLAUDE.md (new "Phase 2" section with rules) and built module 1, Index Health Audit, at `/actions/index-health` (new "Radar actions" group in the shared sidebar). It checks robots.txt, walks the sitemap index, reads three files per large section, keeps up to 1,000 URLs per section in a fixed hash order, samples 300 spread evenly across sections, and checks each page at 1 request per second with a clear user agent. Issues are computed in pure code (`lib/actions/index-audit/issues.ts`); the page shows summary cards, a per-URL "what a crawler sees" strip, the top fixes, the issue table with example URLs, a sitemap/robots panel, a "With Search Console access, I would…" section, and a CSV export. Storage: migration `0006_index_audit.sql` (not run yet). Until it is run, the page shows the committed real snapshot `content/index-audit/latest.json`. Added `npm run actions:index-audit` and an admin-only "Run audit" button (50 s chunks, lease lock). Real run: the sitemap lists about 29.3M URLs in 7 sections. Cloudflare served a bot challenge on 274 of 300 sampled URLs (every programmatic template), so only 26 marketing pages were readable; 14 of those are under 250 words, and /api has no canonical. No noindex, bad canonicals, redirects, duplicates or slow pages were found in what we could read. Lint, 32 tests, findings:check and the build pass; the website check passes 30 of 30.
+
+---
+
+## 18
+
+```text
+npm run actions:index-audit
+```
+
+**Summary.** Ran the audit against Supabase (migration 0006 was in place). The first save failed: a bulk insert that mixed checked and unchecked URLs sent null for `redirect_chain`. Fixed with explicit defaults and `defaultToNull: false`; a failed save now deletes its half-saved audit, and the half-saved row from the failed run was removed. The rerun saved audit `95316dff` (6,027 pool URLs, 300 checked) with the same results: Cloudflare challenge on 274 of 300, 26 readable marketing pages, 14 thin, 1 without a canonical. The snapshot was refreshed with per-file counts. /actions/index-health now says "Loaded from Supabase", and the website check passes 30 of 30.

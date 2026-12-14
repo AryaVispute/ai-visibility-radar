@@ -201,11 +201,15 @@ async function insertPool(auditId: string, pool: PoolUrl[], checks = new Map<str
       robots_allowed: p.robotsAllowed,
       sample_rank: p.sampleRank,
       check_status: p.sampleRank === null ? null : "pending",
+      // Explicit defaults: a bulk insert sends null for keys some rows lack.
+      redirect_chain: [],
+      noindex: false,
+      issues: [],
       ...(c ? checkColumns(c) : {}),
     };
   });
   for (let i = 0; i < rows.length; i += 500) {
-    const { error } = await getServerClient().from("index_audit_urls").insert(rows.slice(i, i + 500));
+    const { error } = await getServerClient().from("index_audit_urls").insert(rows.slice(i, i + 500), { defaultToNull: false });
     if (error) fail("store sitemap URLs", error);
   }
 }
@@ -242,8 +246,19 @@ export async function assertTables() {
 /** CLI: store an audit that already ran in memory, pool included. */
 export async function saveCompletedAudit(prepared: Prepared, checks: PageCheck[], result: AuditResult) {
   await insertAudit({ ...result.meta, status: "checking", finishedAt: null }, prepared.robotsText);
-  await insertPool(result.meta.id, prepared.pool, new Map(checks.map((c) => [c.url, c])));
-  await finishAudit(result.meta.id, result.pages);
+  try {
+    await insertPool(result.meta.id, prepared.pool, new Map(checks.map((c) => [c.url, c])));
+    await finishAudit(result.meta.id, result.pages);
+  } catch (err) {
+    await deleteAudit(result.meta.id); // never leave a half-saved audit for the admin button to resume
+    throw err;
+  }
+}
+
+/** Deletes an audit and (cascade) its URLs. */
+export async function deleteAudit(auditId: string) {
+  const { error } = await getServerClient().from("index_audits").delete().eq("id", auditId);
+  if (error) fail("delete the audit", error);
 }
 
 /** Admin: read robots + sitemaps, store the pool and sample, check nothing yet. */
@@ -251,7 +266,12 @@ export async function startAudit(): Promise<string> {
   await assertTables();
   const prepared = await prepareAudit({ source: "admin" });
   await insertAudit(prepared.meta, prepared.robotsText);
-  await insertPool(prepared.meta.id, prepared.pool);
+  try {
+    await insertPool(prepared.meta.id, prepared.pool);
+  } catch (err) {
+    await deleteAudit(prepared.meta.id);
+    throw err;
+  }
   return prepared.meta.id;
 }
 
