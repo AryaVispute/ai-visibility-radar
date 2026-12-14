@@ -12,6 +12,9 @@ export interface GapReport {
   missing: number;
   /** Readable pages that mention AeroLeads. */
   withAeroLeads: number;
+  /** Pages missing AeroLeads, split by who runs the site. */
+  missingIndependent: number;
+  missingVendor: number;
   skipped: { status: GapPage["fetchStatus"]; count: number }[];
   /** Readable pages naming each brand, most first (AeroLeads included). */
   brandCounts: { brand: Brand; pages: number }[];
@@ -29,6 +32,8 @@ export function buildGapReport(pages: GapPage[]): GapReport {
     withCompetitors: withCompetitors.length,
     missing: withCompetitors.filter((p) => !p.aeroleadsPresent).length,
     withAeroLeads: readable.filter((p) => p.aeroleadsPresent).length,
+    missingIndependent: withCompetitors.filter((p) => !p.aeroleadsPresent && !p.vendorBlog).length,
+    missingVendor: withCompetitors.filter((p) => !p.aeroleadsPresent && p.vendorBlog).length,
     skipped: [...statuses].map(([status, count]) => ({ status, count })).sort((a, b) => b.count - a.count),
     brandCounts: BRANDS.map((brand) => ({ brand, pages: readable.filter((p) => (brand === OWN_BRAND ? p.aeroleadsPresent : p.competitors.includes(brand))).length })).sort(
       (a, b) => b.pages - a.pages || a.brand.localeCompare(b.brand),
@@ -74,6 +79,7 @@ export function gapsCsv(pages: GapPage[], privates: GapPrivate[] | null): string
     ["competitors", (p) => p.competitors.join(" ")],
     ["aeroleads_present", (p) => p.aeroleadsPresent],
     ["vendor_blog", (p) => p.vendorBlog],
+    ["vendor_reason", (p) => p.vendorReason ?? null],
   ];
   if (privates) {
     cols.push(

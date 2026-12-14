@@ -543,7 +543,20 @@
    }
   ],
   "userAgent": "AIVisibilityRadar-MentionGaps/1.0 (+https://radar.aryaaa.in/actions/mention-gaps)",
-  "error": null
+  "error": null,
+  "log": [
+   "16:56:08 rerank: Tool names for vendor tagging: 226 discovered + tracked brands",
+   "16:56:08 rerank: Re-ranked: 11 independent and 9 vendor pages in the top 20.",
+   "16:56:08 rerank: pitch #4 wonit.ai: ok",
+   "16:56:08 rerank: pitch #5 oneaway.io: ok",
+   "16:56:08 rerank: pitch #6 stackedcrm.com: ok",
+   "16:56:08 rerank: pitch #7 g2.com: ok",
+   "16:56:08 rerank: pitch #8 ebool.com: ok",
+   "16:56:08 rerank: pitch #9 zealos.io: ok",
+   "16:56:08 rerank: pitch #10 wtoregister.com: ok",
+   "16:56:08 rerank: pitch #11 altern.ai: ok",
+   "16:56:08 rerank: pitch #20 headsup.bot: ok"
+  ]
  },
  "pages": [
   {
@@ -566,10 +579,11 @@
     "Snov.io"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 64,
-   "rank": 13,
-   "error": null
+   "vendorBlog": true,
+   "score": 44,
+   "rank": null,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.11x.ai/tips/apollo-alternatives",
@@ -590,7 +604,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": "robots.txt disallows this URL"
+   "error": "robots.txt disallows this URL",
+   "vendorReason": null
   },
   {
    "url": "https://www.distillintelligence.com/competitors/lusha",
@@ -615,10 +630,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 88,
-   "rank": 1,
-   "error": null
+   "vendorBlog": true,
+   "score": 68,
+   "rank": 14,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://max-productive.ai/blog/best-zoominfo-alternatives",
@@ -642,8 +658,9 @@
    "aeroleadsPresent": false,
    "vendorBlog": false,
    "score": 64,
-   "rank": 14,
-   "error": null
+   "rank": 1,
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://www.rb2b.com/learn/hunter-io-alternatives",
@@ -671,8 +688,9 @@
    "aeroleadsPresent": false,
    "vendorBlog": true,
    "score": 68,
-   "rank": 9,
-   "error": null
+   "rank": 16,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.similarweb.com/es/website/rocketreach.co/competitors",
@@ -693,7 +711,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": "HTTP 202"
+   "error": "HTTP 202",
+   "vendorReason": null
   },
   {
    "url": "https://www.merchantcircle.com/blogs/written-by-nancy-shelby-hamilton-oh/2023/3/The-Top-10-Best-Wholesale-Cell-Phone-Distributors-in-the-Market/2425599",
@@ -714,7 +733,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": "robots.txt disallows this URL"
+   "error": "robots.txt disallows this URL",
+   "vendorReason": null
   },
   {
    "url": "https://mailmeteor.com/tools/linkedin-email-finder",
@@ -735,7 +755,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://www.lemlist.com/blog/hunter-alternatives",
@@ -760,10 +781,11 @@
     "Kaspr"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 88,
-   "rank": 2,
-   "error": null
+   "vendorBlog": true,
+   "score": 68,
+   "rank": 15,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.demandbase.com/blog/zoominfo-competitors-alternatives",
@@ -790,7 +812,8 @@
    "vendorBlog": true,
    "score": 60,
    "rank": 19,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.cleanlist.ai/lists/hr-directors-email-list",
@@ -811,7 +834,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://www.automatedclientacquisition.com/blog/apollo-alternatives",
@@ -836,7 +860,8 @@
    "vendorBlog": true,
    "score": 42,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://headsup.bot/competitors/lusha-com",
@@ -862,8 +887,9 @@
    "aeroleadsPresent": false,
    "vendorBlog": true,
    "score": 58,
-   "rank": null,
-   "error": null
+   "rank": 20,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://blog.datacaptive.com/zoominfo-competitors-alternatives",
@@ -886,10 +912,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 70,
-   "rank": 6,
-   "error": null
+   "vendorBlog": true,
+   "score": 50,
+   "rank": null,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.cliently.com/blog/rocketreach-competitors",
@@ -909,10 +936,11 @@
     "RocketReach"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 46,
+   "vendorBlog": true,
+   "score": 26,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://m.yelp.com/search?find_desc=Mobile+Phones&find_loc=Menifee%2C+CA",
@@ -933,7 +961,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": "robots.txt disallows this URL"
+   "error": "robots.txt disallows this URL",
+   "vendorReason": null
   },
   {
    "url": "https://anymailfinder.com/email-finder/by-job-title/recruiter",
@@ -951,10 +980,11 @@
    "wordCount": 683,
    "competitors": [],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
+   "vendorBlog": true,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.leadinfo.com/en/blog/the-best-b2b-lead-generation-tools-of-2026-the-complete-guide",
@@ -979,7 +1009,8 @@
    "vendorBlog": true,
    "score": 42,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://leadscampaign.com/hr-directors-email-list",
@@ -1000,7 +1031,8 @@
    "vendorBlog": true,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://www.g2.com/software/b2b-contact-databases",
@@ -1023,8 +1055,9 @@
    "aeroleadsPresent": false,
    "vendorBlog": false,
    "score": 44,
-   "rank": null,
-   "error": null
+   "rank": 7,
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://www.stackedcrm.com/blog/best-apollo-io-alternative",
@@ -1047,8 +1080,9 @@
    "aeroleadsPresent": false,
    "vendorBlog": false,
    "score": 52,
-   "rank": null,
-   "error": null
+   "rank": 6,
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://www.datanyze.com/blog/lusha-competitors",
@@ -1073,10 +1107,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 84,
-   "rank": 3,
-   "error": null
+   "vendorBlog": true,
+   "score": 64,
+   "rank": 17,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://swordfish.ai/resources/zoominfo/top-15-zoominfo-competitors",
@@ -1103,7 +1138,8 @@
    "vendorBlog": true,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "tool name"
   },
   {
    "url": "https://www.siteprice.org/competitors/rocketreach.co",
@@ -1127,8 +1163,9 @@
    "aeroleadsPresent": false,
    "vendorBlog": false,
    "score": 60,
-   "rank": 20,
-   "error": null
+   "rank": 3,
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://m.yelp.com/search?find_desc=Wholesale+Cellphone&find_loc=Downtown%2C+Los+Angeles%2C+CA",
@@ -1149,7 +1186,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": "robots.txt disallows this URL"
+   "error": "robots.txt disallows this URL",
+   "vendorReason": null
   },
   {
    "url": "https://www.salesforce.com/sales/prospecting/tools",
@@ -1173,7 +1211,8 @@
    "vendorBlog": true,
    "score": 12,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.salesforce.com/marketing/lead-generation-guide/best-lead-generation-tools",
@@ -1196,7 +1235,8 @@
    "vendorBlog": true,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.rb2b.com/learn/lusha-vs-zoominfo",
@@ -1221,7 +1261,8 @@
    "vendorBlog": true,
    "score": 30,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.pin.com/blog/contact-finder-tools-recruiters",
@@ -1248,8 +1289,9 @@
    "aeroleadsPresent": false,
    "vendorBlog": true,
    "score": 64,
-   "rank": 15,
-   "error": null
+   "rank": 18,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://skipcall.io/en/blog/find-cell-phone-number-by-name",
@@ -1275,7 +1317,8 @@
    "vendorBlog": true,
    "score": 28,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://www.emailchaser.com/email-lists/hr-managers",
@@ -1296,7 +1339,8 @@
    "vendorBlog": true,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://www.enrich.so/blog/best-b2b-contact-database-tools",
@@ -1317,7 +1361,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": "HTTP 429"
+   "error": "HTTP 429",
+   "vendorReason": null
   },
   {
    "url": "https://www.nexuscale.ai/blogs/best-apollo-io-alternatives-for-2026-and-why-one-autopilot-replaces-them-all",
@@ -1338,7 +1383,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://www.hyperclapper.com/blog-posts/lusha-alternatives-b2b-prospecting",
@@ -1361,10 +1407,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 66,
-   "rank": 12,
-   "error": null
+   "vendorBlog": true,
+   "score": 46,
+   "rank": null,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://instantly.ai/blog/zoominfo-alternatives",
@@ -1388,7 +1435,8 @@
    "vendorBlog": true,
    "score": 30,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://evaboot.com/fr/blog/alternatives-rocketreach",
@@ -1414,7 +1462,8 @@
    "vendorBlog": true,
    "score": 46,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://m.yelp.com/search?find_desc=Mobile+Phones&find_loc=Whittier%2C+CA",
@@ -1435,7 +1484,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": "robots.txt disallows this URL"
+   "error": "robots.txt disallows this URL",
+   "vendorReason": null
   },
   {
    "url": "https://www.pin.com/blog/best-email-finder-tools-recruiters",
@@ -1463,8 +1513,9 @@
    "aeroleadsPresent": false,
    "vendorBlog": true,
    "score": 70,
-   "rank": 7,
-   "error": null
+   "rank": 12,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.pipedrive.com/en/blog/prospecting-tools",
@@ -1489,7 +1540,8 @@
    "vendorBlog": true,
    "score": 38,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.supered.io/blog/hunter-io-alternatives",
@@ -1517,8 +1569,9 @@
    "aeroleadsPresent": false,
    "vendorBlog": true,
    "score": 70,
-   "rank": 8,
-   "error": null
+   "rank": 13,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://sponasales.com/blog/hr-directors-email-list",
@@ -1539,7 +1592,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://www.findymail.com",
@@ -1557,10 +1611,11 @@
    "wordCount": null,
    "competitors": [],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
+   "vendorBlog": true,
    "score": null,
    "rank": null,
-   "error": "bot challenge; not retried"
+   "error": "bot challenge; not retried",
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.owler.com/reports/rocketreach.co/5-best-apollo.io-alternatives/1784010970412",
@@ -1578,10 +1633,11 @@
    "wordCount": null,
    "competitors": [],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
+   "vendorBlog": true,
    "score": null,
    "rank": null,
-   "error": "robots.txt disallows this URL"
+   "error": "robots.txt disallows this URL",
+   "vendorReason": "tool name"
   },
   {
    "url": "https://www.ampliz.com/resources/lusha-alternatives",
@@ -1608,7 +1664,8 @@
    "vendorBlog": true,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://leadhuntai.com/blog/best-zoominfo-alternative",
@@ -1632,10 +1689,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 72,
-   "rank": 4,
-   "error": null
+   "vendorBlog": true,
+   "score": 52,
+   "rank": null,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://mycql.com/apollo-vs-rocketreach",
@@ -1661,7 +1719,8 @@
    "vendorBlog": true,
    "score": 34,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://m.yelp.com/search?cflt=mobilephones&find_loc=San+Jose%2C+CA",
@@ -1682,7 +1741,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": "robots.txt disallows this URL"
+   "error": "robots.txt disallows this URL",
+   "vendorReason": null
   },
   {
    "url": "https://getprospect.com",
@@ -1701,10 +1761,11 @@
    "wordCount": 1135,
    "competitors": [],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
+   "vendorBlog": true,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "tool name"
   },
   {
    "url": "https://www.zendesk.com/sell/features/prospecting-tools",
@@ -1729,7 +1790,8 @@
    "vendorBlog": true,
    "score": 16,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://oneaway.io/blog/b2b-lead-generation-tools",
@@ -1753,8 +1815,9 @@
    "aeroleadsPresent": false,
    "vendorBlog": false,
    "score": 56,
-   "rank": null,
-   "error": null
+   "rank": 5,
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://www.mailforge.ai/blog/zoominfo-alternatives",
@@ -1776,10 +1839,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 56,
+   "vendorBlog": true,
+   "score": 36,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://salesgravy.com/4-alternatives-to-cold-calling",
@@ -1800,7 +1864,8 @@
    "vendorBlog": true,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://bebop.ai/industries/hr-director-email-list",
@@ -1821,7 +1886,8 @@
    "vendorBlog": true,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://altern.ai/alternatives/apollo",
@@ -1843,8 +1909,9 @@
    "aeroleadsPresent": false,
    "vendorBlog": false,
    "score": 38,
-   "rank": null,
-   "error": null
+   "rank": 11,
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://www.capterra.com/p/198383/Lusha/alternatives",
@@ -1865,7 +1932,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": "HTTP 403"
+   "error": "HTTP 403",
+   "vendorReason": null
   },
   {
    "url": "https://billionverify.com/blog/zoominfo-alternatives",
@@ -1891,7 +1959,8 @@
    "vendorBlog": true,
    "score": 42,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://m.yelp.com/search?find_desc=Mobile+Phones&find_loc=Lacey%2C+WA",
@@ -1912,7 +1981,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": "robots.txt disallows this URL"
+   "error": "robots.txt disallows this URL",
+   "vendorReason": null
   },
   {
    "url": "https://www.metaview.ai/resources/blog/best-email-finder-tools-recruiters",
@@ -1935,10 +2005,11 @@
     "Kaspr"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 54,
+   "vendorBlog": true,
+   "score": 34,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.influ2.com/compare/best-sales-tools",
@@ -1959,10 +2030,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 46,
+   "vendorBlog": true,
+   "score": 26,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://salesbread.com/b2b-lead-generation-tools",
@@ -1986,7 +2058,8 @@
    "vendorBlog": true,
    "score": 26,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://wonit.ai/questions/apollo-vs-zoominfo-vs-lusha-b2b-contact-data",
@@ -2012,8 +2085,9 @@
    "aeroleadsPresent": false,
    "vendorBlog": false,
    "score": 60,
-   "rank": null,
-   "error": null
+   "rank": 4,
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://skrapp.io/linkedin",
@@ -2035,10 +2109,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 34,
+   "vendorBlog": true,
+   "score": 14,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.rb2b.com/learn/zoominfo-alternative",
@@ -2065,7 +2140,8 @@
    "vendorBlog": true,
    "score": 50,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://massimo-group.com/4-ways-to-make-telephone-prospecting-easy",
@@ -2086,7 +2162,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://www.salesforge.ai/blog/hr-email-list-providers",
@@ -2109,10 +2186,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 62,
-   "rank": 18,
-   "error": null
+   "vendorBlog": true,
+   "score": 42,
+   "rank": null,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.larksuite.com/en_us/blog/b2b-contact-database",
@@ -2135,10 +2213,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 60,
+   "vendorBlog": true,
+   "score": 40,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.klenty.com/blog/apollo-io-alternatives",
@@ -2161,10 +2240,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 60,
+   "vendorBlog": true,
+   "score": 40,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.datanyze.com/blog/lusha-alternative",
@@ -2188,10 +2268,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 68,
-   "rank": 11,
-   "error": null
+   "vendorBlog": true,
+   "score": 48,
+   "rank": null,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.saleshandy.com/blog/hunter-io-alternatives",
@@ -2219,7 +2300,8 @@
    "vendorBlog": true,
    "score": 56,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.ebool.com/alternatives/rocket-reach",
@@ -2242,8 +2324,9 @@
    "aeroleadsPresent": false,
    "vendorBlog": false,
    "score": 44,
-   "rank": null,
-   "error": null
+   "rank": 8,
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://m.yelp.com/search?find_desc=Mobile+Phones&find_loc=San+Jose%2C+CA",
@@ -2264,7 +2347,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": "robots.txt disallows this URL"
+   "error": "robots.txt disallows this URL",
+   "vendorReason": null
   },
   {
    "url": "https://www.zealos.io/best/sales-prospecting-tools",
@@ -2287,8 +2371,9 @@
    "aeroleadsPresent": false,
    "vendorBlog": false,
    "score": 44,
-   "rank": null,
-   "error": null
+   "rank": 9,
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://www.gumloop.com/blog/ai-lead-generation-tools",
@@ -2310,10 +2395,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 52,
+   "vendorBlog": true,
+   "score": 32,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.enrich.so/blog/apollo-vs-lusha",
@@ -2334,7 +2420,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": "HTTP 429"
+   "error": "HTTP 429",
+   "vendorReason": null
   },
   {
    "url": "https://anymailfinder.com/email-finder/from-linkedin",
@@ -2352,10 +2439,11 @@
    "wordCount": 922,
    "competitors": [],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
+   "vendorBlog": true,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.cognism.com/blog/zoominfo-competitors",
@@ -2379,10 +2467,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 68,
-   "rank": 10,
-   "error": null
+   "vendorBlog": true,
+   "score": 48,
+   "rank": null,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.insidesales.com/how-to-find-direct-dial-phone-numbers-when-prospecting",
@@ -2405,7 +2494,8 @@
    "vendorBlog": true,
    "score": 0,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.thedatabaseproviders.com/hr-directors-email-list",
@@ -2426,7 +2516,8 @@
    "vendorBlog": true,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://www.emailvendorselection.com/email-finder-tools",
@@ -2450,7 +2541,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://bavlio.com/blog/apollo-alternatives-for-ai-driven-outreach-2026",
@@ -2474,7 +2566,8 @@
    "vendorBlog": true,
    "score": 22,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://saleswoman.ai/blog/lusha-alternatives-competitors",
@@ -2500,7 +2593,8 @@
    "vendorBlog": true,
    "score": 38,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://wtoregister.com/en/articles/3072/top-12-zoominfo-alternative-platforms-for-finding-b2b-leads",
@@ -2523,8 +2617,9 @@
    "aeroleadsPresent": false,
    "vendorBlog": false,
    "score": 42,
-   "rank": null,
-   "error": null
+   "rank": 10,
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://anymailfinder.com/blog/best-hunter-alternatives",
@@ -2545,10 +2640,11 @@
     "Snov.io"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 42,
+   "vendorBlog": true,
+   "score": 22,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://igleads.io/resources/rocketreach-alternatives",
@@ -2575,7 +2671,8 @@
    "vendorBlog": true,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://m.yelp.com/search?find_desc=Mobile+Phones&find_loc=Winston-Salem%2C+NC",
@@ -2596,7 +2693,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": "robots.txt disallows this URL"
+   "error": "robots.txt disallows this URL",
+   "vendorReason": null
   },
   {
    "url": "https://sprad.io/blog/best-email-finder-tools-for-recruiters",
@@ -2621,7 +2719,8 @@
    "vendorBlog": true,
    "score": 30,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://www.salesgenie.com/blog/best-b2b-sales-prospecting-tools",
@@ -2649,7 +2748,8 @@
    "vendorBlog": true,
    "score": 54,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.thestarrconspiracy.com/insights/faqs/ai-lead-generation-tools-best-practices",
@@ -2672,7 +2772,8 @@
    "vendorBlog": true,
    "score": 14,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://www.rb2b.com/learn/apollo-io-vs-zoominfo",
@@ -2699,7 +2800,8 @@
    "vendorBlog": true,
    "score": 36,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://chromewebstore.google.com/detail/email-finder-getprospect/bhbcbkonalnjkflmdkdodieehnmmeknp?hl=en-US",
@@ -2724,7 +2826,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://www.articuler.ai/resources/guides/hr-email-list",
@@ -2745,7 +2848,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://www.salesforge.ai/blog/personal-email-finder",
@@ -2766,10 +2870,11 @@
     "RocketReach"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 40,
+   "vendorBlog": true,
+   "score": 20,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://zilvo.co/blog/b2b-contact-data-intelligence/best-b2b-contact-databases-what-to-check-before-you-buy",
@@ -2795,7 +2900,8 @@
    "vendorBlog": true,
    "score": 36,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://foundonai.com/best-apollo-io-alternatives",
@@ -2821,8 +2927,9 @@
    "aeroleadsPresent": false,
    "vendorBlog": false,
    "score": 64,
-   "rank": 16,
-   "error": null
+   "rank": 2,
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://www.listkit.io/blog/lusha-alternatives",
@@ -2847,10 +2954,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 72,
-   "rank": 5,
-   "error": null
+   "vendorBlog": true,
+   "score": 52,
+   "rank": null,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://skrapp.io/blog/zoominfo-competitors",
@@ -2874,10 +2982,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 64,
-   "rank": 17,
-   "error": null
+   "vendorBlog": true,
+   "score": 44,
+   "rank": null,
+   "error": null,
+   "vendorReason": "known vendor"
   },
   {
    "url": "https://www.linkedbreaker.com/blog/linkedbreaker-vs-rocketreach",
@@ -2898,7 +3007,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": null
   },
   {
    "url": "https://m.yelp.com/search?cflt=mobilephones&find_loc=Fresno%2C+CA",
@@ -2919,7 +3029,8 @@
    "vendorBlog": false,
    "score": null,
    "rank": null,
-   "error": "robots.txt disallows this URL"
+   "error": "robots.txt disallows this URL",
+   "vendorReason": null
   },
   {
    "url": "https://www.loopcv.pro/enrichment",
@@ -2940,7 +3051,8 @@
    "vendorBlog": true,
    "score": null,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "lists own product"
   },
   {
    "url": "https://www.cognism.com/blog/lusha-alternative",
@@ -2963,10 +3075,11 @@
     "ZoomInfo"
    ],
    "aeroleadsPresent": false,
-   "vendorBlog": false,
-   "score": 56,
+   "vendorBlog": true,
+   "score": 36,
    "rank": null,
-   "error": null
+   "error": null,
+   "vendorReason": "known vendor"
   }
  ]
 }

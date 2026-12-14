@@ -138,6 +138,7 @@ describe("report", () => {
     competitors: [],
     aeroleadsPresent: false,
     vendorBlog: false,
+    vendorReason: null,
     score: null,
     rank: null,
     error: null,

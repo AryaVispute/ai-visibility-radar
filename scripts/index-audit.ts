@@ -12,11 +12,17 @@ import path from "node:path";
 import { runInMemory } from "../lib/actions/index-audit/audit";
 import { USER_AGENT } from "../lib/actions/index-audit/fetcher";
 import { pct } from "../lib/format";
-import { AuditTablesMissingError, assertTables, saveCompletedAudit } from "../lib/actions/index-audit/store";
+import { AuditTablesMissingError, appendAuditLog, assertTables, saveCompletedAudit } from "../lib/actions/index-audit/store";
+import { RunLog } from "../lib/actions/run-log";
 
 const SNAPSHOT = path.join(process.cwd(), "content/index-audit/latest.json");
 
 function parseArgs(argv: string[]) {
+  const unknown = argv.filter((a, n) => !["--sample", "--no-db"].includes(a) && argv[n - 1] !== "--sample");
+  if (unknown.length) {
+    console.error(`Unknown option ${unknown[0]}. Use --sample N (1–300) and/or --no-db.`);
+    process.exit(1);
+  }
   const i = argv.indexOf("--sample");
   const sample = i >= 0 ? Number(argv[i + 1]) : undefined;
   if (i >= 0 && (!Number.isInteger(sample) || sample! < 1 || sample! > 300)) {
@@ -42,20 +48,24 @@ async function main() {
   const useDb = args.db && process.env.NEXT_PUBLIC_SUPABASE_URL ? await dbReady() : false;
   console.log(`Index Health Audit · user agent: ${USER_AGENT}\n`);
 
+  const runLog = new RunLog((m) => console.log(m));
   const { prepared, checks, result, report } = await runInMemory({
     sample: args.sample,
-    log: (m) => console.log(m),
+    log: runLog.add,
     onPage: (c, i, total) => {
       const detail = c.status === "done" ? `${c.httpStatus}${c.redirectChain.length ? ` after ${c.redirectChain.length} redirect(s)` : ""}, ${c.wordCount ?? "–"} words, ${c.responseMs} ms` : c.status;
-      console.log(`[${String(i + 1).padStart(3)}/${total}] ${c.section.padEnd(22)} ${c.url.slice(0, 80).padEnd(80)} ${detail}`);
+      runLog.add(`[${String(i + 1).padStart(3)}/${total}] ${c.section} ${c.url} ${detail}`);
     },
   });
+  runLog.add(`Audit finished: ${report.sampled} sampled, ${report.readable} readable, ${report.challenged} bot challenges, ${report.errors} errors.`);
+  result.meta.log = runLog.stored();
 
   await mkdir(path.dirname(SNAPSHOT), { recursive: true });
   await writeFile(SNAPSHOT, `${JSON.stringify(result, null, 1)}\n`);
   console.log(`\nSnapshot written: content/index-audit/latest.json`);
   if (useDb) {
     await saveCompletedAudit(prepared, checks, result);
+    await appendAuditLog(result.meta.id, result.meta.log ?? [], true);
     console.log(`Saved to Supabase: audit ${result.meta.id} (${prepared.pool.length} pool URLs, ${checks.length} checked).`);
   }
 

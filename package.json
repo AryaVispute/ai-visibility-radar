@@ -15,7 +15,8 @@
     "findings:check": "npx -y tsx scripts/check-findings.ts",
     "readme:results": "NODE_OPTIONS=--conditions=react-server npx -y tsx --env-file=.env.local scripts/readme-results.ts",
     "actions:index-audit": "NODE_OPTIONS=--conditions=react-server npx -y tsx --env-file-if-exists=.env.local scripts/index-audit.ts",
-    "actions:mention-gaps": "NODE_OPTIONS=--conditions=react-server npx -y tsx --env-file-if-exists=.env.local scripts/mention-gaps.ts"
+    "actions:mention-gaps": "NODE_OPTIONS=--conditions=react-server npx -y tsx --env-file-if-exists=.env.local scripts/mention-gaps.ts",
+    "actions:community": "NODE_OPTIONS=--conditions=react-server npx -y tsx --env-file-if-exists=.env.local scripts/community.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -123,6 +123,8 @@ export interface AuditMeta {
   robots: RobotsSummary;
   sections: SitemapSection[];
   error: string | null;
+  /** What the audit did, one line per step (migration 0008). */
+  log?: string[];
 }
 
 /** Everything the page needs: meta plus the sampled pages. */

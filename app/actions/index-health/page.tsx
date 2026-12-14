@@ -13,6 +13,8 @@ import { Button } from "@/components/ui/button";
 import { buildReport, inSentence, NEAR_DUPLICATE, SLOW_MS, THIN_WORDS } from "@/lib/actions/index-audit/issues";
 import { aiCrawlerAccess } from "@/lib/actions/index-audit/ai-crawlers";
 import { getIndexAudit } from "@/lib/actions/index-audit/read";
+import { RunLogDetails } from "@/components/actions/run-log";
+import { isAdmin } from "@/lib/admin";
 import { parseRobots } from "@/lib/actions/index-audit/robots";
 import { getDashboardStats } from "@/lib/data";
 import { estimateUrls } from "@/lib/actions/index-audit/sitemap";
@@ -32,7 +34,7 @@ const SEARCH_CONSOLE_STEPS = [
 ];
 
 export default async function IndexHealthPage() {
-  const [{ result, from, note }, stats] = await Promise.all([getIndexAudit(), getDashboardStats()]);
+  const [{ result, from, note }, stats, admin] = await Promise.all([getIndexAudit(), getDashboardStats(), isAdmin()]);
   const { meta, pages } = result;
   const crawlers = meta.robots.text ? aiCrawlerAccess(parseRobots(meta.robots.text), meta.site) : null;
   const sov = stats?.ownShare.value;
@@ -175,6 +177,12 @@ export default async function IndexHealthPage() {
           </p>
         </div>
       </Panel>
+
+      {admin ? (
+        <Panel id="run-log" title="Run log" description="Admin only. What the audit did, step by step, including pages that failed and why.">
+          <RunLogDetails lines={result.meta.log} />
+        </Panel>
+      ) : null}
 
       <Panel id="search-console" title="With Search Console access, I would…" description="The audit above shows signals; Search Console shows Google's verdict.">
         <ol className="list-decimal space-y-2 pl-5 text-sm marker:font-mono marker:text-muted-foreground">

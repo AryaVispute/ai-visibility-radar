@@ -9,7 +9,7 @@ import snapshot from "../../../content/index-audit/latest.json";
 import { dataSourceName } from "../../config";
 import { DATA_TAG } from "../../data/supabase";
 import { getPublicClient } from "../../supabase/public";
-import { AUDIT_COLUMNS, PAGE_COLUMNS, toMeta, toPage, type AuditRow, type PageRow } from "./store";
+import { PAGE_COLUMNS, toMeta, toPage, type AuditRow, type PageRow } from "./store";
 import type { AuditResult } from "./types";
 
 export interface LoadedAudit {
@@ -23,7 +23,7 @@ const SNAPSHOT = snapshot as unknown as AuditResult;
 
 async function fromSupabase(): Promise<AuditResult | "missing-table" | null> {
   const db = getPublicClient();
-  const { data, error } = await db.from("index_audits").select(AUDIT_COLUMNS).eq("status", "done").order("finished_at", { ascending: false }).limit(1);
+  const { data, error } = await db.from("index_audits").select("*").eq("status", "done").order("finished_at", { ascending: false }).limit(1);
   if (error) {
     if (error.code === "42P01" || error.code === "PGRST205") return "missing-table";
     throw new Error(`Couldn't load index audits from Supabase: ${error.message}`);

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import { Download } from "lucide-react";
+import { chipHref, FilterChip as Chip, FilterGroup } from "@/components/actions/filter-chip";
+import { RunLogDetails } from "@/components/actions/run-log";
 import { BrandBars } from "@/components/actions/mention-gaps/brand-bars";
 import { MentionGapsControls } from "@/components/actions/mention-gaps/controls";
 import { DraftList } from "@/components/actions/mention-gaps/draft-list";
@@ -16,7 +17,6 @@ import { buildGapReport, FETCH_STATUS_LABEL, filterOpportunities, type GapFilter
 import type { PageType } from "@/lib/actions/mention-gaps/types";
 import { formatDate, formatTime, pct } from "@/lib/format";
 import { BRANDS, OWN_BRAND, type Brand } from "@/lib/types";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Mention gaps" };
 
@@ -33,26 +33,8 @@ function first(v: string | string[] | undefined) {
   return Array.isArray(v) ? v[0] : v;
 }
 
-function chipHref(params: URLSearchParams, key: string, value: string | null) {
-  const next = new URLSearchParams(params);
-  if (value) next.set(key, value);
-  else next.delete(key);
-  const qs = next.toString();
-  return `/actions/mention-gaps${qs ? `?${qs}` : ""}#opportunities`;
-}
-
-function Chip({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
-  return (
-    <Link
-      href={href}
-      scroll={false}
-      aria-current={active ? "true" : undefined}
-      className={cn("rounded-full border px-3 py-1 text-xs transition-colors", active ? "border-foreground bg-foreground text-background" : "text-muted-foreground hover:bg-hover hover:text-foreground")}
-    >
-      {children}
-    </Link>
-  );
-}
+const BASE = "/actions/mention-gaps";
+const href = (params: URLSearchParams, key: string, value: string | null) => chipHref(BASE, params, key, value, "opportunities");
 
 export default async function MentionGapsPage({ searchParams }: PageProps<"/actions/mention-gaps">) {
   const sp = await searchParams;
@@ -117,13 +99,21 @@ export default async function MentionGapsPage({ searchParams }: PageProps<"/acti
       ) : (
         <>
           <section aria-label="Summary" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <StatCard label="Pages checked" value={report.readable} detail={<>Read from <span className="num">{report.fetched}</span> result pages; the rest were blocked or failed</>} />
+            <StatCard
+              label="Pages checked"
+              value={report.readable}
+              detail={<>Read from <span className="num">{report.fetched}</span> result pages; <span className="num">{report.withAeroLeads}</span> already mention AeroLeads</>}
+            />
             <StatCard
               label="Missing AeroLeads"
               value={report.withCompetitors ? pct(report.missing / report.withCompetitors, 0) : "–"}
               detail={<><span className="num">{report.missing}</span> of <span className="num">{report.withCompetitors}</span> pages that list competitors don’t mention AeroLeads</>}
             />
-            <StatCard label="Mention AeroLeads" value={report.withAeroLeads} detail={<>of <span className="num">{report.readable}</span> pages read</>} />
+            <StatCard
+              label="Independent publishers"
+              value={report.missingIndependent}
+              detail={<>of the <span className="num">{report.missing}</span> pages missing AeroLeads; <span className="num">{report.missingVendor}</span> are vendor blogs</>}
+            />
             <StatCard
               label="Top competitors present"
               value={topCompetitors[0]?.brand ?? "–"}
@@ -140,32 +130,29 @@ export default async function MentionGapsPage({ searchParams }: PageProps<"/acti
             <BrandBars counts={report.brandCounts} total={report.readable} />
           </Panel>
 
-          <Panel id="opportunities" title={`Top ${report.opportunities.length} opportunities`} description="Pages that list competitors but not AeroLeads, scored by competitors listed, Google position and page type. “Vendor blog” means another sales-tool company wrote the list and includes its own product; those score 20 points lower because they’re harder to get into.">
+          <Panel id="opportunities" title={`Top ${report.opportunities.length} opportunities`} description="Pages that list competitors but not AeroLeads. Independent publishers come first, then vendor blogs; each group is ordered by score (competitors listed, Google position, page type). A vendor blog is a site run by a sales or data tool company (a hand-checked list, a domain matching a tool the radar found, or an article listing the site’s own product); those rarely add a rival and score 20 points lower. “Independent” means not identified as a tool company: check the site before pitching.">
             <div className="mb-5 flex flex-wrap gap-x-6 gap-y-3">
-              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Page type">
-                <span className="text-xs text-muted-foreground">Type</span>
-                <Chip href={chipHref(params, "type", null)} active={!filter.type}>All</Chip>
+              <FilterGroup label="Type">
+                <Chip href={href(params, "type", null)} active={!filter.type}>All</Chip>
                 {TYPES.filter((t) => report.opportunities.some((o) => o.pageType === t)).map((t) => (
-                  <Chip key={t} href={chipHref(params, "type", t)} active={filter.type === t}>
+                  <Chip key={t} href={href(params, "type", t)} active={filter.type === t}>
                     {t}
                   </Chip>
                 ))}
-              </div>
-              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Site">
-                <span className="text-xs text-muted-foreground">Site</span>
-                <Chip href={chipHref(params, "site", null)} active={!filter.site}>All</Chip>
-                <Chip href={chipHref(params, "site", "independent")} active={filter.site === "independent"}>Independent</Chip>
-                <Chip href={chipHref(params, "site", "vendor")} active={filter.site === "vendor"}>Vendor blog</Chip>
-              </div>
-              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Lists competitor">
-                <span className="text-xs text-muted-foreground">Lists</span>
-                <Chip href={chipHref(params, "competitor", null)} active={!filter.competitor}>Any</Chip>
+              </FilterGroup>
+              <FilterGroup label="Site">
+                <Chip href={href(params, "site", null)} active={!filter.site}>All</Chip>
+                <Chip href={href(params, "site", "independent")} active={filter.site === "independent"}>Independent</Chip>
+                <Chip href={href(params, "site", "vendor")} active={filter.site === "vendor"}>Vendor blog</Chip>
+              </FilterGroup>
+              <FilterGroup label="Lists">
+                <Chip href={href(params, "competitor", null)} active={!filter.competitor}>Any</Chip>
                 {BRANDS.filter((b) => b !== OWN_BRAND && report.opportunities.some((o) => o.competitors.includes(b))).map((b) => (
-                  <Chip key={b} href={chipHref(params, "competitor", b)} active={filter.competitor === b}>
+                  <Chip key={b} href={href(params, "competitor", b)} active={filter.competitor === b}>
                     {b}
                   </Chip>
                 ))}
-              </div>
+              </FilterGroup>
             </div>
             <OpportunityTable pages={shown} privates={priv?.privates ?? null} />
             {!admin ? <p className="mt-4 text-xs text-muted-foreground">Authors, contact links and pitch drafts are visible to admins only.</p> : null}
@@ -202,6 +189,12 @@ export default async function MentionGapsPage({ searchParams }: PageProps<"/acti
               </ul>
             </details>
           </Panel>
+
+          {admin ? (
+            <Panel id="run-log" title="Run log" description="Admin only. What the run did, step by step, including pages that failed and why.">
+              <RunLogDetails lines={meta.log} />
+            </Panel>
+          ) : null}
 
           <Panel id="keywords" title="Searches" description="Google, US results, top 10 each. Gap questions come from the radar’s latest run: questions where AI answers recommended competitors and not AeroLeads.">
             <ul className="grid gap-x-8 gap-y-1 text-sm md:grid-cols-2">

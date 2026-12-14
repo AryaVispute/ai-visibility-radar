@@ -12,7 +12,7 @@ import snapshot from "../../../content/mention-gaps/latest.json";
 import { dataSourceName } from "../../config";
 import { DATA_TAG } from "../../data/supabase";
 import { getPublicClient } from "../../supabase/public";
-import { loadPrivates, PAGE_COLUMNS, RUN_COLUMNS, toMeta, toPage, type PageRow, type RunRow } from "./store";
+import { loadPrivates, toMeta, toPage, type PageRow, type RunRow } from "./store";
 import type { GapPrivate, GapResult } from "./types";
 
 export const PRIVATE_FILE = path.join(process.cwd(), ".private/mention-gaps-latest.json");
@@ -24,20 +24,21 @@ export interface LoadedGaps {
   note: string | null;
 }
 
+// select("*") so pages keep loading on tables from before migration 0008 (no log or vendor_reason yet).
 export async function getMentionGaps(): Promise<LoadedGaps> {
   "use cache";
   cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
   cacheTag(DATA_TAG);
   if (dataSourceName() !== "supabase") return { result: SNAPSHOT, from: "snapshot", note: null };
   const pub = getPublicClient();
-  const { data, error } = await pub.from("mention_gap_runs").select(RUN_COLUMNS).eq("status", "done").order("finished_at", { ascending: false }).limit(1);
+  const { data, error } = await pub.from("mention_gap_runs").select("*").eq("status", "done").order("finished_at", { ascending: false }).limit(1);
   if (error) {
     if (error.code === "42P01" || error.code === "PGRST205") return { result: SNAPSHOT, from: "snapshot", note: "Migration 0007 hasn't been run yet, so this is the committed snapshot." };
     throw new Error(`Couldn't load mention gap runs: ${error.message}`);
   }
   const row = data?.[0] as RunRow | undefined;
   if (!row) return { result: SNAPSHOT, from: "snapshot", note: "No run is stored in Supabase yet, so this is the committed snapshot." };
-  const { data: pages, error: e } = await pub.from("mention_gap_pages").select(PAGE_COLUMNS).eq("run_id", row.id).order("best_position").limit(1000);
+  const { data: pages, error: e } = await pub.from("mention_gap_pages").select("*").eq("run_id", row.id).order("best_position").limit(1000);
   if (e) throw new Error(`Couldn't load mention gap pages: ${e.message}`);
   return { result: { meta: toMeta(row), pages: ((pages ?? []) as PageRow[]).map(toPage) }, from: "supabase", note: null };
 }

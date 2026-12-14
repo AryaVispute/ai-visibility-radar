@@ -4,6 +4,7 @@
  */
 import "server-only";
 import { getServerClient } from "../../supabase/server";
+import { appendLog, isMissingColumn, logLine } from "../run-log";
 import type { Brand } from "../../types";
 import {
   candidatesFrom,
@@ -13,6 +14,7 @@ import {
   loadFacts,
   loadKeywords,
   loadPitchModels,
+  loadToolKeys,
   newMeta,
   rankPages,
   RobotsCache,
@@ -21,8 +23,8 @@ import {
 import type { GapPage, GapPrivate, GapResult, GapRunMeta } from "./types";
 
 export class GapTablesMissingError extends Error {
-  constructor() {
-    super("The Mention Gap Finder tables don't exist yet. Run supabase/migrations/0007_mention_gaps.sql in the Supabase SQL Editor.");
+  constructor(migration = "0007_mention_gaps.sql") {
+    super(`The Mention Gap Finder tables are missing or out of date. Run supabase/migrations/${migration} in the Supabase SQL Editor.`);
   }
 }
 export class GapBusyError extends Error {
@@ -37,6 +39,7 @@ const nowIso = () => new Date().toISOString();
 
 export function fail(what: string, error: { message: string; code?: string }): never {
   if (error.code === "42P01" || error.code === "PGRST205") throw new GapTablesMissingError();
+  if (isMissingColumn(error)) throw new GapTablesMissingError("0008_community_radar.sql");
   throw new Error(`Couldn't ${what}: ${error.message}${error.code ? ` (${error.code})` : ""}`);
 }
 
@@ -46,7 +49,7 @@ export function fail(what: string, error: { message: string; code?: string }): n
 
 export const RUN_COLUMNS = "id, status, source, search_provider, keywords, queries_used, results_seen, excluded, facts, user_agent, error, started_at, finished_at";
 export const PAGE_COLUMNS =
-  "url, host, search_title, keywords, best_position, fetch_status, http_status, final_url, title, page_type, word_count, competitors, aeroleads_present, vendor_blog, score, rank, error";
+  "url, host, search_title, keywords, best_position, fetch_status, http_status, final_url, title, page_type, word_count, competitors, aeroleads_present, vendor_blog, vendor_reason, score, rank, error";
 export const CONTACT_COLUMNS = "url, author, author_source, contact_url, write_for_us_url, pitch_subject, pitch_body, pitch_fact_ids, pitch_model, pitch_status, pitch_note";
 
 export interface RunRow {
@@ -61,6 +64,8 @@ export interface RunRow {
   facts: GapRunMeta["facts"];
   user_agent: string;
   error: string | null;
+  /** Missing on tables from before migration 0008. */
+  log?: string[] | null;
   started_at: string;
   finished_at: string | null;
 }
@@ -77,6 +82,7 @@ export const toMeta = (r: RunRow): GapRunMeta => ({
   facts: r.facts,
   userAgent: r.user_agent,
   error: r.error,
+  log: r.log ?? [],
   startedAt: r.started_at,
   finishedAt: r.finished_at,
 });
@@ -93,6 +99,7 @@ const fromMeta = (m: GapRunMeta) => ({
   facts: m.facts,
   user_agent: m.userAgent,
   error: m.error,
+  log: appendLog([], m.log ?? []),
   started_at: m.startedAt,
   finished_at: m.finishedAt,
 });
@@ -112,6 +119,8 @@ export interface PageRow {
   competitors: string[];
   aeroleads_present: boolean;
   vendor_blog: boolean;
+  /** Missing on tables from before migration 0008. */
+  vendor_reason?: GapPage["vendorReason"];
   score: number | null;
   rank: number | null;
   error: string | null;
@@ -132,6 +141,7 @@ export const toPage = (r: PageRow): GapPage => ({
   competitors: r.competitors as Brand[],
   aeroleadsPresent: r.aeroleads_present,
   vendorBlog: r.vendor_blog,
+  vendorReason: r.vendor_reason ?? (r.vendor_blog ? "lists own product" : null),
   score: r.score,
   rank: r.rank,
   error: r.error,
@@ -153,6 +163,7 @@ const fromPage = (runId: string, p: GapPage) => ({
   competitors: p.competitors,
   aeroleads_present: p.aeroleadsPresent,
   vendor_blog: p.vendorBlog,
+  vendor_reason: p.vendorReason,
   score: p.score,
   rank: p.rank,
   error: p.error,
@@ -205,9 +216,22 @@ const fromPrivate = (runId: string, p: GapPrivate) => ({
 /* Writes                                                               */
 /* ------------------------------------------------------------------ */
 
+/** The tables exist and have migration 0008's columns (run log, vendor reason). */
 export async function assertTables() {
-  const { error } = await db().from("mention_gap_runs").select("id").limit(1);
-  if (error) fail("read mention_gap_runs", error);
+  const runs = await db().from("mention_gap_runs").select("id, log").limit(1);
+  if (runs.error) fail("read mention_gap_runs", runs.error);
+  const pages = await db().from("mention_gap_pages").select("id, vendor_reason").limit(1);
+  if (pages.error) fail("read mention_gap_pages", pages.error);
+}
+
+/** Adds lines to a stored run's log. */
+export async function appendRunLog(runId: string, lines: string[]) {
+  if (!lines.length) return;
+  const { data, error } = await db().from("mention_gap_runs").select("log").eq("id", runId).maybeSingle();
+  if (error) fail("read the run log", error);
+  const next = appendLog((data as { log?: string[] } | null)?.log, lines.map((l) => logLine(l)));
+  const up = await db().from("mention_gap_runs").update({ log: next }).eq("id", runId);
+  if (up.error) fail("save the run log", up.error);
 }
 
 async function insertAll(table: string, rows: object[]) {
@@ -250,11 +274,16 @@ export async function unfinishedRunId(): Promise<string | null> {
 /** Searches (at most 20 Serper queries) and stores the candidate pages. */
 export async function startRun(): Promise<string> {
   await assertTables();
-  const keywords = await loadKeywords();
+  const log: string[] = [];
+  const keywords = await loadKeywords((m) => log.push(m));
   const meta = newMeta("admin", keywords);
-  const hits = await runSearches(keywords);
+  const hits = await runSearches(keywords, (m) => log.push(m));
   const { pages, excluded } = candidatesFrom(hits);
-  await saveRun({ meta: { ...meta, queriesUsed: keywords.length, resultsSeen: hits.length, excluded }, pages }, pages.map((p) => emptyPrivate(p.url)));
+  log.push(`${hits.length} results → ${pages.length} pages to fetch, ${excluded.length} excluded`);
+  await saveRun(
+    { meta: { ...meta, queriesUsed: keywords.length, resultsSeen: hits.length, excluded, log: log.map((l) => logLine(l)) }, pages },
+    pages.map((p) => emptyPrivate(p.url)),
+  );
   const reopen = await db().from("mention_gap_runs").update({ status: "fetching", finished_at: null }).eq("id", meta.id);
   if (reopen.error) fail("start the run", reopen.error);
   return meta.id;
@@ -301,11 +330,13 @@ export async function processRun(runId: string, deadlineMs: number): Promise<Gap
     throw new GapBusyError();
   }
   const meta = toMeta(leased[0] as RunRow);
+  const log: string[] = [];
   try {
     const robots = new RobotsCache();
+    const toolKeys = await loadToolKeys((m) => log.push(m));
     if (meta.status === "fetching") {
       if (meta.facts.length === 0) {
-        meta.facts = await loadFacts(robots);
+        meta.facts = await loadFacts(robots, (m) => log.push(m));
         const f = await db().from("mention_gap_runs").update({ facts: meta.facts }).eq("id", runId);
         if (f.error) fail("save facts", f.error);
       }
@@ -313,7 +344,8 @@ export async function processRun(runId: string, deadlineMs: number): Promise<Gap
       if (pe) fail("load pending pages", pe);
       for (const row of (pending ?? []) as PageRow[]) {
         if (Date.now() > deadline) break;
-        const { page, priv } = await checkCandidate(toPage(row), robots);
+        const { page, priv } = await checkCandidate(toPage(row), robots, toolKeys);
+        log.push(`${page.fetchStatus} ${page.url}${page.error ? ` (${page.error})` : ""}`);
         const up = await db().from("mention_gap_pages").update(fromPage(runId, page)).eq("run_id", runId).eq("url", page.url);
         if (up.error) fail("save a page", up.error);
         const cp = await db().from("mention_gap_contacts").update(fromPrivate(runId, priv)).eq("run_id", runId).eq("url", page.url);
@@ -347,13 +379,19 @@ export async function processRun(runId: string, deadlineMs: number): Promise<Gap
       const out = await draftPitch(toPage(row), priv, meta.facts, classifiers, deadline);
       if (out === "deferred") return progress(runId, "pitching");
       const final = out === "exhausted" ? { ...priv, pitchStatus: "skipped" as const, pitchNote: "Free model limits used up for today." } : out;
+      log.push(`pitch #${row.rank} ${row.host}: ${final.pitchStatus}${final.pitchNote ? ` (${final.pitchNote})` : ""}`);
       const u = await db().from("mention_gap_contacts").update(fromPrivate(runId, final)).eq("run_id", runId).eq("url", row.url);
       if (u.error) fail("save a pitch", u.error);
     }
     const d = await db().from("mention_gap_runs").update({ status: "done", finished_at: nowIso() }).eq("id", runId);
     if (d.error) fail("finish the run", d.error);
+    log.push("Run finished.");
     return progress(runId, "done");
+  } catch (err) {
+    log.push(`Chunk failed: ${err instanceof Error ? err.message : String(err)}`);
+    throw err;
   } finally {
+    await appendRunLog(runId, log).catch((e) => console.error("Couldn't save the run log:", e));
     await db().from("mention_gap_runs").update({ lease_until: null }).eq("id", runId);
   }
 }

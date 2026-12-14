@@ -18,6 +18,8 @@ import { isBotChallenge, MENTION_GAPS_USER_AGENT, politeGet } from "../index-aud
 import { isAllowed, parseRobots, type Robots } from "../index-audit/robots";
 import { extractAeroFacts, FACT_PAGES, MAX_FACTS } from "./facts";
 import { buildKeywords } from "./keywords";
+import { RunLog } from "../run-log";
+import { vendorByDomain, toolNameKeys } from "../vendors";
 import { excludeReason, pageType, readArticle, scoreOpportunity, TOP_N } from "./page";
 import { PITCH_MAX_TOKENS, pitchPrompt, pitchSchema, verifyPitch } from "./pitch";
 import { searchUs } from "./serper";
@@ -91,6 +93,7 @@ export function candidatesFrom(hits: SearchHit[]): { pages: GapPage[]; excluded:
       competitors: [],
       aeroleadsPresent: false,
       vendorBlog: false,
+      vendorReason: null,
       score: null,
       rank: null,
       error: null,
@@ -190,7 +193,7 @@ export function emptyPrivate(url: string): GapPrivate {
 }
 
 /** Fetches one candidate and reads it. Returns the updated public page and its private details. */
-export async function checkCandidate(page: GapPage, robots: RobotsCache): Promise<{ page: GapPage; priv: GapPrivate }> {
+export async function checkCandidate(page: GapPage, robots: RobotsCache, toolKeys: Set<string> = toolNameKeys([])): Promise<{ page: GapPage; priv: GapPrivate }> {
   const f = await fetchHtml(page.url, robots);
   const priv = emptyPrivate(page.url);
   if (f.kind !== "ok") return { page: { ...page, fetchStatus: f.kind, httpStatus: f.status, finalUrl: f.finalUrl, error: f.message }, priv };
@@ -207,19 +210,42 @@ export async function checkCandidate(page: GapPage, robots: RobotsCache): Promis
       wordCount: a.wordCount,
       competitors: a.competitors,
       aeroleadsPresent: a.aeroleadsPresent,
-      vendorBlog: a.vendorBlog,
+      ...tagVendor({ host: page.host, ownProduct: a.vendorBlog }, toolKeys),
       error: null,
     },
     priv: { ...priv, author: a.author, authorSource: a.authorSource, contactUrl: a.contactUrl, writeForUsUrl: a.writeForUsUrl },
   };
 }
 
-/** Scores every page and ranks the top opportunities 1..20. Pure. */
+/** Vendor flag from the domain first, then the page heuristic (the article lists the site's own product). */
+export function tagVendor(p: { host: string; ownProduct: boolean }, toolKeys: Set<string>): Pick<GapPage, "vendorBlog" | "vendorReason"> {
+  const reason = vendorByDomain(p.host, toolKeys) ?? (p.ownProduct ? "lists own product" : null);
+  return { vendorBlog: reason !== null, vendorReason: reason };
+}
+
+/** Tracked brands plus tools the radar's AI answers named (discovered_brands), when Supabase is available. */
+export async function loadToolKeys(log: (m: string) => void = () => {}): Promise<Set<string>> {
+  if (dataSourceName() !== "supabase") return toolNameKeys([]);
+  const { data, error } = await getServerClient().from("discovered_brands").select("name").limit(2000);
+  if (error) {
+    log(`Discovered tools unavailable (${error.message}); using tracked brands and the vendor list only.`);
+    return toolNameKeys([]);
+  }
+  const names = ((data ?? []) as { name: string }[]).map((d) => d.name);
+  log(`Tool names for vendor tagging: ${names.length} discovered + tracked brands`);
+  return toolNameKeys(names);
+}
+
+/**
+ * Scores every page and ranks the top opportunities 1..20: independent
+ * publishers first (review sites, media, blogs, directories), then vendor
+ * blogs, each by score. Pure.
+ */
 export function rankPages(pages: GapPage[]): GapPage[] {
   const scored = pages.map((p) => ({ ...p, score: p.fetchStatus === "ok" ? scoreOpportunity(p) : null, rank: null as number | null }));
   const top = scored
     .filter((p) => p.score !== null)
-    .sort((a, b) => b.score! - a.score! || a.bestPosition - b.bestPosition || a.url.localeCompare(b.url))
+    .sort((a, b) => Number(a.vendorBlog) - Number(b.vendorBlog) || b.score! - a.score! || a.bestPosition - b.bestPosition || a.url.localeCompare(b.url))
     .slice(0, TOP_N);
   top.forEach((p, i) => (p.rank = i + 1));
   return scored;
@@ -292,7 +318,9 @@ export function newMeta(source: GapRunMeta["source"], keywords: Keyword[]): GapR
   };
 }
 
-export async function runInMemory(log: (m: string) => void = () => {}) {
+export async function runInMemory(print: (m: string) => void = () => {}) {
+  const runLog = new RunLog(print);
+  const log = runLog.add;
   const keywords = await loadKeywords(log);
   const meta = newMeta("cli", keywords);
   log(`Keywords (${keywords.length}): ${keywords.map((k) => k.text).join(" | ")}`);
@@ -302,11 +330,12 @@ export async function runInMemory(log: (m: string) => void = () => {}) {
   log(`${hits.length} results → ${candidates.length} pages to fetch, ${excluded.length} excluded`);
 
   const robots = new RobotsCache();
+  const toolKeys = await loadToolKeys(log);
   meta.facts = await loadFacts(robots, log);
   const pages: GapPage[] = [];
   const privs = new Map<string, GapPrivate>();
   for (const [i, c] of candidates.entries()) {
-    const { page, priv } = await checkCandidate(c, robots);
+    const { page, priv } = await checkCandidate(c, robots, toolKeys);
     pages.push(page);
     privs.set(page.url, priv);
     log(`[${String(i + 1).padStart(3)}/${candidates.length}] ${page.fetchStatus.padEnd(14)} ${page.url.slice(0, 90)}${page.fetchStatus === "ok" ? `  ${page.competitors.length} competitors${page.aeroleadsPresent ? ", AeroLeads present" : ""}` : ""}`);
@@ -320,6 +349,7 @@ export async function runInMemory(log: (m: string) => void = () => {}) {
     const out = await draftPitch(page, privs.get(page.url)!, meta.facts, classifiers, deadline);
     if (out === "deferred" || out === "exhausted") {
       privs.set(page.url, { ...privs.get(page.url)!, pitchStatus: "skipped", pitchNote: out === "exhausted" ? "Free model limits used up for today." : "Ran out of time." });
+      log(`  pitch #${page.rank} ${page.host}: skipped (${out === "exhausted" ? "free model limits used up" : "out of time"})`);
       continue;
     }
     privs.set(page.url, out);
@@ -327,5 +357,7 @@ export async function runInMemory(log: (m: string) => void = () => {}) {
   }
   meta.status = "done";
   meta.finishedAt = nowIso();
+  log("Run finished.");
+  meta.log = runLog.stored();
   return { result: { meta, pages: ranked }, privates: [...privs.values()] };
 }

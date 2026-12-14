@@ -21,7 +21,7 @@ rule, classifies them with a free model and verifies the result; insights
 - The runner refuses any model with `is_free = false`, and stops a run with
   "Paid usage detected" if an OpenRouter response reports a cost above zero.
 - No paid web search, no paid fallbacks, no "just this once". The only search API is
-  Serper's free signup credits (Radar Actions), capped at 20 searches per run.
+  Serper's free signup credits (Radar Actions), capped at 20 searches per run (15 for Community Radar).
 - Before adding a model, confirm it is free and set `daily_limit` under the
   provider's free limit with a safety margin.
 
@@ -44,7 +44,7 @@ app/                     routes only; thin pages that call lib/data.ts
   page.tsx               landing (ChapterRail, FitTitle, PinnedSteps)
   report/                public read-only report (ChapterRail, RunningHead <1024px)
   dashboard/             sidebar layout: overview, prompts, runs, runs/[id], insights
-  actions/               Radar Actions (same sidebar): index-health, mention-gaps (each + export CSV route)
+  actions/               Radar Actions (same sidebar): index-health, mention-gaps, community (each + export CSV route)
 components/
   ui/                    shadcn primitives (generated; edit sparingly)
   *.tsx (root)           Aceternal components (notification-stack patched to monochrome)
@@ -83,6 +83,10 @@ scripts/index-audit.ts   npm run actions:index-audit
 lib/actions/mention-gaps/ module 2: keywords, serper, page (brands/author/type/score), facts, pitch, run, store, read, report
 content/mention-gaps/    latest.json: public snapshot (no authors, contacts or drafts)
 scripts/mention-gaps.ts  npm run actions:mention-gaps
+lib/actions/community/   module 3: threads (queries, parsing, intent, score), reply, run, store, read, report
+content/community/       latest.json: public snapshot (no drafts)
+scripts/community.ts     npm run actions:community
+lib/actions/vendors.ts   vendor-domain tagging; lib/actions/run-log.ts run logs
 scripts/seed.ts          npm run db:seed (idempotent; sets "active" only on first insert)
 scripts/run.ts           npm run radar:run (CLI runner)
 scripts/analyze.ts       npm run radar:analyze (analysis + insights)
@@ -168,6 +172,10 @@ PROMPTS.md logging. Routes live under `/actions/*` (same sidebar as the dashboar
 "Radar actions" group); code under `lib/actions/<module>/`, components in `components/actions/`.
 
 Rules for every module:
+- Production basics: typed errors with plain messages (missing tables/migration, busy lease, Serper key/limit),
+  timeouts (20 s), a run log per run (`lib/actions/run-log.ts`, `log` jsonb from migration 0008, admin-only panel),
+  Zod-validated admin routes, unknown CLI flags rejected, `app/actions/error.tsx`. Reads use `select("*")` so
+  pages keep working on tables from before the latest migration.
 - Real data only. Never invent numbers, emails, authors or page content.
 - Nothing is posted or sent automatically: tools produce lists and drafts for a human to approve.
 - Respect robots.txt, at most 1 request per second per domain (`lib/actions/index-audit/fetcher.ts`
@@ -206,11 +214,21 @@ Modules:
    on, no policy, admin only via service role). Public snapshot `content/mention-gaps/latest.json`;
    admin data also in git-ignored `.private/mention-gaps-latest.json` until uploaded
    (`npm run actions:mention-gaps -- --upload`). Admin "Run" button: `POST /api/actions/mention-gaps`.
-3. **Community Radar** (planned) `/actions/community`. Reddit (official API, free tier) and
-   public Quora pages, US-heavy subreddits (r/sales, r/coldemail, r/startups, r/smallbusiness,
-   r/Entrepreneur, r/b2bmarketing): threads asking how to find emails/phones or for Apollo /
-   Hunter / ZoomInfo alternatives. Score by recency and intent; draft a helpful, disclosed
-   reply for a human to post. No auto-posting, no votes, no alt accounts.
+   Vendor tagging (`lib/actions/vendors.ts`): hand-checked vendor domains, domains matching a tracked or
+   discovered brand (minus publishers like G2/Capterra), or the page heuristic; independent sites rank first
+   (`-- --rerank` re-tags a stored run without new searches).
+3. **Community Radar** `/actions/community` (built). Serper only (≤15 searches: 8 `site:reddit.com` + 4
+   `site:quora.com`, US, Google's "past 6 months" filter). Reddit and Quora pages are NEVER fetched: only the
+   result's title, snippet, URL, date and comment count. With a time filter Google returns many links as
+   `google.com/goto?` redirects; robots.txt disallows `/goto?`, so the tool never follows them (a person can
+   click them) and the community is shown only when the direct URL gives it. Per thread: platform, community,
+   competitors (rules), intent (recommendation / comparison / complaint / other, rules), score = recency +
+   intent + competitors + AeroLeads not named + position; "other" is never ranked. Top 20 get a reply drafted by a
+   free model from AeroLeads facts reused from the latest Mention Gap run; `verifyReply` requires the exact line
+   "Disclosure: I work at AeroLeads." and rejects stray numbers/prices/links/emails/vote requests. UTM
+   `utm_source=reddit|quora&utm_content=<community>`. Migration 0008: `community_runs`, `community_threads`
+   (public read), `community_drafts` (admin only). Snapshot `content/community/latest.json`; drafts in
+   `.private/community-latest.json` until `npm run actions:community -- --upload`.
 4. **Growth Plan** (planned) `/actions/plan`. The founder's task list summarized, each task
    marked keep / skip / later with the reason, the prototype results from modules 1–3, and an
    agent execution plan per task (inputs, steps, human approval point, cadence, cost $0).
@@ -254,7 +272,8 @@ Modules:
 - `npm run actions:index-audit` — Index Health Audit of aeroleads.com (`--sample N` ≤ 300, `--no-db`);
   saves to Supabase when migration 0006 is run, always writes content/index-audit/latest.json
 - `npm run actions:mention-gaps` — Mention Gap Finder (≤20 Serper searches, ~100 pages, 20 drafts);
-  `-- --upload` stores the last local run in Supabase after migration 0007
+  `-- --upload` stores the last local run in Supabase; `-- --rerank` re-tags vendors and re-ranks it
+- `npm run actions:community` — Community Radar (≤15 Serper searches, 20 reply drafts); `-- --upload`
 - `/admin` — sign in with ADMIN_SECRET to edit prompts
 
 Never print values from `.env.local`; refer to variables by name only.

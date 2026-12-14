@@ -1,0 +1,2009 @@
+{
+ "meta": {
+  "id": "20fe82fd-0bed-4620-81d5-4e2ce52f77a3",
+  "status": "done",
+  "source": "cli",
+  "startedAt": "2026-12-14T16:56:56.100Z",
+  "finishedAt": "2026-12-14T17:17:51.883Z",
+  "searchProvider": "serper",
+  "recency": "past 6 months",
+  "queries": [
+   {
+    "text": "best email finder",
+    "platform": "reddit"
+   },
+   {
+    "text": "Apollo alternative",
+    "platform": "reddit"
+   },
+   {
+    "text": "Lusha alternative",
+    "platform": "reddit"
+   },
+   {
+    "text": "ZoomInfo alternative",
+    "platform": "reddit"
+   },
+   {
+    "text": "find work emails",
+    "platform": "reddit"
+   },
+   {
+    "text": "lead gen tool for small team",
+    "platform": "reddit"
+   },
+   {
+    "text": "recruiter contact info tool",
+    "platform": "reddit"
+   },
+   {
+    "text": "find phone numbers of prospects",
+    "platform": "reddit"
+   },
+   {
+    "text": "best email finder tool",
+    "platform": "quora"
+   },
+   {
+    "text": "Apollo alternative",
+    "platform": "quora"
+   },
+   {
+    "text": "how to find someone's work email",
+    "platform": "quora"
+   },
+   {
+    "text": "best B2B contact database",
+    "platform": "quora"
+   }
+  ],
+  "queriesUsed": 12,
+  "resultsSeen": 120,
+  "excluded": [
+   {
+    "url": "https://www.reddit.com/r/SaasSelection/comments/1wsg9a1/free_alternative_to_apollo",
+    "reason": "off-topic: \"Free alternative to Apollo?\""
+   },
+   {
+    "url": "https://www.google.com/goto?url=CAESogEBxCJF15di-VPDimSpH84rfwgs0Jkx5Jno_EGB7y_rYOifUdatZ7pA4UBb-b4faxKzNp4ULcCHx0LOaaealaBfJfH1TNePqLS2biniMYUnBV3aYrEW_3aRB_FRsfjh2_Vstl08352K1z-MFq2BZPhH8lEhIKXWNyLBfsKZdgEXeBCW2Jfq0htjwblkPkd3DmFMeMudwQpe93iPtGXI9a1e06A&gsessionid=DnWbMhg53A76byVvabLVwRlT8AEPD5Ob-AxSIS-lv-AI6q9_H95s_A",
+    "reason": "off-topic: \"ZoomInfo alternatives for small startups? Way too ...\""
+   },
+   {
+    "url": "https://www.quora.com/What-makes-hypergolic-propellants-ideal-for-space-missions-like-Apollo-11-and-how-do-they-differ-from-other-types-of-rocket-fuels",
+    "reason": "off-topic: \"What makes hypergolic propellants ideal for space ...\""
+   },
+   {
+    "url": "https://www.quora.com/What-is-the-best-online-tool-you-ever-used",
+    "reason": "off-topic: \"What is the best online tool you ever used?\""
+   },
+   {
+    "url": "https://www.quora.com/Why-do-some-people-think-the-Apollo-program-was-rushed-and-potentially-dangerous-and-what-could-have-been-the-consequences-of-a-more-realistic-timeline",
+    "reason": "off-topic: \"Why do some people think the Apollo program was rushed ...\""
+   },
+   {
+    "url": "https://www.quora.com/What-made-Jim-Lovells-leadership-during-Apollo-13-so-remarkable",
+    "reason": "off-topic: \"What made Jim Lovell's leadership during Apollo 13 so ...\""
+   },
+   {
+    "url": "https://www.google.com/goto?url=CAES5wEBxCJF17CQzypSkqJz7B3stR80jR8q0GaJ5cuxK4ozBkQZlhpJx9mMh9tvf8mlURLSXfb_HuIcQsoWTToiz2y8qocU2k8OXFVOc4UtMDPxBObt9cnzCnc4shK60VxpN1PP_8vy99uq_t0ZNL1XBdbe6mJlx_L_Kga26UlxklLHroXvjLhsjRRuBQVX5gWlqFE8gnof5UZqVMtf4q4-nAsWRMPp6OOXF6TZ3eKwo8UVZyI23163ib6aIfffHxl7lsQmlGxCgFLRvf6qBwVC4NLoB74yCvMKl9QBQoLIT4dv4ObaHWy3bdU&gsessionid=I8LMW3nahwUojLQItUsCvRv7OM5jmxvxeS-Rr-TjK-7KKKm88Rcljg",
+    "reason": "off-topic: \"Are there any other movies similar to Apollo 13 where the ..\""
+   },
+   {
+    "url": "https://www.google.com/goto?url=CAESlwEBxCJF1_CeEwm6KuIlhwETdJadt6jnpfuT7V77UxSOcqoqTooJOOz2B6Xyc2bMCo3K_fpO670JLyDd6hlsN_Bx6_f0vna6IVFfCQNFkdrTq3ul34o4OSpNzy5M50BOjDBQekpwZaol6WXwJZbwJaMzilhMqMon2GSTNwsZas4TFeQg81drgsxe8dZb3tlk-thunmBPOSsW&gsessionid=wxsG6NfS3VDdC3GLp2xsu9rx9HHN3ubtEytRgR4SzpCZCRwmLapcgA",
+    "reason": "off-topic: \"Any cheaper alternatives to apollo?\""
+   },
+   {
+    "url": "https://www.google.com/goto?url=CAESvgEBxCJF14ZaJBfsvZt8E4QVUIYU5AvsOzYidaoOqD1h8fqeu9EbCz0VcEyh6t99r2_sXpb4wTybLt0fOdsCsw-wuziB3nVMO7mCMZ0j6dmGraF-ZbDIetRn-7RwiCENQRhMC5Ne-KjTLmbQHYqmv_gnfa2k9OnMPJ3oRg57dwyAL2DeOLCC2Yg_BvQIwSSH-z0Rj97Fv6f7hCnSdXMR1WUSaPhD2jNpfcUpEZw1ctyxMHhQu9RqkjhAmoFOBkfF&gsessionid=I8LMW3nahwUojLQItUsCvRv7OM5jmxvxeS-Rr-TjK-7KKKm88Rcljg",
+    "reason": "off-topic: \"Why didn't the Apollo missions change the title 'Lunar ...\""
+   },
+   {
+    "url": "https://www.google.com/goto?url=CAESrAEBxCJF1xXUB83Ia3gU2HGXbyyScfADaetEr-GWGzvPLZItJoL8hUvwx0zsLU1V4pKcziXR2RLsQjpx4q-9OfEhF_Kx35wEhi8rauICCy6c9Ty_V4qWBgtGaEBkUQeLwkiR07QHym3pBMz4RrZcgiIPVaIdPiUidSgFdPvjRkK8k9DGSygh6FCPDzN_euIqlnklF1W91dajJ2uE_0mCL_4ZISg3rWAhSxnkHhRM&gsessionid=I8LMW3nahwUojLQItUsCvRv7OM5jmxvxeS-Rr-TjK-7KKKm88Rcljg",
+    "reason": "off-topic: \"Why are the Apollo astronauts' footprints still visible on .\""
+   },
+   {
+    "url": "https://www.google.com/goto?url=CAESuAEBxCJF19JoxAFQwAtA5KnBFB_8jd7nc-s_qupBZGdTNmyP5WsDJVsGDMtPH7xtcAA4Veny4SX3XMtnAz81Z_208ME5cv5NuDxEXWMA4CXG-xNbmNczHB0VrtxfE9dkTWHN_tTSzc_FU5YvptcpZWL-iIwJgGJNvkY3za2QoSj6tYHFtCmw-qKC9435vTXWiqCU6fECOZCN6qseE5ywZuzn2Mk7zQgu4j444RA7wnQdAAOALX6gDaJe&gsessionid=I8LMW3nahwUojLQItUsCvRv7OM5jmxvxeS-Rr-TjK-7KKKm88Rcljg",
+    "reason": "off-topic: \"At what point during an Apollo launch is the launch escape .\""
+   },
+   {
+    "url": "https://www.google.com/goto?url=CAESmwEBxCJF1zjAWMPUQGGlvTlVVSwdk-jfZJuMeDKKgZUoVADIuzMCzsrD_zpn8CUCXY28nzozj3JOC4n31H0-74N-Bpmd9hWTZdEif5_neuqPRlZZkwX3acBhctx6OQstNQFhR-VuREXYCn_f6tgjpHRrH2xq7Kl93RNZo5ttn7xoT8SwU76bvSIBozdhUIlrCx26-v8wbHxTpsFTOw&gsessionid=wxsG6NfS3VDdC3GLp2xsu9rx9HHN3ubtEytRgR4SzpCZCRwmLapcgA",
+    "reason": "off-topic: \"Lemlist Vs Apollo Vs Instantly/Smartlead\""
+   },
+   {
+    "url": "https://www.google.com/goto?url=CAES0QEBxCJF1590UNX7SBErCFC-set-y370UWFlvFbjNqE5Uuu5m7VG2UdQbaRlbgMFv9Eh0QQOfXuxQPMffivhJVn8j8n_WGrNTE-xTnJHclUXAIL6VCuzTS33PblIRAXuf4iu5AcVI2FlWzCucJBrPwqUqgCgTp57-b3CzufK5HCafQfU-i3y1NLA_2yE1ExyM7ijoxRF_59DI2p_bEV5cJ5dZGYUboHZDVIgzM_Qi89CCrMmlj6taGvd9moXiOtm6muIIfhyMvTgDR0Ui7Zu9DtH_w&gsessionid=I8LMW3nahwUojLQItUsCvRv7OM5jmxvxeS-Rr-TjK-7KKKm88Rcljg",
+    "reason": "off-topic: \"Why couldn't Apollo 20 stay on the moon longer than ...\""
+   },
+   {
+    "url": "https://www.google.com/goto?url=CAESeQHEIkXXn6XirT5LYxwzI31IfP1idQZpfMjakU95AyjVl-saAnkdDsovcilBbyQ5dxgbcTwEDpFrfopZFiniZejYNK2IDQiKfOyMaJKLAAJ34qAfK1JudS-WAV79pZZGj7CM7JXy98WWJwbT2qzgdaZEBSGVXgJxWy4&gsessionid=DnWbMhg53A76byVvabLVwRlT8AEPD5Ob-AxSIS-lv-AI6q9_H95s_A",
+    "reason": "off-topic: \"Zoominfo\""
+   },
+   {
+    "url": "https://www.google.com/goto?url=CAESvAEBxCJF13_KiPBzVpEiOlIecEoKkxGXVpH_vnhhb3_Ugw38IMao8Qv-A0eZ9jTxxSEL2cBqe6yl0XOawfqnJhv3zHV_Ik96zfen7_sx_0gLJ9SnCyAfFkiwNY553pwbZ0Zn4vwbYemkEqTXA7gnzVcF7mI6GGGFB1VWV9lFJGkLwHXzC2Y9GE0dx7levjM7kl8otsogkqmS4X74qzSkr8MpvDemSNHVxbBNWWjJJPcnZy-OY6o06dHb-ShaPA&gsessionid=I8LMW3nahwUojLQItUsCvRv7OM5jmxvxeS-Rr-TjK-7KKKm88Rcljg",
+    "reason": "off-topic: \"What are some interesting plans under NASA's Apollo ...\""
+   },
+   {
+    "url": "https://www.google.com/goto?url=CAESowEBxCJF14uBkoY5aLgwfyHhwta5IgNVxaI98tYraY0eYdg5A21jjid7VgHCKgYKkrQOxL48-_SJShFayrgDfvQPxAvj6TjoJav4V6sdUZ2ymXzwH0VucUh4pj4rGxYKwUyb5uqz-70SDBX7e47eIIa-rbUAlSqFX06_uQYn9RP-4QwlxLw-_ujA2umJO8w7OlScP-eVGnPBamwuBk9Ndcl8VcWs&gsessionid=wxsG6NfS3VDdC3GLp2xsu9rx9HHN3ubtEytRgR4SzpCZCRwmLapcgA",
+    "reason": "off-topic: \"Finally a simple Linux Apollo alternative (in-home game ...\""
+   },
+   {
+    "url": "https://www.google.com/goto?url=CAESpAEBxCJF1zJz5gvK1L-o-xtY95YXjechVFah1j8nsmCvb0M0L3GzSk09k51qIw8L1NmIl32exG-rYe-myqCu33-4o-HY0lNQ9YJeSDjhdJ3-wnhf66FAzSYY7B6L-sLxkWEyc3JZe1cOl9MLjb8FUeRj7E3KDkwsIkhkTqn1Bz9bQ_56SmzXMf_xmmFyGGJtypCV7HonGHqaYKxvUdXaDaiqWs5wPg&gsessionid=Jvq8kCMyIPLsTPPYUVmQDfoiWP3d1nw0i7szcuFleV8_0iiZiqdfIw",
+    "reason": "off-topic: \"give me some tips for generator4... it's too expensive\""
+   },
+   {
+    "url": "https://www.google.com/goto?url=CAESygEBxCJF14ER6rfptLGAZYdW5Yrowek4VSjiOoIuKiyev4P5tHZFoB8OfBtEoUXSNptzrAv9eI_cTs_QZZCm5FWpix47Z_6fnnhBFuE-1Off28-vb1EEVrVSzbnJFdR9flqsF0KU1NAcnja-4WBY1afKDRncFXTZSh27AiAereDlpztAqqRJHgoYlQ1MxU2wCNL5w9-Tek3RmZm_uazALAZvnuF7H5IfDMHDgjNy21O5RMDlrwfWyxAu6bMLdpDQiAWBenv3ax7Wg6W7&gsessionid=I8LMW3nahwUojLQItUsCvRv7OM5jmxvxeS-Rr-TjK-7KKKm88Rcljg",
+    "reason": "off-topic: \"Why was the Saturn V rocket considered efficient despite ...\""
+   }
+  ],
+  "facts": [
+   {
+    "id": "F1",
+    "text": "B2B data your sales and marketing team can rely on.",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F2",
+    "text": "Verified emails and phone numbers for 650M+ professionals, including US CEOs, business owners and decision-makers. Describe who you sell to and we'll show how many contacts we have, with free masked samples.",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F3",
+    "text": "Searches the live AeroLeads database",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F4",
+    "text": "1 Describe who you need Role, location, industry, company size: whatever matters.",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F5",
+    "text": "2 See real matches A live count from our database and masked sample contacts.",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F6",
+    "text": "3 Download the list Add them to a list in your account and get the export by email.",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F7",
+    "text": "No credit card required",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F8",
+    "text": "★★★★ ★ 4.2/5 · 227 Chrome Web Store ratings",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F9",
+    "text": "Describe who you’re looking for. AeroLeads will turn your request into supported filters you can edit.",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F10",
+    "text": "Preview sample contacts. Sign up to unlock full results.",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F11",
+    "text": "Choose a monthly plan. Each contact you save uses 1 credit, plus 5 more when it includes a phone number. Unused credits roll over one month.",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F12",
+    "text": "Unused credits roll over",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F13",
+    "text": "Try the data before you buy",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F14",
+    "text": "10 credits to try it out",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F15",
+    "text": "Search the full database",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F16",
+    "text": "2,000 credits a month",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F17",
+    "text": "Up to 2,000 contacts",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F18",
+    "text": "Up to 333 contacts with a phone number",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F19",
+    "text": "Dedicated account manager on WhatsApp, phone and email",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F20",
+    "text": "Starting price: $49 a month, no per-user pricing",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F21",
+    "text": "Database size: 650M+ profiles",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F22",
+    "text": "Contract and renewal: No contract. Billed monthly, cancel anytime",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F23",
+    "text": "Credits: 2,000-20,000 a month, unused credits roll over",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F24",
+    "text": "Search limits: Unlimited on any plan",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F25",
+    "text": "Free credits to try: 10 free credits",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F26",
+    "text": "Pay for contacts, not seats. See why teams switch to AeroLeads.",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F27",
+    "text": "No contract, cancel anytime",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F28",
+    "text": "Monthly plans with no annual contract. Cancel anytime in your account, and unused credits roll over to the next month.",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F29",
+    "text": "Chrome extension included",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F30",
+    "text": "No annual contract, no sales call. See why teams switch to AeroLeads.",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-zoominfo"
+   },
+   {
+    "id": "F31",
+    "text": "No need to talk to sales. Pick a plan, pay, and start prospecting immediately.",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-zoominfo"
+   },
+   {
+    "id": "F32",
+    "text": "Larger profile database",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-zoominfo"
+   },
+   {
+    "id": "F33",
+    "text": "Largest B2B dataset for enterprises",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-zoominfo"
+   },
+   {
+    "id": "F34",
+    "text": "More contacts per dollar, no per-seat pricing. See why teams switch to AeroLeads.",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-lusha"
+   },
+   {
+    "id": "F35",
+    "text": "Monthly plans with no annual contract. Cancel anytime in your account. Unused credits from your first payment are refundable within 7 days.",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-lusha"
+   },
+   {
+    "id": "F36",
+    "text": "More credits per dollar",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-lusha"
+   }
+  ],
+  "factsFrom": "79a28cfa-99fb-45f8-a249-00d970938278",
+  "log": [
+   "16:56:56 Searches (12, max 15): site:reddit.com best email finder | site:reddit.com Apollo alternative | site:reddit.com Lusha alternative | site:reddit.com ZoomInfo alternative | site:reddit.com find work emails | site:reddit.com lead gen tool for small team | site:reddit.com recruiter contact info tool | s",
+   "16:56:58 search \"site:reddit.com best email finder\" (past 6 months) → 10 results",
+   "16:57:00 search \"site:reddit.com Apollo alternative\" (past 6 months) → 10 results",
+   "16:57:02 search \"site:reddit.com Lusha alternative\" (past 6 months) → 10 results",
+   "16:57:04 search \"site:reddit.com ZoomInfo alternative\" (past 6 months) → 10 results",
+   "16:57:06 search \"site:reddit.com find work emails\" (past 6 months) → 10 results",
+   "16:57:09 search \"site:reddit.com lead gen tool for small team\" (past 6 months) → 10 results",
+   "16:57:12 search \"site:reddit.com recruiter contact info tool\" (past 6 months) → 10 results",
+   "16:57:14 search \"site:reddit.com find phone numbers of prospects\" (past 6 months) → 10 results",
+   "16:57:16 search \"site:quora.com best email finder tool\" (past 6 months) → 10 results",
+   "16:57:19 search \"site:quora.com Apollo alternative\" (past 6 months) → 10 results",
+   "16:57:21 search \"site:quora.com how to find someone's work email\" (past 6 months) → 10 results",
+   "16:57:23 search \"site:quora.com best B2B contact database\" (past 6 months) → 10 results",
+   "16:57:23 120 results → 100 unique threads, 0 results excluded, 20 ranked",
+   "16:57:24 AeroLeads facts: 36, from Mention Gap run 79a28cfa-99fb-45f8-a249-00d970938278 (Supabase)",
+   "16:57:56 draft #1 r/EmailProspecting: ok (mentions AeroLeads)",
+   "16:58:56 draft #2 reddit: rejected (Draft rejected twice: uses the number 2, which isn't in a cited fact or the thread.)",
+   "16:59:56 draft #3 reddit: rejected (Draft rejected twice: doesn't end with the disclosure line.)",
+   "17:00:56 draft #4 r/sales_intelligence: rejected (Draft rejected twice: uses the number 2, which isn't in a cited fact or the thread.)",
+   "17:01:56 draft #5 quora: ok (mentions AeroLeads)",
+   "17:02:56 draft #6 quora: rejected (Draft rejected twice: doesn't end with the disclosure line.)",
+   "17:03:57 draft #7 r/SaasSelection: rejected (Draft rejected twice: uses the number 14, which isn't in a cited fact or the thread.)",
+   "17:04:56 draft #8 reddit: rejected (Draft rejected twice: doesn't end with the disclosure line.)",
+   "17:07:22 draft #9 quora: rejected (Draft rejected twice: doesn't end with the disclosure line.)",
+   "17:08:21 draft #10 reddit: ok (mentions AeroLeads)",
+   "17:09:22 draft #11 quora: rejected (Draft rejected twice: reply wasn't valid JSON in the required shape.)",
+   "17:10:22 draft #12 reddit: rejected (Draft rejected twice: uses the number 5, which isn't in a cited fact or the thread.)",
+   "17:11:22 draft #13 reddit: rejected (Draft rejected twice: doesn't end with the disclosure line.)",
+   "17:12:22 draft #14 reddit: rejected (Draft rejected twice: uses the number 5, which isn't in a cited fact or the thread.)",
+   "17:13:21 draft #15 quora: rejected (Draft rejected twice: doesn't end with the disclosure line.)",
+   "17:14:22 draft #16 reddit: rejected (Draft rejected twice: uses the number 2, which isn't in a cited fact or the thread.)",
+   "17:14:52 draft #17 reddit: ok (mentions AeroLeads)",
+   "17:15:51 draft #18 quora: rejected (Draft rejected twice: reply wasn't valid JSON in the required shape.)",
+   "17:16:52 draft #19 reddit: rejected (Draft rejected twice: reply wasn't valid JSON in the required shape.)",
+   "17:17:51 draft #20 quora: rejected (Draft rejected twice: doesn't end with the disclosure line.)",
+   "17:17:51 Run finished.",
+   "17:20:56 redraft: rules re-applied, 18 off-topic threads dropped, 20 ranked",
+   "17:21:30 redraft #2 reddit: rejected (Draft rejected twice: uses the number 26, which isn't in a cited fact or the thread.)",
+   "17:22:31 redraft #3 r/sales_intelligence: rejected (Draft rejected twice: uses the number 26, which isn't in a cited fact or the thread.)",
+   "17:23:00 redraft #5 reddit: ok",
+   "17:24:00 redraft #7 reddit: rejected (Draft rejected twice: reply wasn't valid JSON in the required shape.)",
+   "17:25:00 redraft #8 reddit: rejected (Draft rejected twice: reply wasn't valid JSON in the required shape.)",
+   "17:26:00 redraft #9 reddit: rejected (Draft rejected twice: uses the number 13, which isn't in a cited fact or the thread.)",
+   "17:27:00 redraft #10 reddit: ok",
+   "17:27:30 redraft #12 reddit: ok",
+   "17:28:00 redraft #13 reddit: ok",
+   "17:29:00 redraft #14 reddit: ok",
+   "17:29:59 redraft #15 reddit: rejected (Draft rejected twice: has the disclosure line more than once.)",
+   "17:31:01 redraft #16 quora: rejected (Draft rejected twice: uses the number 13, which isn't in a cited fact or the thread.)",
+   "17:32:00 redraft #17 quora: rejected (Draft rejected twice: reply wasn't valid JSON in the required shape.)",
+   "17:32:30 redraft #18 quora: ok",
+   "17:33:30 redraft #19 reddit: rejected (Draft rejected twice: reply wasn't valid JSON in the required shape.)",
+   "17:33:59 redraft #20 reddit: ok",
+   "17:41:54 redraft: rules re-applied, 0 off-topic threads dropped, 20 ranked",
+   "17:41:57 redraft #2 reddit: ok",
+   "17:42:28 redraft #3 r/sales_intelligence: ok",
+   "17:43:28 redraft #7 reddit: ok",
+   "17:43:58 redraft #8 reddit: ok",
+   "17:44:57 redraft #9 reddit: rejected (Draft rejected twice: reply wasn't valid JSON in the required shape.)",
+   "17:44:57 redraft #15 reddit: skipped (Free model limits used up for today.)",
+   "17:44:57 redraft #16 quora: skipped (Free model limits used up for today.)",
+   "17:44:57 redraft #17 quora: skipped (Free model limits used up for today.)",
+   "17:44:57 redraft #19 reddit: skipped (Free model limits used up for today.)"
+  ],
+  "error": null
+ },
+ "threads": [
+  {
+   "url": "https://www.google.com/goto?url=CAESnAEBxCJF1w8T9HD4o0zHpGodLoak_48XNFjoYxLowDzNXDZS7lbFYCu5xHQaD5MeIN8BuT7MIvxgvvryIwBwvdVWp0JGJyLbSCuMdkIJMRJZtVHWvnBC8sGAnrNq3gD1WrXm-3BWRVkWyO8LY8TKess1KkcP-Pcn43ftRahd3CLchYMqSsecThEIS8Qly8vYKUxPxZyCl_aLxNhvBP4&gsessionid=Z9OMYJyXbGDb5KPp1Yied5x4DYb75eQ7rBmbBXuXbHS3d3fWhMSsGA",
+   "platform": "reddit",
+   "community": null,
+   "title": "any good free email finder tool? don't want to pay $200/mo ...",
+   "snippet": "Leaning towards Prospeo since they have a free tier with 100 credits monthly and their paid plans are way cheaper than most of the others ive seen. bucks gets ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 1,
+   "queries": [
+    "best email finder",
+    "find work emails"
+   ],
+   "bestPosition": 1,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 60,
+   "rank": 19
+  },
+  {
+   "url": "https://www.reddit.com/r/sales_intelligence/comments/1v11bvu/lusha_vs_apollo_which_one_is_actually_better_for",
+   "platform": "reddit",
+   "community": "r/sales_intelligence",
+   "title": "Lusha vs Apollo – which one is actually better for email ...",
+   "snippet": "I’ve been testing both Lusha and Apollo for a few weeks now and wanted to see what others are experiencing. Both claim to be “best in class” ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 5,
+   "queries": [
+    "Lusha alternative",
+    "ZoomInfo alternative",
+    "Apollo alternative"
+   ],
+   "bestPosition": 1,
+   "competitors": [
+    "Apollo",
+    "Lusha"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "comparison",
+   "score": 72,
+   "rank": 3
+  },
+  {
+   "url": "https://www.reddit.com/r/jobsearchhacks/comments/1wz6hq8/how_to_find_email_addresses_for_cold_emailing",
+   "platform": "reddit",
+   "community": "r/jobsearchhacks",
+   "title": "How To Find Email Addresses for Cold Emailing",
+   "snippet": "LinkedIn can help, but you really need to figure out which companies you are targeting and check the jobs boards twice a day. Apply immediately. Other people ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 10,
+   "queries": [
+    "find work emails",
+    "recruiter contact info tool",
+    "best email finder"
+   ],
+   "bestPosition": 1,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "other",
+   "score": 30,
+   "rank": null
+  },
+  {
+   "url": "https://www.reddit.com/r/CRMSoftware/comments/1y5qx7v/what_are_the_best_free_lead_generation_tools_that",
+   "platform": "reddit",
+   "community": "r/CRMSoftware",
+   "title": "What are the best free lead generation tools that work for ...",
+   "snippet": "I run a small web design business and most of my clients currently come through referrals.\n\nI'm trying to build a more consistent way of finding new customers ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 20,
+   "queries": [
+    "lead gen tool for small team"
+   ],
+   "bestPosition": 1,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 60,
+   "rank": null
+  },
+  {
+   "url": "https://www.reddit.com/r/recruiting/comments/1v4qk7q/sourcing_tools_that_are_actually_worth_it_for_a",
+   "platform": "reddit",
+   "community": "r/recruiting",
+   "title": "Sourcing tools that are actually worth it for a one man team ...",
+   "snippet": "You could also explore tools like Apollo, SeekOut, HireEZ, or AI-assisted search tools that help find and qualify candidates without adding too much overhead.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 20,
+   "queries": [
+    "recruiter contact info tool",
+    "Lusha alternative"
+   ],
+   "bestPosition": 1,
+   "competitors": [
+    "Apollo"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "other",
+   "score": 38,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESqwEBxCJF13fGlrvP6lEIZpDXUpEQs5kj-dsc6Yv6hSx-xLkASKHi1eyyeRuyF6KHP41kIwiI2qsDCddE3UUhlOmPuFiiDjZvRaKMf6ldzW2yGpVBUfzq_b15V9E3cP2CLb2oMaXx0VFcDiSfohFMl6Q6HHhZzQhvvpQKt02AQvigwV2ISDdrpWvBrEFvf-jCsE0x0XXaD3yLNpeuaDpr8bjGgRElsiTKimwhLvY&gsessionid=AN0iuHMTp8KrdW2MDk1PkO03i1YzISdtTpZkVDdOK2eXoadoVg6R_w",
+   "platform": "reddit",
+   "community": null,
+   "title": "How do you find phone numbers from LinkedIn leads?",
+   "snippet": "Hey everyone, sales ops at a mid size saas company here. Sales Navigator is our main tool but email reply rates have tanked lately so we wanna start ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 10,
+   "queries": [
+    "find phone numbers of prospects"
+   ],
+   "bestPosition": 1,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 60,
+   "rank": 20
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESkgEBxCJF1_Vho0SDEAyzQE7AydDJ7C_wKaoxkPccYj2VVsRo2v8j6QjxNIsXOLbQPoI2FfCU76lmnoOYS3DQvQbpFviv55GnIttwbW7ET52mCxYxwb9GmexbOOFnqg6LnUmkN04J4Mwv83tHsk5UAicYgtn_Vr0YXf2metd5qmcq8oQtUnVcAdWCDtrW1q85C9sGOA&gsessionid=qe15XNv-ps6vEOglkdd-e3n1GpbggMSIZlw1WwBIcWkPJluajcKYvg",
+   "platform": "quora",
+   "community": null,
+   "title": "How do email verification tools identify catch-all ...",
+   "snippet": "The best services validate consumer oriented domains such as Yahoo Mail, Gmail, AOL, Hotmail, MSN, etc. 2) Database - These services do a lookup of the email ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "best email finder tool",
+    "how to find someone's work email"
+   ],
+   "bestPosition": 1,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 60,
+   "rank": 18
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESiwEBxCJF10nJMZj5RgYdnwhgP5HnZr9daXIJwxcEUgSBGazqrQr0xEcLmba5Ej2BYkMcgRsiudWp8SRqz5ttJq1gVH-b12WyLI6zPKgjDiVZJjqZcHQvfjXyG65jk4dmE4dwRCzIVE_eQDFuIYnwYzBpvtzbOiTrNyuQYQZhv0DzpX4FcCiKHPDEd3ry&gsessionid=C3xB-Kk7VaRcLLcdrzQSrfziWVNHsE9ImiKnTShgjf_zGOe7UVMaLw",
+   "platform": "quora",
+   "community": null,
+   "title": "What are some websites to find the email contacts for HRs?",
+   "snippet": "What are some websites to find the email contacts for HRs?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "how to find someone's work email"
+   ],
+   "bestPosition": 1,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 60,
+   "rank": 17
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESdwHEIkXXOC7Ea9c0cHEbMVGx6J6huKJC9ZbdwKLOeyyNa6iZTb5_3FeySWnwbzK85HIz6CfC0RSOHBxiAUYDmVlMNzBtkSkm7-62C76B5bvZgCYTHZ_gGy-z739NHN9W_LSE8Tdg76uC66CxjEKf6gLnobg0Kfqk&gsessionid=0cFYN7HOuxYU5jcpPX4W4ZEg4Yvur9gfE2w9dr1zDYlJJIqYgxxwUQ",
+   "platform": "quora",
+   "community": null,
+   "title": "How do I build a B2B contact database?",
+   "snippet": "How do I build a B2B contact database?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "best B2B contact database",
+    "best email finder tool"
+   ],
+   "bestPosition": 1,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 60,
+   "rank": 16
+  },
+  {
+   "url": "https://www.reddit.com/r/vibecoding/comments/1vbrvp1/best_linked_in_email_finder_when_all_youve_got_is",
+   "platform": "reddit",
+   "community": "r/vibecoding",
+   "title": "Best linked in email finder when all you've got is their profile?",
+   "snippet": "Skrapp's chrome extension helps you do so, Skrapp majorly have public email database and tries to back track it to the LinkedIn profiles.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 3,
+   "queries": [
+    "best email finder",
+    "find work emails"
+   ],
+   "bestPosition": 2,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 60,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESnAEBxCJF14AbaUN9ab1XdBMrtDsa9jIYOC8eBPlfMAKdtz_hyt0SucmiB0KT1zgdK3wmTKEmHD53BXM5sr5cLXL545Yt2BPcvLK8rnLUkYKE1Ewfb65MPUwm9kRArDobgQIUH7nEW3GM5zRicrWFZvlJHAjjOf0B8q4CkubNjQKjqBpJJdbyY-MxjgshwGUNgXEh0OJT-Al8ufpUJUk&gsessionid=wxsG6NfS3VDdC3GLp2xsu9rx9HHN3ubtEytRgR4SzpCZCRwmLapcgA",
+   "platform": "reddit",
+   "community": null,
+   "title": "apollo alternatives after the price hike - what is everyone ...",
+   "snippet": "just got the email about their new pricing structure and my jaw dropped. we're paying almost 40% more for the same seats starting next billing cycle. ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 10,
+   "queries": [
+    "Apollo alternative"
+   ],
+   "bestPosition": 2,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 60,
+   "rank": null
+  },
+  {
+   "url": "https://www.reddit.com/r/EmailProspecting/comments/1wnyudg/alternatives_for_apollo_zoominfo_clay",
+   "platform": "reddit",
+   "community": "r/EmailProspecting",
+   "title": "Alternatives for apollo, zoominfo, clay",
+   "snippet": "Hunter, Snov.io, Prospeo and Findymail are all solid and much cheaper than ZoomInfo. Lusha, Kaspr or RocketReach if you need phone numbers. NeverBounce, ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 60,
+   "queries": [
+    "Lusha alternative",
+    "ZoomInfo alternative",
+    "Apollo alternative"
+   ],
+   "bestPosition": 2,
+   "competitors": [
+    "Hunter",
+    "Lusha",
+    "Snov.io",
+    "RocketReach",
+    "Kaspr",
+    "ZoomInfo"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 84,
+   "rank": 1
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESqgEBxCJF10iFqIqT2VnLi0TQq6G231Jk5HOgD6r2w0xJ02x_IDXbjqZhI5d0q-FYQxq8loahrSalvW1bE8L5eQUCWAPrC_7fA9mguGZ-7NrUQhAiqH4X-4g7msgPKLdVB5Z2nl8JFfBEtPbpRbZJYqKTGIV2K6L-azcOkfzmPIdRad44IVqO0jnAT-QV4Wqqe_cGiEqQEuEYQxVb8AYDfZa7uVZ0AqHzJlu2qg&gsessionid=fCDJfk6L6ERCmRQrp8wgeMQkZ9QOyQBw7jb_ISGtAofYx5nPHdHBKw",
+   "platform": "reddit",
+   "community": null,
+   "title": "whats your actual process for how to find email for cold ...",
+   "snippet": "Here's the situation. I've been manually hunting down emails for cold outreach through LinkedIn + Google searches and it's getting ridiculous.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 10,
+   "queries": [
+    "find work emails",
+    "recruiter contact info tool",
+    "best email finder"
+   ],
+   "bestPosition": 2,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "other",
+   "score": 30,
+   "rank": null
+  },
+  {
+   "url": "https://www.reddit.com/r/SideProject/comments/1vw86vn/best_lead_generation_tools_that_are_actually_free",
+   "platform": "reddit",
+   "community": "r/SideProject",
+   "title": "best lead generation tools that are actually free or cheap?",
+   "snippet": "I tested 15 B2B lead gen tools and tracked what each one actually costs for a small team. Here's my honest breakdown.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 50,
+   "queries": [
+    "lead gen tool for small team"
+   ],
+   "bestPosition": 2,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 60,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESnwEBxCJF1xHylPCPBiMChxUEEu2U3DpylHRHVKxXuYW-1uQ05He6j7Gd9H48zuLPoSggyUa9Z-a_vJshPOCyjVab2b6yr-PjcWVBkTnZXHvvpVeifZFVUEw1LmkdvSDzcgFdVlbzaxreiQ7lb0EsfrQKnjDEQekPOwReuvAtM6IAUhCws8bTDJzbS1AeoXHe6rqEmzltliImNN5PPFGxEBo&gsessionid=aE7BpMyXBe7kYpnA67vlx1cRP1ErKTtuJI5BWyGOU0fyoNImcHe_ng",
+   "platform": "reddit",
+   "community": null,
+   "title": "Candidate sourcing + email tool recommendations",
+   "snippet": "We've had good results using a combination of LinkedIn Recruiter Lite, an email finder like Apollo or Prospeo, and a cold email tool. It's not fully automated,",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "recruiter contact info tool"
+   ],
+   "bestPosition": 2,
+   "competitors": [
+    "Apollo"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 68,
+   "rank": 5
+  },
+  {
+   "url": "https://www.reddit.com/r/EmailProspecting/comments/1wyzgmq/building_prospect_list_is_taking_longer_than",
+   "platform": "reddit",
+   "community": "r/EmailProspecting",
+   "title": "Building prospect list is taking longer than actually selling",
+   "snippet": "take a small batch of ur target prospects, test the emails and phone numbers, and see what actually holds up. are all over the place. best coverage for phone ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 20,
+   "queries": [
+    "find phone numbers of prospects"
+   ],
+   "bestPosition": 2,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 60,
+   "rank": null
+  },
+  {
+   "url": "https://www.quora.com/Should-employers-expect-staff-to-check-work-emails-outside-working-hours",
+   "platform": "quora",
+   "community": null,
+   "title": "Should employers expect staff to check work emails ...",
+   "snippet": "Should employers expect staff to check work emails outside working hours?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "how to find someone's work email"
+   ],
+   "bestPosition": 2,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 60,
+   "rank": null
+  },
+  {
+   "url": "https://www.quora.com/What-is-the-best-way-to-generate-high-quality-B2B-leads-online",
+   "platform": "quora",
+   "community": null,
+   "title": "What is the best way to generate high-quality B2B leads ...",
+   "snippet": "What is the best way to generate high-quality B2B leads online?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 80,
+   "queries": [
+    "best B2B contact database"
+   ],
+   "bestPosition": 2,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 60,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESogEBxCJF134_pR6Hjtv4Omw_j88phOPU6lkMPIRhhmyQZQLaxJo6vPJpozl3qFSVC5JxGdrPY18LuAWsRoA-FxZQo7hnFxxC5QXZyJNVCvx_dKcTelmv0uJSSdxvSwJ_yZFCz12hrGqmn5bWsGz2rJ1Cy8SOLzV-OmCav4bIcvHLSaGAH5J3-k_u6G1OBNJpEulhPxP8TO9SjF7kFhVbJIzNU4o&gsessionid=Z9OMYJyXbGDb5KPp1Yied5x4DYb75eQ7rBmbBXuXbHS3d3fWhMSsGA",
+   "platform": "reddit",
+   "community": null,
+   "title": "Looking for Free Business Email Finder Tools",
+   "snippet": "I'm looking for a free and reliable way to collect publicly available business email addresses for B2B outreach. I only want to use publicly listed contact ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 10,
+   "queries": [
+    "best email finder",
+    "find work emails"
+   ],
+   "bestPosition": 3,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 59,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESjQEBxCJF1684dEhb85JI2EYwLiwvLoeIlwPxUOHqxhQvruoJt-Bpx8qk3vzWvqOAApL_xST-bX9hLfLKf99RTBE-_ZIxtggeCKrHcRzuxn90LcS-IrPPeqXqbpdGXPe4XhZL9VoVsaacXIIqbbIT9LbWoUQJHZFk4dGfb23YwBM3D3JKRVpUiV2yWjPJL0I&gsessionid=wxsG6NfS3VDdC3GLp2xsu9rx9HHN3ubtEytRgR4SzpCZCRwmLapcgA",
+   "platform": "reddit",
+   "community": null,
+   "title": "Sales Navigator or Apollo",
+   "snippet": "Both are great, to be honest. I think Apollo's cheaper. LinkedIn Sales Navigator tends to be the best because it has the most up-to-date information, and I've ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "Apollo alternative"
+   ],
+   "bestPosition": 3,
+   "competitors": [
+    "Apollo"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 67,
+   "rank": 6
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESpgEBxCJF17aWizpr_LVvAMkxxkiap-Dqf95DVPH9uFKA3sVGPLaEaY8iYbpacn7Ffd0V_FH00gma_8p5nsA-Fk8_RlQB5hVaBOK5IZdjvnT7h80vkhbfr3TqE7qxoM638eskDdisAywACAjmk1c-nBID-d7_32qvWB36VUMLW_CT8Gq19epkYkA7FwkHm793jMSzW-oENqbYrKAw_twlXiOpqnNTPGf1&gsessionid=DnWbMhg53A76byVvabLVwRlT8AEPD5Ob-AxSIS-lv-AI6q9_H95s_A",
+   "platform": "reddit",
+   "community": null,
+   "title": "What are you actually using instead of ZoomInfo for contact ...",
+   "snippet": "Im in RevOps at a B2B software company, about 40 reps. ZoomInfo is our main data source and we have a small waterfall behind it for whatever it misses. ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 20,
+   "queries": [
+    "ZoomInfo alternative"
+   ],
+   "bestPosition": 3,
+   "competitors": [
+    "ZoomInfo"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "other",
+   "score": 37,
+   "rank": null
+  },
+  {
+   "url": "https://www.reddit.com/r/gohighlevel/comments/1u8l09t/any_recommendations_for_proven_quality_lead",
+   "platform": "reddit",
+   "community": "r/gohighlevel",
+   "title": "Any recommendations for proven, quality lead generation ...",
+   "snippet": "Have everything setup and ready to offer GHL and AI assistant services, and looking for an affordable and effective lead generation solution. There are ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "lead gen tool for small team"
+   ],
+   "bestPosition": 3,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 59,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESpwEBxCJF14Rb4G0cLNygTcK543FnMo0BG3Aep032IEIg1fwJwuJtxmig_8gOvnBZUj9M2LO7ajY-1TMoF4U36IXdoxCEGsmP0mB12WK3XTNDbfjACkhG9V-sOGzIeuwIVgaysktNKstF5IN-yD2_GrRVdd_ZGEWJwGu_5MIKeGRLHRTuq3WLsMi4klDg9WeY5pnfSZck6FUy18BihXrq37aU8sOo4qhQWQ&gsessionid=aE7BpMyXBe7kYpnA67vlx1cRP1ErKTtuJI5BWyGOU0fyoNImcHe_ng",
+   "platform": "reddit",
+   "community": null,
+   "title": "Recruitment Agency Recruiters: What Tools and Software ...",
+   "snippet": "Recruiters working in recruitment agencies, those handling client acquisition and candidate sourcing,\n\nAre you using any specific tools or software for ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 50,
+   "queries": [
+    "recruiter contact info tool"
+   ],
+   "bestPosition": 3,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 59,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESkQEBxCJF16h4tC2b_Q-eAHqpL0E5v-jLFB_n62qJc0hYLeOuR06RvO3KbqFWHXcC3BKJ_D2bAdgZ8QTxiwrMQE3IwCL5YFMY_lhHl7yXzjYVnCFVW3Hbb3eQ3K2kRJyRZN5EEfrqgcwT3ChmO_Vs5-RSFLKgnSVUrUPtAXhWXITmYMOH9qaaEvMkt8x3tIHw3Rgs&gsessionid=AN0iuHMTp8KrdW2MDk1PkO03i1YzISdtTpZkVDdOK2eXoadoVg6R_w",
+   "platform": "reddit",
+   "community": null,
+   "title": "Lost Access to Prospect Cell Numbers",
+   "snippet": "If you have no other way to contact somebody than the DNC list number, find another prospect or hit phone trees. You won't change their mind about anything.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 20,
+   "queries": [
+    "find phone numbers of prospects"
+   ],
+   "bestPosition": 3,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "other",
+   "score": 29,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESogEBxCJF1wESmzF0VOIHxSxcF4-GFkQYkBMW7eM6yAOUegZ0NsJoo6r9bQ4eCfA_Lz5caAJ7kOTeYYQuvkjcsDk0b_-1v4eKmYibiLUbJ48jzJqsr_hyPQPXWwk8DJg2MiJCVrs_ccolYz6ZeiwzPa4jEiBnZqjNhecy95mcXnAt9ofWqLWfmryav6e8aZEDEndZSpk3iS3F1psPYu-p7JKdHrE&gsessionid=qe15XNv-ps6vEOglkdd-e3n1GpbggMSIZlw1WwBIcWkPJluajcKYvg",
+   "platform": "quora",
+   "community": null,
+   "title": "Has anyone used Brevo, the email marketing tool? What is ...",
+   "snippet": "Has anyone used Brevo, the email marketing tool? What is your feedback on the tool?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "best email finder tool"
+   ],
+   "bestPosition": 3,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 59,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAEShgEBxCJF12pxXgzqpPUtF4sqLsX2HsPo6pgQ-uJffMegNVb49abQFoCkK5phlZO7CwJzAcNKhYkA8kXG9W7C_Cna9NSznuyYnDW1puWQAvR0o8vJVsFlNr0V0B0SC33xjasf4kPPkeSHqXM9kKNk1CRhoF2iir6vbo2OAxWTsvLqovX9HE6FDw&gsessionid=C3xB-Kk7VaRcLLcdrzQSrfziWVNHsE9ImiKnTShgjf_zGOe7UVMaLw",
+   "platform": "quora",
+   "community": null,
+   "title": "How can you find out what apps an email is linked to?",
+   "snippet": "How can you find out what apps an email is linked to?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "how to find someone's work email"
+   ],
+   "bestPosition": 3,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 59,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESkwEBxCJF18jgmvjfgLRXmk77WGH51nVawZdu8vtIRIcWDhSCtENU6ha8IN3AQ8TC8v2AFitDho7rSGlyxscPrcDl4mQ1VgO5WPrNy2SQYP8_MeJGceAEwK5rhWFC0t7rm7nw6NXHDOZm0ELI80_0GhT8oWH-_ejuPp2ALfuSZRkF6f5MzxqCF0dXW1XXh8im8keClY8&gsessionid=0cFYN7HOuxYU5jcpPX4W4ZEg4Yvur9gfE2w9dr1zDYlJJIqYgxxwUQ",
+   "platform": "quora",
+   "community": null,
+   "title": "What is the best lead generation service for mid-market ...",
+   "snippet": "Data quality should always be a top-ranking factor when acquiring a b2b lead generation list you should try Cloudlead. You will get 100% verified data nothing ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "best B2B contact database"
+   ],
+   "bestPosition": 3,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 59,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESnQEBxCJF14mBL89u--NFmk4hr9x-wHbdQME4HrtlH-miqBSOl0te4hcMepYEz522kCW3_WVYT4dnahW3zrL42dkwi-Mk2zf3uZDHPaa8-U7Qa8e-BXG_pc3NWsx1Hkqm47qh9IyRTUYGj_7UymvZ3Ddzxy-T-9YgGBcyKAe6-9NFFn1HI_RL5xnrPPKXcti_3g25xFzuwT2mMe0u2ZUh&gsessionid=Z9OMYJyXbGDb5KPp1Yied5x4DYb75eQ7rBmbBXuXbHS3d3fWhMSsGA",
+   "platform": "reddit",
+   "community": null,
+   "title": "Best free (or cheap) tools to find founder/owner contact info ...",
+   "snippet": "We get lists of companies, name, address, sometimes website. That's it.\n\nNeed to find the actual decision maker (founder, owner, CEO) and a way to reach ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 4,
+   "queries": [
+    "best email finder"
+   ],
+   "bestPosition": 4,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 59,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESngEBxCJF17sbMS7GnCk_ICmtFxEUH05i3mN7l-Ix5WJXicvDm9MrlelWh5k1GwQn19uLsN1GXnWd_rimo7iK4aW8lRqi9qAd-Iao6c0ElyDvbxEvJZGmDGvHgL3aDzqfxrIDbNlyX93iRm_dUWEaCOPZcoi1eLtUAVvTFETsPX5ULW4hIH06dnLwBmDqLWsf0Cs7LnWf82SDtrBYcC8PoA&gsessionid=Jvq8kCMyIPLsTPPYUVmQDfoiWP3d1nw0i7szcuFleV8_0iiZiqdfIw",
+   "platform": "reddit",
+   "community": null,
+   "title": "prospeo or Lusha for phone numbers? need direct mobiles ...",
+   "snippet": "from what i can tell, prospeo has a big database of verified mobiles and they claim better connect rates. lusha's been around longer but i keep hearing mixed ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 3,
+   "queries": [
+    "Lusha alternative"
+   ],
+   "bestPosition": 4,
+   "competitors": [
+    "Lusha"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 67,
+   "rank": 8
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESmgEBxCJF183WNHXwTmzJSBnQinUYVOo3A_0C80x5SgOfn9VtqkOZjP6h7D1tAFuWIFoU1OGFKhIRsZs0kI7LtemOkTMuytZa1LsuWhrckgLnfJadIpXOzCO6wsXginF20bhMI7upbfqWyEiMTRKFpLKvOmHRwQvpACM1pPGbIcBgbv5G-sINk_p_gjXOxtKyXIhQBh91BMKDD9a9&gsessionid=DnWbMhg53A76byVvabLVwRlT8AEPD5Ob-AxSIS-lv-AI6q9_H95s_A",
+   "platform": "reddit",
+   "community": null,
+   "title": "Opinions: Clay or Zoom info GTM studio?",
+   "snippet": "Hi folks,\n\nReally want to understand…\n\nWhich stack has better data for Global markets, NAMER, APAC and EMEA…\n\nWhich will allow us to have more ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 10,
+   "queries": [
+    "ZoomInfo alternative",
+    "Lusha alternative"
+   ],
+   "bestPosition": 4,
+   "competitors": [
+    "ZoomInfo"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 67,
+   "rank": 7
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESpgEBxCJF1wZI3aIqAPr8umwFh0lo-scGRbma5cBePYSa20HON6yxPzzlD5FTp0ZiVET_tMAYnYI-yBcNH3ML7m3qLRX5YQ2PNBMKwPRMBEspbUIeB_IcAke2Wzl8eSRg2U3hLrb_FPBbQ471sGK8PtF8qUT_h_wZuDqNwT8ulBeisvMBVPU91TXm-i-zJM_UwMKk1wJlSwVd4oD1KAD_a264kqpa-4sR&gsessionid=fCDJfk6L6ERCmRQrp8wgeMQkZ9QOyQBw7jb_ISGtAofYx5nPHdHBKw",
+   "platform": "reddit",
+   "community": null,
+   "title": "Finding emails for small local businesses that actually work",
+   "snippet": "Before sending newslatters, I'd also check the domain with [InboxAlly](https://www inboxally com/spam-datebase-lookup#content) or another blocklist scanner.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 10,
+   "queries": [
+    "find work emails"
+   ],
+   "bestPosition": 4,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "other",
+   "score": 29,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESogEBxCJF11itawVCKwutyzYJaUyij1PxaKpjRN9eltSx2ofQUKUr3-0HxPiFLIXizkrTqI4-k-Yo9F0H3ExSyqQznyfh5i74HkOvrySfK3vnO95FpSPm7OGG7lhTYvQE_74os6RtqbCFxXCdVIVMORKVTl9lbe3dw2uYoj4d7xDWeoBwofBcA3CUt-86JJUjszg7kJWWFwd15FzcFGPnaEnGvWg&gsessionid=fLL0rKM5V7_iPz-be1AyGcI0gY34XZjrkvqeoJYxsd_uXCkOTF-G2w",
+   "platform": "reddit",
+   "community": null,
+   "title": "How I categorize the B2B lead gen stack in 2026 (Apollo vs ...",
+   "snippet": "I tested 15 B2B lead gen tools and tracked what each one actually costs for a small team. Here's my honest breakdown.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 5,
+   "queries": [
+    "lead gen tool for small team"
+   ],
+   "bestPosition": 4,
+   "competitors": [
+    "Apollo"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "comparison",
+   "score": 63,
+   "rank": 15
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESnwEBxCJF10_f0Ftcit55jY1gHoGN5lL3kTCz5W4EmYQc5lOkBD9FC7UCwe3NYvtE--3BMWAnwsv9nhxJIKesUFMVg_aHFdpb8Ntr7rKd6ZEr320uAPN1XAcjLdgZiwfXx479nvVwi9f6ZNPAOrzlGBxNA7GSEFEnXx9QxMyrFAH953s1jd9zGKpbJcPzdYAb5PXXYoWdMC4HK4SWKMlQBGc&gsessionid=aE7BpMyXBe7kYpnA67vlx1cRP1ErKTtuJI5BWyGOU0fyoNImcHe_ng",
+   "platform": "reddit",
+   "community": null,
+   "title": "Best tools to grow a recruiting desk",
+   "snippet": "For a solo recruiter or brand-new agency, I'd keep it very basic. A usable CRM such as Giig, Happlicant or Recruit CRM. One contact-data provider that performs ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 20,
+   "queries": [
+    "recruiter contact info tool"
+   ],
+   "bestPosition": 4,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 59,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESkwEBxCJF15FupbFj8oPXCD_RWidfUwMPuD7oG2_kr2dNORTiRUGkLL9Tx-VnkQkJPy54J3AyLjPADUhg7Gh2WntxTNki1Xx4wS_LnbPHTLU7dSvFM1WbGHugO2aqf7sKNOoMx2Gn4NDiVJwLEMF9vc3oM6qcZbyDvWK_ROeTva6P77k7d9brlZjy537fAZ3oDosrKbE&gsessionid=AN0iuHMTp8KrdW2MDk1PkO03i1YzISdtTpZkVDdOK2eXoadoVg6R_w",
+   "platform": "reddit",
+   "community": null,
+   "title": "What's been working for you prospecting?",
+   "snippet": "Moving into a new role in January, from AE- inside sales to now commercial middle market, same company- need to cold source my own leads etc. Just trying ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 60,
+   "queries": [
+    "find phone numbers of prospects"
+   ],
+   "bestPosition": 4,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 59,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESjAEBxCJF1-CW1bhSI4n4py8iOxu4umcHhInv3rycwzsmkfs7BdIMa59lzltMR3R6LwYT9S-8l1RPKj5Cnu3VD7fVQs5cFoQ9DjbYcQPs8AouUtd3Qm-4-SFM04WPSsFBsNIlPEVk-IHe7rcX9i0VkoS72Cj95l1_Jn3fytoumPouxNt483BB5FjSGuxdJw&gsessionid=qe15XNv-ps6vEOglkdd-e3n1GpbggMSIZlw1WwBIcWkPJluajcKYvg",
+   "platform": "quora",
+   "community": null,
+   "title": "How do I grow an email list when I have almost no audience?",
+   "snippet": "How do I grow an email list when I have almost no audience?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "best email finder tool"
+   ],
+   "bestPosition": 4,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 59,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESmwEBxCJF10Y7H-BFS_AZPX5qkJKc3M2fOAnmed_9a1GTysyKxXLXPI_Gonmz1d1MSBmCGbjYc5mg4TjiYIq6UzNDxQwuAGzd7apaBnJcifGAOcfl-iAGrxItCT74SMrsoYz9bvSSHzvJBS_4J2yNCuCWHCTm4K8Ncc96ScTcm0Hvy_PNXMc9pmoyK6ms5SXq0j7wEdhM_NlpiIz9ug&gsessionid=C3xB-Kk7VaRcLLcdrzQSrfziWVNHsE9ImiKnTShgjf_zGOe7UVMaLw",
+   "platform": "quora",
+   "community": null,
+   "title": "What do you do with work requests hidden inside a friendly ...",
+   "snippet": "Rule #1, never write anything to anyone in an email that you don't want the rest of the world to see. You can be 100% certain that, if your email can be somehow ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "how to find someone's work email"
+   ],
+   "bestPosition": 4,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "other",
+   "score": 29,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESmgEBxCJF10xOBjDYbakrgMoi7ffwfajtEfbjskhaRzpIqRg32a73jx7H2sztk1t5-eujHuPmQtcSUEY-gKRzmEDyVPxLpeqpBp-_K9gQmom2OkjV0qrgCjYOSbJpSf1D5u4xF7wRrecqVDvgQYOyg6qLxLl9vQ9nfFMggwIumGffxwcXZiIY0yQrHiOsnavZEipTgBz4RuJgtU_D&gsessionid=0cFYN7HOuxYU5jcpPX4W4ZEg4Yvur9gfE2w9dr1zDYlJJIqYgxxwUQ",
+   "platform": "quora",
+   "community": null,
+   "title": "How to build an ideal customer profile before buying a B2B ...",
+   "snippet": "One of the best and most effective ways to create your ideal customer profile (ICP) is to use your own existing customer database. Refer to your best customers ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "best B2B contact database"
+   ],
+   "bestPosition": 4,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 59,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESpAEBxCJF14sj_DfGJ_7TZE5HQmTdqRFaoaKS1viDzOT0fg5SeA3RCuGXfoukK4qKGAEC1N3oQPnX0qTqmQH7fsuq-z2pnkTHEEw6uyCqNrbaGL63f-2FZwa5y4Y7gbNmhcIlEbVWqVBCa9jpph-zOhztHL0Xha-rfyt_EaX3HF1_iLnaSUHhl1IPyrx5TnHEOYlpD02u9b2H16-vL8WZkPKxy8ABtg&gsessionid=Z9OMYJyXbGDb5KPp1Yied5x4DYb75eQ7rBmbBXuXbHS3d3fWhMSsGA",
+   "platform": "reddit",
+   "community": null,
+   "title": "Hunter.io Email Finder Builds A Complete Outreach ...",
+   "snippet": "Hunter.io Email Finder does much more than reveal work emails because the platform can take you from company research all the way to automated follow-up.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 3,
+   "queries": [
+    "best email finder",
+    "find work emails"
+   ],
+   "bestPosition": 5,
+   "competitors": [
+    "Hunter"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "other",
+   "score": 36,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESoAEBxCJF17UK3Ys1XxPFKXv--mxCXfkQ2pSN8hD-HdHRpxs3TkwaWjNYxqoGLxZIm7Hc2caNbGfEkg0h3OSkguh_F-jqn4GcCSXyWPWzfQDyZgWxj9t81UizLmRr86DQ3gqd3BdXXfLIwx1LF_1fds6U-Wzq0iWcSYLuhFShpPWjnoFn28jNxEhYJxvr_4pU-sIPwUuIWfiiTRRk-4CvBD3y&gsessionid=DnWbMhg53A76byVvabLVwRlT8AEPD5Ob-AxSIS-lv-AI6q9_H95s_A",
+   "platform": "reddit",
+   "community": null,
+   "title": "Anyone using zoom info? Is the data worth?",
+   "snippet": "We're evaluating ZoomInfo for our sales team but the pricing is steep and i want to know if the data actually delivers. Currently using a mix of linkedin ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "ZoomInfo alternative"
+   ],
+   "bestPosition": 5,
+   "competitors": [
+    "ZoomInfo"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 66,
+   "rank": 9
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESnQEBxCJF1_NZFzeff01AH_1LEqmjWMER-4fiJsupwTbdVOVWtWSplw3AH47LpRF-LnvW-yv_fs-p9Nou5vikQqRhvrhJmKq1P-2Euj-5UOH2L8hcL0Zu8_0Juw31-b6n57gUNtq6h-o1EYfEJ_TbYh7jCfzM3pjE046ZZKWIX_S4g6uS8PERyL17xfmeCnUwbCLrjUQyiw61eTkeM6Lk&gsessionid=fLL0rKM5V7_iPz-be1AyGcI0gY34XZjrkvqeoJYxsd_uXCkOTF-G2w",
+   "platform": "reddit",
+   "community": null,
+   "title": "These lead gen tools are soo expensive!! Whats a good ...",
+   "snippet": "I am trying to use lead gen tools like clay and full enrich and dammmm these are expensive! 150$+ for month. And the ROI on thay investment is sketchy as i have ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 60,
+   "queries": [
+    "lead gen tool for small team"
+   ],
+   "bestPosition": 5,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "other",
+   "score": 28,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESnQEBxCJF16qd82NTVkL2qxa62Zljh8401qIJr7SBWfwtEBQVL2FSFrFvjZX9J2KZ2bU22_e8Jrg4jxmFkeGytvlNsV39eZakWdG-YfTkx7i1wbAH366MnCw1PJWuj6bOsUJHhfavekf5q3m_T99GE4tOupCS_bTF7da2RER-GPCRrC0u5G_VJZFtNUFpBUVGbA82_2ayUUlcwvOHpS6R&gsessionid=AN0iuHMTp8KrdW2MDk1PkO03i1YzISdtTpZkVDdOK2eXoadoVg6R_w",
+   "platform": "reddit",
+   "community": null,
+   "title": "Prospecting via the \"contact us\" form on prospect's website",
+   "snippet": "I find cold calling is the best way to go. which can reveal people's work phone numbers too.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 90,
+   "queries": [
+    "find phone numbers of prospects"
+   ],
+   "bestPosition": 5,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 58,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESgAEBxCJF1ysuM8sSW-9YbrtJkvAoMPK0WDyFVxjHZaRP8ehOtLMhHnIc2h70knUtatpYyaZxOjm1X3WArzsUPyLSXaS4hL5Em4zUC74fXlDWmPKYpm5obDUsu_8D5XRR4qQO8x39MTJR6Hu83zruZYHiQimHfOnZ0c3PGA2mKlCuxQ&gsessionid=qe15XNv-ps6vEOglkdd-e3n1GpbggMSIZlw1WwBIcWkPJluajcKYvg",
+   "platform": "quora",
+   "community": null,
+   "title": "What is the easiest way to clean an email list?",
+   "snippet": "What is the easiest way to clean an email list?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 40,
+   "queries": [
+    "best email finder tool"
+   ],
+   "bestPosition": 5,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 58,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESgQEBxCJF10qJNOIJ_IqzU3V3jlLJ5cTovJqE8KC4azSUd4lt5zuyCCOJECA6U9021vLtSO8AZK9meRIpPA2SjQytq4h4jPbWiO-80cx6H9iSHX9dtGshz727sw8aa86Ul304sxkLu_6538tLVUqmjV4yf5zFmqXqGQBpXQl4hu0qUmQ&gsessionid=C3xB-Kk7VaRcLLcdrzQSrfziWVNHsE9ImiKnTShgjf_zGOe7UVMaLw",
+   "platform": "quora",
+   "community": null,
+   "title": "Why do email addresses become invalid over time?",
+   "snippet": "An email address that works perfectly on Friday can permanently vanish by Monday afternoon. When an active inbox suddenly dies, it is almost never a ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "how to find someone's work email"
+   ],
+   "bestPosition": 5,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 58,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAEShgEBxCJF1_xdMPb-vM17h6yzQlMgiYnaAblwvJFidL9wew4q7Mz0LnQWrfrFcYQFTmSF5aPlOL5YXetL-Is1IT1ifTuFzMMlewbtQL6AcGVmyNoouk7D2ml5EK7aXpRYyCoJWe0Uj9mqhT-o8VKV6aR5sCnqjOi6CbLbU0il5WiTKKaebsBU7A&gsessionid=0cFYN7HOuxYU5jcpPX4W4ZEg4Yvur9gfE2w9dr1zDYlJJIqYgxxwUQ",
+   "platform": "quora",
+   "community": null,
+   "title": "Which B2B lead generation agencies guarantee results?",
+   "snippet": "Global Database helps to discover new leads and industry prospects, offering top executives' and firms' contacts and other valuable details",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "best B2B contact database"
+   ],
+   "bestPosition": 5,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 58,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESlwEBxCJF16JbeGGzfsanwseVX3xbD1I8UXeMDKYgQfK-niFenwvlw5IlW-z4JXNvAbYwdV4oEiEx-OiQiV55CpN8rDLvANgKQJgCI_Mh7twJLPQffpSwai09nScZM-_5S7uBTfAkAdZN66yeujlhQE6HuAi6ksS7Tw0avvUnY9w3cyUMwGvyuo-irfmc0Vu6KdLncs6DULrG&gsessionid=Z9OMYJyXbGDb5KPp1Yied5x4DYb75eQ7rBmbBXuXbHS3d3fWhMSsGA",
+   "platform": "reddit",
+   "community": null,
+   "title": "whats the best chrome extension for linkedin email finder?",
+   "snippet": "right now we're looking hard at Prospeo and Apollo. Prospeo caught my eye because they verify emails in real time instead of just pulling from some static ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 8,
+   "queries": [
+    "best email finder"
+   ],
+   "bestPosition": 6,
+   "competitors": [
+    "Apollo"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 66,
+   "rank": 10
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESogEBxCJF18k-zz0XW6CxFqnO8sRA20ufjdFk7-kDOVRab5dSgDxbSnMThB-4Ad2zDatGyBCinCI7clT9o6Dnr3nRuRybqeQRIud6catvJntORSylbosPIf7y6bBcG-JUObhTvDccQSYu3Qxzxyo0Dc_X1vjPvuozkGunzq_FUYFh6g3-pd_Xrer9RSPXcvM2JJc0slgctMJMM8VNDi4t57w--hA&gsessionid=wxsG6NfS3VDdC3GLp2xsu9rx9HHN3ubtEytRgR4SzpCZCRwmLapcgA",
+   "platform": "reddit",
+   "community": null,
+   "title": "Self-hosted alternative to Apollo and lemlist for outbound ...",
+   "snippet": "Self-hosted alternative to Apollo. I developed a service called LeadAce. It does outbound sales autonomously. The license is Apache 2.0 with a few changes. $5 ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 2,
+   "queries": [
+    "Apollo alternative"
+   ],
+   "bestPosition": 6,
+   "competitors": [
+    "Apollo"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 66,
+   "rank": 11
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESoQEBxCJF11G5o-WQ-E-0XaEo2yzJWmaJeK-EjjkN5muqxfeu6dp3Sr-zM4xhcX_vVr1TOAMNd900WjD8q3YjWcueJkZt64AwdSo1jZpwNlxFyy0N2q9i-8KU5rGwArcDuB8cKH_BbnzQ1-tHq4ue49u0E6jd7TFIj-FY9bHC7QdMsgC7ciT3WiUzwHoi8ANRnhDat_6HeMwNJR6SVuI9dmY8Hg&gsessionid=Jvq8kCMyIPLsTPPYUVmQDfoiWP3d1nw0i7szcuFleV8_0iiZiqdfIw",
+   "platform": "reddit",
+   "community": null,
+   "title": "Prospeo vs UpLead - which one has cleaner data in your ...",
+   "snippet": "Apollo, ZoomInfo, and Cognism actually cost per record. an alternative to ZoomInfo, uplead and Lusha through cold email campaigns.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 2,
+   "queries": [
+    "Lusha alternative"
+   ],
+   "bestPosition": 6,
+   "competitors": [
+    "Apollo",
+    "Lusha",
+    "ZoomInfo"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "comparison",
+   "score": 78,
+   "rank": 2
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESowEBxCJF1wPFmh_78n_sZfYDUPlk2_5fxyFcX8Ee_Id-ttGKtkl-Aj5ZnVa2cy_q2zvhXoiBWDYxF-rS797L0GV5iQKcEbVzFnXWCBhAFHxhwZFiiM7Lhv3qu4m3sdldhChHwxih-dhwLbQ9FJQ7vbdzeD7DwdPE9PtM9NGM0BH_CeaHDiik0KGqqHZ_5n9UYRg2jIy8YxDI3SMgqtON6h7tP6eD&gsessionid=fCDJfk6L6ERCmRQrp8wgeMQkZ9QOyQBw7jb_ISGtAofYx5nPHdHBKw",
+   "platform": "reddit",
+   "community": null,
+   "title": "Where is everyone getting the “hiring managers” email ...",
+   "snippet": "if you can find the actual manager, a short note can work, but blasting guessed emails usually just lands in the delete pile.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 40,
+   "queries": [
+    "find work emails",
+    "recruiter contact info tool"
+   ],
+   "bestPosition": 6,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "other",
+   "score": 28,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESlwEBxCJF12Yh-azJmKNuw8DAwW1wLxf0_5IMoSQGQIVTSRWkcCtEjTYr9MdSkm3n9iHef0-mSEB5LTTe4DBoeclCjG-GNYR4bK9rqlEt-MGivvonwRZFRLtak6Rq1A_sMWTM-hlWouKwIB6UR3CXNsno2Xt1I4zdchVau1e2PsmHqpbaJ4xw03lglXpfKynxGgXteHv7Ge8r&gsessionid=fLL0rKM5V7_iPz-be1AyGcI0gY34XZjrkvqeoJYxsd_uXCkOTF-G2w",
+   "platform": "reddit",
+   "community": null,
+   "title": "I compared 3 AI outreach tools as someone building one. ...",
+   "snippet": "I’ve been looking at AI tools for customer outreach because I’m building in this space too. I work on PumpGTM, so treat that as my bias up front.\n ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 10,
+   "queries": [
+    "lead gen tool for small team"
+   ],
+   "bestPosition": 6,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "comparison",
+   "score": 54,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESlAEBxCJF19Eb23y0UaVYsGWSOZAlmY-1J3IPyEA1Vg0Z5lUVPXFpaQ_Yz7LJqlgTUiJeRmfa8sjXWeTW006vl19np94Nq5_Y2OlO-_6lP0MjEZW_Gqs0Q6Ctc5ABCGKHJLn4IcsOpo1EtIfugFsWtaZbDXwIOaMxIe3TVVRQ9qk-pxvo5ay2gyf0gwJOpoaM29-7lPp8&gsessionid=AN0iuHMTp8KrdW2MDk1PkO03i1YzISdtTpZkVDdOK2eXoadoVg6R_w",
+   "platform": "reddit",
+   "community": null,
+   "title": "Really bad list of prospects",
+   "snippet": "Most of the leads only include a name and a cellphone number. Wrong numbers, disconnected numbers, voicemail boxes",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 20,
+   "queries": [
+    "find phone numbers of prospects"
+   ],
+   "bestPosition": 6,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "other",
+   "score": 28,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESgAEBxCJF1_7g0Y13xIBuq8xsjlvTQUSRlaoUBqbYA-hp4UM39BROu8ytiCURsBFZmyEaGkR3d_r36G5LNyR8lgvlpcJiJhhDwi8wzqIC28hGDg-5R7C3xa_7aIohk3aatl7vSfruesubGGLzjaZBxmX1YaCZzhkkMQoEhXDW4AuWMw&gsessionid=qe15XNv-ps6vEOglkdd-e3n1GpbggMSIZlw1WwBIcWkPJluajcKYvg",
+   "platform": "quora",
+   "community": null,
+   "title": "What is the best AI tool for “waiting on” emails?",
+   "snippet": "Calendly is best for booking, Reclaim and Motion are strong for calendar planning, and email tools like Superhuman or Shortwave help with inbox flow.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "best email finder tool"
+   ],
+   "bestPosition": 6,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 58,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESjgEBxCJF13eCUH7-Cg6u07mlqRHNloZhP7jQ0v9oNmji3druKkZmwbOOZuAehLBtc8hClqs8p47-Rz9ErlJq4t-XauSF8gA7_Y2kTTGYbIBLh50la9SsnOdlR7dx-9d4y3fIY-AYIlAIhmiE-9o8PQRvBBiweuezja7NXpPmL__3X3VDUMx5x1p25YcsNjJB&gsessionid=0cFYN7HOuxYU5jcpPX4W4ZEg4Yvur9gfE2w9dr1zDYlJJIqYgxxwUQ",
+   "platform": "quora",
+   "community": null,
+   "title": "What is the best way to manage hundreds of business ...",
+   "snippet": "What is the best way to manage hundreds of business contacts?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "best B2B contact database"
+   ],
+   "bestPosition": 6,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 58,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESmQEBxCJF1yq-_ZH6T5yv6rBuZMD2EO-iDFLLGPDIuNU_0UzAkvS5dPIdgKhH4Cs2kFBR_i77p7GmO0KvYqxLbBmgDkA4TPWbMXf0duBZ4kfHrBuVDZLRXSSWNr0_PAPaLivserG7azqCYhsr8910xT3_zCAgjdAz8kwzSZRLDR1LgzCXcxSlsalSxXFr2WUGfK6m5bLB1h2KhC8&gsessionid=DnWbMhg53A76byVvabLVwRlT8AEPD5Ob-AxSIS-lv-AI6q9_H95s_A",
+   "platform": "reddit",
+   "community": null,
+   "title": "Best in class data enrichment tool",
+   "snippet": "If you want simpler setup, FullEnrich and Datagma specialize in email and mobile waterfall cascades. For traditional enterprise coverage, combining ZoomInfo or ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "ZoomInfo alternative"
+   ],
+   "bestPosition": 7,
+   "competitors": [
+    "ZoomInfo"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 65,
+   "rank": 12
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESpAEBxCJF19uLCLspVYPJmPeMwGnsBgO3rsiawXGNCrGaaYoHYwoP78D9xk_BWkSbZ4BFUi-iNSI1APPIGJ5wUrybEbzxpvkXT5UOi6NvTwB2C-tdCRviZAPtF_I57dmwaOkPF70jKHP_GA_v3uZUgrt0mVHHUWukcn3wYe8RJeqyKQOASDLf2kfgHt_SOKAmgFLGjkrCVN2k6DRXnmgIQ6M-GyXWmA&gsessionid=fCDJfk6L6ERCmRQrp8wgeMQkZ9QOyQBw7jb_ISGtAofYx5nPHdHBKw",
+   "platform": "reddit",
+   "community": null,
+   "title": "How do I find someone's email when I only know their ...",
+   "snippet": "Is there a tool that gives work emails from name and company? How reliable is it? And is it okay etiquette-wise to cold email a hiring manager?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": null,
+   "queries": [
+    "find work emails"
+   ],
+   "bestPosition": 7,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 57,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESnQEBxCJF1wFJ97BDbgI5QZi_9CVL8m7a8TZiGYBTUKURqFhqXtREdOw_g39B2sejF7PgvHR7HDuM2R9A0vI88KBI8I96JdQ1jrjTvTjzSdM5ClxDttg9_9Wljs66PBQZlp0JVxhEt65LyK74L1TmxM92NMM11pd6FjaxWRvm5MFjlmNjhSn3ILaRX1lHcOsuv-8p1qJ0K_4MN3qXNDSk&gsessionid=fLL0rKM5V7_iPz-be1AyGcI0gY34XZjrkvqeoJYxsd_uXCkOTF-G2w",
+   "platform": "reddit",
+   "community": null,
+   "title": "The best tool to generate a list of highly targeted leads for ...",
+   "snippet": "Top tools for B2B lead generation: Scale Intelligence is great where it builds targeted lists based on active buying triggers. It monitors 75+ data sources",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 6,
+   "queries": [
+    "lead gen tool for small team"
+   ],
+   "bestPosition": 7,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 57,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESgAEBxCJF187UynIznMfmroJUm51LNUa42nfOTL9_Jy0Uf_nkABceV3y3aZ7o57Ld7bCHXD3_-VA5wfUrjLh_41yxj-D89CcBkQ7E2L_K0ZqJdhaTS8cjpnJys_cJ_Rlkym_Wa_ZQ0QztcnDsXNhCzO1s5kMqkO1I_Fq0NAwFTxp-Cg&gsessionid=aE7BpMyXBe7kYpnA67vlx1cRP1ErKTtuJI5BWyGOU0fyoNImcHe_ng",
+   "platform": "reddit",
+   "community": null,
+   "title": "Sourcing Tools",
+   "snippet": "Recruiter or Lite. HireEZ has issues too when it comes to certain things like AI assisted outreach and inaccurate contact info, etc. Just a solid sourcing tool",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 40,
+   "queries": [
+    "recruiter contact info tool"
+   ],
+   "bestPosition": 7,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "complaint",
+   "score": 47,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESmwEBxCJF16IFkppOv4x28106gnFDAwhS38wF8bVUXwuYwtRn8dSX5pWwJVFme3ttfEnoDINu6wIGkEMLNNYLuX6tranXchI--7P98QMDJm-J_q9JjckZ-5KnTAPaaltigoenIkr1VwPPLcrInCU4jyckpuy8OB2ViDlS0iXNqyTJ4T4OZAcRlFgwhQGByxLZj1-ArpGnAH_L_nY2sw&gsessionid=AN0iuHMTp8KrdW2MDk1PkO03i1YzISdtTpZkVDdOK2eXoadoVg6R_w",
+   "platform": "reddit",
+   "community": null,
+   "title": "Cold calling 200+ prospects a day — what actually ...",
+   "snippet": "I've been doing outbound sales for the past 4 years across US, UK and Australia.\nFew different industries and markets, and I'm starting to realize ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 60,
+   "queries": [
+    "find phone numbers of prospects"
+   ],
+   "bestPosition": 7,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "other",
+   "score": 27,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESnAEBxCJF18DqWV_ifHrVCf0yV0SXWPIYUu-zbPd6fAARXzDPYcnsJUmmuxg9Qi1AFu2g1V1u--ciRXzhWntK7Niir-uVUUMYh99nTVVtCvul9RdUWZjQKY_bmmtDyMm9tXsOQVVZHBGNbaLbGPOvQx_2CH9JdnAgpI2-BKQVQBPzI1OXq0BsL8q1etCocNvUpkJS-bI4O5oUEB0GLis&gsessionid=qe15XNv-ps6vEOglkdd-e3n1GpbggMSIZlw1WwBIcWkPJluajcKYvg",
+   "platform": "quora",
+   "community": null,
+   "title": "What is the best AI tool for separating urgent messages ...",
+   "snippet": "An AI email assistant like Superhuman AI or Shortwave can do that, because not every email marked \"urgent\" deserves to interrupt your lunch.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "best email finder tool"
+   ],
+   "bestPosition": 7,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 57,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESuQEBxCJF135qD2TAd4i0BxUPGb5IYGBac4MUT0-AJWVNJi35g5aoBposO6Uf6EqaMtipnXEUAfu1m3Om75q23B51SBH5ZWlw8C2YP5aX52QzaIacvG5gKLwrlFQbr-4i2nkWaR1FK1Mz3D5ZJC2xZcAqja8dabsfj9fL-P5WdKGRfMKiJ73EkJMHiVIYkPJqIiLX8y-JLZ238LEAnviKs_ACFxbinKkgmqEj8UO6xC7QP8PxVcluuIAukQ&gsessionid=C3xB-Kk7VaRcLLcdrzQSrfziWVNHsE9ImiKnTShgjf_zGOe7UVMaLw",
+   "platform": "quora",
+   "community": null,
+   "title": "How to retrieve a forgotten email",
+   "snippet": "How do I retrieve a forgotten email? I don’t remember what it was called or much other information on it.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "how to find someone's work email"
+   ],
+   "bestPosition": 7,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 57,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESlgEBxCJF123JIv_Bu55YkiFInuClc0DkmdwIax8cATjJDQhr4c1wqXn7F37pPbcHN5itbgTwGHSGdza6DLaGK0FUvatdCpJxFUghg_IdWXnTskMFOPQgxWOB9-Sdi9U2HapC826eU2eYCal8FTaVH5xtTbV4msD7sHJAzsQeimaPMjs-ShjOgOg5cN5hL0dgKwAj_jHCtT8&gsessionid=0cFYN7HOuxYU5jcpPX4W4ZEg4Yvur9gfE2w9dr1zDYlJJIqYgxxwUQ",
+   "platform": "quora",
+   "community": null,
+   "title": "What is the best way to follow up with B2B leads without ...",
+   "snippet": "What is the best way to follow up with B2B leads without being pushy?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "best B2B contact database"
+   ],
+   "bestPosition": 7,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 57,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESngEBxCJF1-99fV-jxf565ut2IsGCpsiDw303WeusNp19X14_51uDrNSCqSf9nhzyQPsWdK0G_-A-GnbVCKUXss6KgD10zCc3phPtDgI28l-YQTHcPvsQTGGYJ73jcwYSJa2uMpKFgFNxVXhP6GzOO9EzzMxon0JpmIYEH9nd3zzLvQw5TAZcyT7FXLAtL0RmrjfWq-fOaWa7rKY1Frk4Rg&gsessionid=Z9OMYJyXbGDb5KPp1Yied5x4DYb75eQ7rBmbBXuXbHS3d3fWhMSsGA",
+   "platform": "reddit",
+   "community": null,
+   "title": "Tested three tools to find the best email verifier for B2B lists",
+   "snippet": "I tested ZeroBounce, NeverBounce, and Kickbox using the exact same CSV. On the clearly valid and clearly invalid addresses, all three agreed almost perfectly. ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 20,
+   "queries": [
+    "best email finder"
+   ],
+   "bestPosition": 8,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 57,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESmgEBxCJF16Ojw3l-BbusZ61_0w3splBI1tCTQtHYOtr4SFNzhuhB1rtcR_1tpmQ_fOnK3RSiVcJGbDtT26d9TUwCrGMlAmpZny0mFoe5fzV2xB2Ra3q0KOJbh1_0sb8HfWDQx78mrZbEjj8BEH2Pa4TXQB-ZVxLDODi6vCmhORkiqAaur3712FsIC4d_iHoOECaF0j_npMWqJV-T&gsessionid=Jvq8kCMyIPLsTPPYUVmQDfoiWP3d1nw0i7szcuFleV8_0iiZiqdfIw",
+   "platform": "reddit",
+   "community": null,
+   "title": "apollo vs seamless - tried both, curious what your ...",
+   "snippet": "Autumn AI vs Seamless.AI - and why Autumn is the best alternative in 2026 for accurate B2B contact data, lead generation, and people search. Seamless.AI vs ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 1,
+   "queries": [
+    "Lusha alternative",
+    "ZoomInfo alternative"
+   ],
+   "bestPosition": 8,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "comparison",
+   "score": 53,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESpAEBxCJF1xe4FKaqpTud5WmXruCqb2IgY6MxOJZaIUZ166bLMBwbNu2WnWMF-Ve0TGnQvfXwXdqVrD7cKTxXgzz50GqYiLHeV8RGbFRQ9BKlWQKyLS7QKzZRqvCSbbtkJq0NTfk4ndTYBJBXpdxvi3wGVV-pdOtHbU7iIeYp7LmKMmLvfsnzt_JMOWP0OTyJTO8X42EwHtaHsimVAGdTL5rzEBdhZA&gsessionid=fCDJfk6L6ERCmRQrp8wgeMQkZ9QOyQBw7jb_ISGtAofYx5nPHdHBKw",
+   "platform": "reddit",
+   "community": null,
+   "title": "Tools to find someone's work email based on a personal ...",
+   "snippet": "Discover actionable tips on lead research, data enrichment, inbox creation and warm-up strategies, sequencing emails effectively, deliverability hacks, and ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 2,
+   "queries": [
+    "find work emails"
+   ],
+   "bestPosition": 8,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "other",
+   "score": 27,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESowEBxCJF1xuH3HqF4jey9MIGvSTWbpYsg2yhn6qFmPEdQUJD2ycEqPgfumIDtwZH8bCrMI3z6BUe7V4QPtbbHbQzN9BxvDBZeMuWObJriJRHlduN7ecUTuf69bQ1eLzoJiTsvinfBjPy4_XG_lPnxgT7AMsMK9YC9OmbrFXuhacTMUwcHR626B2VwaMcGcSnq2rUlULbPrrS8w1iyi6gP-AWVt81&gsessionid=fLL0rKM5V7_iPz-be1AyGcI0gY34XZjrkvqeoJYxsd_uXCkOTF-G2w",
+   "platform": "reddit",
+   "community": null,
+   "title": "What is actually working for B2B lead gen right now?",
+   "snippet": "Most B2B businesses hit a point where nearly all their new revenue comes from word of mouth and it works well while it lasts but every month you watch ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 20,
+   "queries": [
+    "lead gen tool for small team"
+   ],
+   "bestPosition": 8,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 57,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESmgEBxCJF16U3u7Hq2yO4wLbdt4gxsMkASkcIXtMBUayz7rnMyFJE1IugDwREdqSJpN7sJuoQ_QyBR-0R6QOUJKBFx5AvQWZL_sbcTt85a0g5hbHlP9A3_Pr4ju8ivCQ9WQ2Lh8qq1QRQfusWztLM3_xH-TTOEmikPjnApkfv3MSbT7XUzwVGbqDLotInfgrUlkiFjq3e__vGJj3e&gsessionid=AN0iuHMTp8KrdW2MDk1PkO03i1YzISdtTpZkVDdOK2eXoadoVg6R_w",
+   "platform": "reddit",
+   "community": null,
+   "title": "How would you prospect named list of new logo enterprise ...",
+   "snippet": "Just started a new position as a new logo AE going after enterprise sized accounts selling software into the financial service industry. Coming from ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 10,
+   "queries": [
+    "find phone numbers of prospects"
+   ],
+   "bestPosition": 8,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "other",
+   "score": 27,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESpQEBxCJF14hWYyYxc2bzQxPT_YSEYOsjsdl4ajCrQ09xA5yfOf9uRAeaf6Svq0w7a4rcokFFazfNQ023xQiEWrXoIKXSXx7f16T7Eo1QtXUxemJMH2Ys2xY_g4czz2r0FVu1q8xtEJCcYTD2pxwpkE5oK7KcaR7AMIFEgSMFV-mmFCt97mbVRfVPvq_qaa_UrIJMxpVvjKsfQWWwOjnA77D86qyBWjI&gsessionid=C3xB-Kk7VaRcLLcdrzQSrfziWVNHsE9ImiKnTShgjf_zGOe7UVMaLw",
+   "platform": "quora",
+   "community": null,
+   "title": "Why do people still list email addresses, but no one has ...",
+   "snippet": "Why do people still list email addresses, but no one has used it in 15 years or more?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "how to find someone's work email"
+   ],
+   "bestPosition": 8,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 57,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESewHEIkXXlPh_AiNp7jHbHtCPUeQIeEq8lln040afnht0zipzcwZmTfBo2NBuV8s938biiusn3nXncMM1GcHKdnHwKS8dgXZWbaU3kkhpocrsriN_NrZ_2pP1qZjs1Qj7rbgWESsRO93cvJQH1Z_zStemCRTent_pEMiCGg&gsessionid=0cFYN7HOuxYU5jcpPX4W4ZEg4Yvur9gfE2w9dr1zDYlJJIqYgxxwUQ",
+   "platform": "quora",
+   "community": null,
+   "title": "What are the best B2B outreach strategies?",
+   "snippet": "What are the best B2B outreach strategies?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "best B2B contact database"
+   ],
+   "bestPosition": 8,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 57,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESowEBxCJF16RUYcNVL1Z3ouv8a7VAAbbUWeW87VlNKUo3POoTMqESV2_dLSKnLiceoZOUJGbAaWKmX2TEw9caud5Str8jjjTHQTJEWfAmDoI7ldiW88jxJJT2FrPAnGkaPPPiZAqs3Dm4PwWPrxJ7IJCHrz1gMULhRtt2vbWgnDcm3gkDvi9DO63_HnN9KisvB9qnG2wQHRzRFWA1vjE-5A7ymedD&gsessionid=Z9OMYJyXbGDb5KPp1Yied5x4DYb75eQ7rBmbBXuXbHS3d3fWhMSsGA",
+   "platform": "reddit",
+   "community": null,
+   "title": "Reverse email lookup that a non technical person can ...",
+   "snippet": "Most of what I find on google is either a people search site that returns addresses and relatives, or a listicle full of referrals links.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 10,
+   "queries": [
+    "best email finder"
+   ],
+   "bestPosition": 9,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "other",
+   "score": 26,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESlAEBxCJF17aJi92ELFBZRm8vR6PWUFYdYA5ZHPa8lbAXJ9RGkYQe817Hxmbvoz3Xo3aIPu2FjoB8fj_ye2e_4Z_ULymo57AMxkCFA54vNJ2fQhwHdZZL6HmaQ33ISLqJdHfQtrlWuUYhrVpqy0CAdot57TRrpxT3VMEz_fQMvOHiERjfkovavtWT4wmwYCTyljlD4B6F&gsessionid=wxsG6NfS3VDdC3GLp2xsu9rx9HHN3ubtEytRgR4SzpCZCRwmLapcgA",
+   "platform": "reddit",
+   "community": null,
+   "title": "Is there free alternative to Apollo?",
+   "snippet": "I am starting in sales and before i earn, , i am looking for a free alternative that pulls out company profiles, contact, who to contact, some tool that ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 4,
+   "queries": [
+    "Apollo alternative"
+   ],
+   "bestPosition": 9,
+   "competitors": [
+    "Apollo"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 64,
+   "rank": 14
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESpAEBxCJF1-AGmZ682CDgwfR4stjYDPul1fI1lygec2zgXb0RJmmtaCmiEOdq2ao73NW2HB-x9LSyEnrSQTeE181rKAx2F_yZXZSOjg8U0uHLkrCE0tr-yvslDRbF36MqknxblF1dbkGBpb0xma7P8gY0exneiQ--W0VBt9Rq9ZoeKZOv-w9Xx2KwFLx5TxVVvd8mhjVKXo_EdiaiQtqB78CtvULRuw&gsessionid=fLL0rKM5V7_iPz-be1AyGcI0gY34XZjrkvqeoJYxsd_uXCkOTF-G2w",
+   "platform": "reddit",
+   "community": null,
+   "title": "Is anyone actually finding good leads with Claude or ...",
+   "snippet": "FYI I founded Evaboot, so I’m in this space every day but I’m asking because I’m genuinely curious what people outside our bubble are doing.\n ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 20,
+   "queries": [
+    "lead gen tool for small team"
+   ],
+   "bestPosition": 9,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "other",
+   "score": 26,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESigEBxCJF1__ZMno692Cz63pMsarzTp8wj87i6dD8JFl86l_yPKNNpirkANqGC-cAtq5NbXkjJJ1trh5GOtVLZYVnisWLgvdiH_t0pArBc_5moIbtL9XWgQFU6N05FgBeNZNrgWQVuNl9oFYEBWgWbXevfnPMMIORZ_XxiCqowTB9Kas36dHoALcAWVg&gsessionid=aE7BpMyXBe7kYpnA67vlx1cRP1ErKTtuJI5BWyGOU0fyoNImcHe_ng",
+   "platform": "reddit",
+   "community": null,
+   "title": "What tools are you using?",
+   "snippet": "Gamma for presentations. Apollo for prospecting and contact info, their AI is a life saver bc the tool is robust and tbh - a lot. I don't use ChatGPT ever ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 40,
+   "queries": [
+    "recruiter contact info tool"
+   ],
+   "bestPosition": 9,
+   "competitors": [
+    "Apollo"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 64,
+   "rank": 13
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAEShAEBxCJF1_X69n6AbOzRghTzMuJO7bQZ0vy11D6svpy89_OgTq0nf-I5CS15mWxmXqZqMHj2xlUdkqb1-DuqD5pfOxfPfxDyL2eun27IXkS0UVQ0YaYc7YbCuw2_hox_Z-HwK4WFu-mAopzAHtv40Ah5Zj_pS7GNuRQ73nKNe0YZ6fHm24k&gsessionid=AN0iuHMTp8KrdW2MDk1PkO03i1YzISdtTpZkVDdOK2eXoadoVg6R_w",
+   "platform": "reddit",
+   "community": null,
+   "title": "How to prospect in 2026?",
+   "snippet": "You send an email and often gets quarantined with the new modern filters\n\nYou try to call but people don’t have or answer desk phone anymore . You could ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 70,
+   "queries": [
+    "find phone numbers of prospects"
+   ],
+   "bestPosition": 9,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 56,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESiAEBxCJF19HIqqy9mN6-4b9MRODXUxEmRHk-n5T-Mb2NcPyeKwIDVe68HhbjCpL-SHSOcwjna3y26N-z6vXxFyPdTEJMJcfZjWto5nu3339STTSrNMaVFL4EAh3s4qOo0HpLUU8CmN5NLWGw40ycwWr5qWkfFPtibjUNWAEOrqkFe-GqJr_70SBD&gsessionid=qe15XNv-ps6vEOglkdd-e3n1GpbggMSIZlw1WwBIcWkPJluajcKYvg",
+   "platform": "quora",
+   "community": null,
+   "title": "How do I build an email list from scratch for my brand?",
+   "snippet": "In the B2B side of things, use tools like Snov, Hunter, Findthatlead, etc., on top of Linkedin Sales Navigator and build your email list. - (works well - ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "best email finder tool"
+   ],
+   "bestPosition": 9,
+   "competitors": [
+    "Hunter",
+    "Snov.io"
+   ],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 72,
+   "rank": 4
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESwAEBxCJF11YLyY6ii8vu8CLHkwmu8mSj4YJaXXlRdMhFykbrIuWMVk2gBsn8-WK9UNe3jjRLSabh_OuuZ1nkGE0cD1Q1CRvdKcOk_fJ6GilojJrbD7f65e0fYyeo2NqIaqEtv5AtUuowo91-xlKanaYC0_Y-gfsTYnZ5KWGKiN6UKvxelfaV7mHfs9tq-Htzl5jWnoorZI23c_G7YI2kdVpeGF4Ol1XTukiUcoUfT8d8sHdpB8mJQI0LwnEkaNFO-vw&gsessionid=C3xB-Kk7VaRcLLcdrzQSrfziWVNHsE9ImiKnTShgjf_zGOe7UVMaLw",
+   "platform": "quora",
+   "community": null,
+   "title": "What are some sites that I can type an email or phone ...",
+   "snippet": "What are some sites that I can type an email or phone number into and see all of the services subscribe to it?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "how to find someone's work email"
+   ],
+   "bestPosition": 9,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 56,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESkAEBxCJF11idu33zzo3BfBq0PVMyb3g5o3uk7jOQyX1lZWfB6LrHkNZKPmNEAQzP--FbVXSkqza-nS3gP30TnnJ9woyVR8VTO6ww9VHF1Ns5z0jNR1jvxv1ZCVXBpNSolxpK1vM2DwY1zkH8B3sVSOy5xJ8OErqP4ajBXF8UsCbfBE_QL7wjX6OsdH913hxpjUo&gsessionid=0cFYN7HOuxYU5jcpPX4W4ZEg4Yvur9gfE2w9dr1zDYlJJIqYgxxwUQ",
+   "platform": "quora",
+   "community": null,
+   "title": "How can B2B SaaS companies use SEO to generate ...",
+   "snippet": "How can B2B SaaS companies use SEO to generate qualified leads?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "best B2B contact database"
+   ],
+   "bestPosition": 9,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 56,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESoQEBxCJF19G-5pm2mRTLlQcnbjA_YQhCG0pUBQNEdhl4jqKsaV4D1OVQjA1DZ5YAR93lKryiWDMlZ0xgg4c0fWGVCLxDWtHVCp4NVXP9xHIVCr6r3RxeIIPSy_qh6fFatlMpIsKj6KSZZg3p2IAJfl7t6HAj85Co5oUWG1oCe6whZVwOilFKlMjxYDDcyfeC4oQLg7Z8WnsdDtU6CZlJCn3qUQ&gsessionid=DnWbMhg53A76byVvabLVwRlT8AEPD5Ob-AxSIS-lv-AI6q9_H95s_A",
+   "platform": "reddit",
+   "community": null,
+   "title": "leadiq alternative that's cheaper but still solid?",
+   "snippet": "I've been on LeadIQ for about 8 months now and while the chrome extension is smooth and the data is mostly accurate, the pricing is getting out of hand.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 6,
+   "queries": [
+    "ZoomInfo alternative"
+   ],
+   "bestPosition": 10,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 56,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESoAEBxCJF18f2cg_KSvCeH_VGIpjaEe1Fgv8DF8cMUzVsUM878czPzHo5VMtPFqOSR4JF_H0vdxif99uE8nxs40Q53fzfNzgM86wN7FrTTT4uZ8rvIA3K7YjmCI-1VwsJBuVg7420AyJQhP_BJm6_xDgN52uiHT0Vacth4yKM4IFbMIszbtGaccBagoiPVZwyPr-YSsQalHAI4g9sC1BifDHI&gsessionid=fLL0rKM5V7_iPz-be1AyGcI0gY34XZjrkvqeoJYxsd_uXCkOTF-G2w",
+   "platform": "reddit",
+   "community": null,
+   "title": "What sales automation tools are you running? feel like I'm ...",
+   "snippet": "Prospeo is affordable for small teams. For sequencing, try tools that connect directly with HubSpot so you only need to manage one contact database. When your ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "lead gen tool for small team"
+   ],
+   "bestPosition": 10,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 56,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESoQEBxCJF1zRXbNz-Q7oPIAR2GWgtFjUds3Z70k3x6xQsIiG1y0JBzJh1Rh9s0ZYshE7R6P4LZiigoyvKBPWlTnwOLeYFvo-4BMdKnaj4NW-hzzrJ5H_4shsEeVaOlI3AaFRNhXiXTZ9rPYEebLUVGAupGCxfbJvEhgQVh_UspL3cmlGt-GV5EJG9JKWC5_8KjUy5Y_8hLcB_q1J9rxDeCiTBOA&gsessionid=aE7BpMyXBe7kYpnA67vlx1cRP1ErKTtuJI5BWyGOU0fyoNImcHe_ng",
+   "platform": "reddit",
+   "community": null,
+   "title": "Looking for FREE tools to find HR/recruiter contact details ...",
+   "snippet": "A free tool to find HR, talent acquisition, or recruitment contacts. Ideally, publicly available business phone numbers, work emails, or recruiter LinkedIn ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 2,
+   "queries": [
+    "recruiter contact info tool"
+   ],
+   "bestPosition": 10,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 56,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESngEBxCJF14UURAFD7d7LDy6wQb2vD8SObo8eGbAO8UPCfGQ-DT_z1Dmm4-Tp1WcJ5J4LzcZPBe9b_OaxzcoWmr-GT9IAove1wc1FK7DtDaIY2p3AaTMep985yg6YWX0lLY-B3mSGPzWeubVO-T5n2M_FRwtCxboDKUjeuDne3zs8ggZ_ZlJPjb1_ZScDwjSaVxd5Q61063Ksny4FZiCJ9A&gsessionid=AN0iuHMTp8KrdW2MDk1PkO03i1YzISdtTpZkVDdOK2eXoadoVg6R_w",
+   "platform": "reddit",
+   "community": null,
+   "title": "How do your organize your prospecting list in B2B?",
+   "snippet": "A big part of sales is having a list ready to go before you start the day otherwise you end up wasting time thinking about who to call/email, etc.\n\nWith ...",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 40,
+   "queries": [
+    "find phone numbers of prospects"
+   ],
+   "bestPosition": 10,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 56,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESugEBxCJF16PCHOOseHdqQzKn5dtAa4o_iKqR34vF6ErOB2B-knVnfNhPIMt-3vqkL4_PObtxzc9LQkd4cITPFLfyujpWd32mg8lRPZPMgs5B_rYOvpVO79JnNcIZvpq-dMjV5GyOFIvk8yL9v8mdUnm62poL5vIc3hq0IRcN0eUq00sqdW7DkWFz0Xgq673PoCBt1YKmoxTA4p5f1q-r9jT131r157lA8vIsD7AgRZc_5JDk91QJEmLjAWM&gsessionid=qe15XNv-ps6vEOglkdd-e3n1GpbggMSIZlw1WwBIcWkPJluajcKYvg",
+   "platform": "quora",
+   "community": null,
+   "title": "My phone is showing that someone signed in to my email ...",
+   "snippet": "My phone is showing that someone signed in to my email in another city. How did they do that? It wasn’t me.",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 20,
+   "queries": [
+    "best email finder tool"
+   ],
+   "bestPosition": 10,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 56,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESiQEBxCJF187MgeTHN6W56tgtC-Mx0M3cr0n9Ao-wHqrY-fE7tp5r8-8G-x8WkEgzmadAQXmz8TgNDRcjMZqdifgwUbTljd77Q2DFVmRBmJoIEmV3veEtXgBSACwqSWMcitd_U5J68YyCDDbV1C1ES-pK4zU6v_enyEirFAvYEMNX9uro3PA-UivD5g&gsessionid=C3xB-Kk7VaRcLLcdrzQSrfziWVNHsE9ImiKnTShgjf_zGOe7UVMaLw",
+   "platform": "quora",
+   "community": null,
+   "title": "Can you use “BTW” in a professional email or work ...",
+   "snippet": "Can you use “BTW” in a professional email or work message?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 40,
+   "queries": [
+    "how to find someone's work email"
+   ],
+   "bestPosition": 10,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 56,
+   "rank": null
+  },
+  {
+   "url": "https://www.google.com/goto?url=CAESgwEBxCJF15XABMtjwakuAFMAeIt0EJZHsMQ0SUL0i69lgOD45DC7oABQFEDRyQc6kTz64LTULsHUaWzU_QdUTA5p9CAHAfnV3Nl0B7yCmbDxhlLYwTzwrE0A1z0_u_bsekD4PowL7zLRNX2Ru4cS3Pvq4PL-OnpQQRTWisPQFwjK0BWdIQ&gsessionid=0cFYN7HOuxYU5jcpPX4W4ZEg4Yvur9gfE2w9dr1zDYlJJIqYgxxwUQ",
+   "platform": "quora",
+   "community": null,
+   "title": "What causes duplicate leads and contacts in a CRM?",
+   "snippet": "What causes duplicate leads and contacts in a CRM?",
+   "postedAt": null,
+   "dateText": "past 6 months",
+   "comments": 30,
+   "queries": [
+    "best B2B contact database"
+   ],
+   "bestPosition": 10,
+   "competitors": [],
+   "aeroleadsNamed": false,
+   "intent": "recommendation",
+   "score": 56,
+   "rank": null
+  }
+ ]
+}

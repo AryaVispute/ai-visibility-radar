@@ -1158,3 +1158,87 @@ npm run actions:mention-gaps -- --upload
 - `/actions/mention-gaps` now shows "Loaded from Supabase."
 - The public key can read the 100 pages but gets "permission denied" on `mention_gap_contacts`.
 - The browser check passes 29 of 29.
+
+---
+
+## 23
+
+```text
+Prompt 3 — Two small fixes, then build module 3: Community Radar at
+/actions/community. Same rules as before (real data only, nothing posted
+automatically, free-only, respect robots.txt and rate limits).
+
+FIX A (module 2): improve "Vendor blog" tagging. Mark a page as vendor if
+its domain belongs to a sales/data tool company (e.g. lemlist, Datanyze,
+LeadHuntAI, ListKit, and any domain matching a tracked or discovered
+brand). Rank independent publishers (review sites, media, personal blogs,
+directories) first, and show both counts in the summary.
+
+FIX B (all modules): the founder asked for "production ready". Make sure
+every module has proper error handling (blocked pages, timeouts, API
+limits), clear empty and error states, input validation, unit tests for
+core logic, run logs, admin-only actions protected, and a short "How to
+run it" section in the README. Skip anything already done.
+
+MODULE 3 — Community Radar:
+1. Find recent US threads where people ask for email finders, contact data
+   or lead-gen tools, using the existing SERPER_API_KEY with
+   site:reddit.com and site:quora.com queries (US results, recent time
+   filter). Use about 10 queries, e.g. "best email finder", "Apollo
+   alternative", "Lusha alternative", "find work emails", "lead gen tool
+   for small team", "recruiter contact info tool". Cap at 15 searches.
+   Do NOT scrape reddit.com or quora.com pages; use only the search
+   result's title, snippet, URL and date.
+2. Per thread: platform, community (e.g. r/sales), title, snippet, date,
+   competitors named in the snippet, and an intent label (asking for a
+   recommendation / comparing tools / complaining about a tool / other).
+3. Score: recent, clear buying intent, competitors named, AeroLeads not
+   named. Show the top 20.
+4. Draft a short, genuinely helpful reply per top thread with a free model:
+   answer the question honestly, compare 2-3 options fairly, mention
+   AeroLeads only where it truly fits, and ALWAYS include a disclosure line
+   ("Disclosure: I work at AeroLeads"). Use only facts from the
+   aeroleads.com pages already fetched. No invented features or prices.
+   Remind the reader to open the thread and check the subreddit's
+   self-promotion rules before posting.
+5. Page: summary cards, a filterable thread table, a draft viewer (drafts
+   admin-only), and CSV export. Add a short "Doing this for real"
+   section: a Reddit account in good standing, reply to 3-5 threads a day,
+   never use fake accounts or vote manipulation, and track clicks with UTM
+   links (utm_source=reddit or quora).
+Store results in Supabase (new migration, tell me to run it), add
+"npm run actions:community" and an admin "Run" button.
+
+Plan first. Then build, run it for real, give me a short simple-English
+summary with the top 5 threads, run lint, tests, build and webapp-testing,
+then commit and push.
+```
+
+**Summary.**
+
+**Fix A.** `lib/actions/vendors.ts` tags a site as a vendor in three ways:
+- a hand-checked list of sales and data tool domains;
+- a domain that matches a tracked brand or one of the 226 tools the radar discovered (review sites like G2 and Capterra are excluded);
+- the page heuristic (the article lists the site's own product).
+
+The reason is stored in `vendor_reason`. Independent sites now rank first, and the summary card shows independent vs vendor counts. `npm run actions:mention-gaps -- --rerank` re-tagged the stored run without new searches. The top 20 is now 11 independent sites first, then 9 vendor blogs. 9 new top pages got drafts, and all 9 passed the checks.
+
+**Fix B.**
+- Clear errors when Serper is out of credits, rate limited or refuses the key; 20-second timeouts.
+- A stored run log per run (`lib/actions/run-log.ts`, admin-only panel) for all three modules.
+- Unknown command-line flags are rejected.
+- An error page for `/actions/*`.
+- Pages read with `select("*")`, so they keep working before the new migration is run.
+- README section "Radar Actions: how to run it".
+
+**Module 3, Community Radar** (`/actions/community`):
+- **Searches:** 12 Serper searches (8 Reddit, 4 Quora), US, Google's "past 6 months" filter. Only the title, snippet, link and comment count are used; Reddit and Quora pages are never fetched.
+- **Redirect links:** with a time filter, Google returns many links as `google.com/goto?` redirects. Google's robots.txt disallows that path, so the tool never follows them. A person can click them, and the community is shown only when the direct URL gives it.
+- **Rules:** a topic filter drops off-topic results (the Quora "Apollo alternative" search returned Apollo space-program questions). Brands and intent come from rules; the score uses recency, intent, competitors named, AeroLeads not named, and Google position.
+- **Drafts:** a free model drafts replies. The code adds the exact disclosure line itself, removes fact ids the model copies into the text, and `verifyReply` rejects stray numbers, prices, links, emails and vote requests.
+- **Page:** cards, filters, an admin-only reply viewer with a "before posting" checklist, CSV export, and a "Doing this for real" section.
+- **Storage:** migration 0008 (not run yet) adds the community tables and the `log` / `vendor_reason` columns. Also `npm run actions:community` (`--upload`, `--redraft`) and an admin Run button.
+
+**Real run.** 12 searches, 120 results, 82 on-topic threads (55 Reddit, 27 Quora); 65 ask for a recommendation or compare tools, and none name AeroLeads. 15 of 20 replies passed the checks. 4 were skipped because today's free-model limits ran out, and 1 was rejected.
+
+**Checks.** Lint passes, 71 tests pass, findings:check is OK, the build passes, and the website checks pass (community 31/31, mention gaps 29/29).

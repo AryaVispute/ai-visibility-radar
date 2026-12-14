@@ -1,5 +1,6 @@
 /** Mention Gap Finder (Radar Actions module 2): domain types. Keep in sync with migration 0007. */
 import type { Brand } from "../../types";
+import type { VendorReason } from "../vendors";
 
 export type PageType = "listicle" | "comparison" | "review" | "directory" | "other";
 export type FetchStatus = "pending" | "ok" | "blocked_robots" | "challenged" | "http_error" | "error" | "not_html";
@@ -16,6 +17,10 @@ export interface SearchHit {
   url: string;
   title: string;
   snippet: string;
+  /** Date Google shows for the result, when it shows one ("3 days ago", "Mar 2, 2026"). */
+  date?: string | null;
+  /** Google's line under the title; for forum results, e.g. "10+ comments". */
+  displayedLink?: string | null;
 }
 
 /** One unique result URL with what the page showed. Public: no author or contact. */
@@ -35,8 +40,9 @@ export interface GapPage {
   /** Tracked competitors found (exact brand casing in the text, or a link to their own site). */
   competitors: Brand[];
   aeroleadsPresent: boolean;
-  /** The site is another sales-tool company listing its own product (heuristic). */
+  /** The site belongs to a sales or data tool company (see lib/actions/vendors.ts). Ranked after independent publishers. */
   vendorBlog: boolean;
+  vendorReason: VendorReason | null;
   score: number | null;
   /** 1..20 for the top opportunities, else null. */
   rank: number | null;
@@ -80,6 +86,8 @@ export interface GapRunMeta {
   facts: AeroFact[];
   userAgent: string;
   error: string | null;
+  /** What the run did, one line per step (no authors or contacts). */
+  log?: string[];
 }
 
 export interface GapResult {

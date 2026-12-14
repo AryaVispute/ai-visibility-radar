@@ -124,13 +124,35 @@ I decided this project would never pay for an AI model, so it can run every week
    - OpenRouter: create a key at openrouter.ai. No credits needed for free models.
    - Gemini: create a key in Google AI Studio and leave billing **off**.
    - Groq: create a key at console.groq.com on the free plan, with no payment method.
-4. **Add your settings:** `cp .env.example .env.local`, then fill in these variables: `DATA_SOURCE` (set it to `supabase`), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_SECRET`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, and optionally `APP_URL`.
-5. **Set up the database:** in the Supabase SQL Editor, run the files in `supabase/migrations/` in order: `0001_init.sql`, `0002_runner.sql`, `0003_truncation.sql`, `0004_analysis.sql`, `0005_pilot_runs.sql`.
+4. **Add your settings:** `cp .env.example .env.local`, then fill in these variables: `DATA_SOURCE` (set it to `supabase`), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_SECRET`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `SERPER_API_KEY` (Radar Actions searches; free signup credits at serper.dev, no card), and optionally `APP_URL`.
+5. **Set up the database:** in the Supabase SQL Editor, run the files in `supabase/migrations/` in order, `0001_init.sql` through `0008_community_radar.sql`.
 6. **Add the questions, models and brands:** `npm run db:seed`
 7. **Start the site:** `npm run dev`, then open http://localhost:3000. Without `DATA_SOURCE=supabase` it shows demo data.
 8. **Collect and analyze answers:** `npm run radar:run -- --dry-run` (a small test), then `npm run radar:run`, then `npm run radar:analyze -- --run <runId>`.
 
 Other useful commands: `npm test`, `npm run lint`, `npm run findings:check` (makes sure the findings text has no typed numbers), `npm run readme:results` (refreshes the key results above), and `npm run radar:weekly` (the whole run → analyze → insights pipeline in one go).
+
+## Radar Actions: how to run it
+
+Three tools under `/actions` turn the radar's findings into work a person can review. Each one runs from the command line or from a **Run** button that only admins see (sign in at `/admin`). Nothing is posted or sent: the tools make lists and drafts.
+
+| Tool | Page | Command | What it uses | Free limits per run |
+|---|---|---|---|---|
+| Index health | `/actions/index-health` | `npm run actions:index-audit` (`-- --sample 50`, `-- --no-db`) | aeroleads.com robots.txt, sitemaps, up to 300 pages | 1 request per second |
+| Mention gaps | `/actions/mention-gaps` | `npm run actions:mention-gaps` (`-- --rerank`, `-- --upload`) | Serper (Google, US), up to 100 result pages, free models | 20 searches, about 20 model calls |
+| Community | `/actions/community` | `npm run actions:community` (`-- --upload`) | Serper results for reddit.com and quora.com (pages never fetched), free models | 15 searches, about 20 model calls |
+
+1. Run the migrations up to `0008_community_radar.sql` and set `SERPER_API_KEY`.
+2. Run a command above. Each one prints a step-by-step log, saves it with the run, and writes a public snapshot to `content/<tool>/latest.json`. Admin-only data (authors, contact links, drafts) goes to the git-ignored `.private/` folder, and to Supabase tables that visitors can't read.
+3. If Supabase wasn't ready, store the last local run later with `-- --upload` (no new searches or model calls).
+4. Open the page. Visitors see results and counts; admins also see drafts, contacts, the run log and the Run button.
+
+When something goes wrong, the tools stop with a plain message instead of working around it:
+- **A page is blocked** (robots.txt, a bot challenge, an error): it's recorded with the reason and skipped, never retried with another user agent.
+- **A request times out** (20 s): it's recorded as an error.
+- **Out of Serper credits or rate limited:** the run stops and says so. There is no paid fallback.
+- **The free models' daily limits are used up:** the remaining drafts are marked "skipped". The Run button resumes an unfinished run where it stopped.
+- **A migration is missing:** the page shows the committed snapshot, and the command says which migration to run.
 
 ## Limitations and what I'd do next
 

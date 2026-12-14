@@ -11,6 +11,7 @@ import { setHostGap } from "./fetcher";
 import { auditPages, buildReport } from "./issues";
 import { parseRobots } from "./robots";
 import type { AuditMeta, AuditResult, AuditedPage, PageCheck, PoolUrl } from "./types";
+import { appendLog, isMissingColumn, logLine } from "../run-log";
 
 export class AuditTablesMissingError extends Error {
   constructor() {
@@ -46,6 +47,8 @@ export interface AuditRow {
   robots: AuditMeta["robots"] & { text?: string | null };
   sections: AuditMeta["sections"];
   error: string | null;
+  /** Missing on tables from before migration 0008. */
+  log?: string[] | null;
   started_at: string;
   finished_at: string | null;
 }
@@ -67,6 +70,7 @@ export function toMeta(r: AuditRow): AuditMeta {
     robots,
     sections: r.sections,
     error: r.error,
+    log: r.log ?? undefined,
     startedAt: r.started_at,
     finishedAt: r.finished_at,
   };
@@ -236,6 +240,25 @@ async function finishAudit(auditId: string, pages: AuditedPage[]) {
   if (error) fail("finish the audit", error);
 }
 
+/**
+ * Adds lines to an audit's run log. Tolerates tables from before migration 0008
+ * (no log column): the audit still saves, only the log is skipped.
+ */
+export async function appendAuditLog(auditId: string, lines: string[], replace = false) {
+  if (!lines.length) return;
+  const db = getServerClient();
+  let existing: string[] = [];
+  if (!replace) {
+    const { data, error } = await db.from("index_audits").select("log").eq("id", auditId).maybeSingle();
+    if (isMissingColumn(error)) return console.warn("Run log not saved: run migration 0008 to add index_audits.log.");
+    if (error) fail("read the audit log", error);
+    existing = (data as { log?: string[] } | null)?.log ?? [];
+  }
+  const { error } = await db.from("index_audits").update({ log: appendLog(existing, lines) }).eq("id", auditId);
+  if (isMissingColumn(error)) return console.warn("Run log not saved: run migration 0008 to add index_audits.log.");
+  if (error) fail("save the audit log", error);
+}
+
 /** Fails fast (before any crawling) when migration 0006 hasn't been run. */
 export async function assertTables() {
   const { error } = await getServerClient().from("index_audits").select("id").limit(1);
@@ -263,7 +286,8 @@ export async function deleteAudit(auditId: string) {
 /** Admin: read robots + sitemaps, store the pool and sample, check nothing yet. */
 export async function startAudit(): Promise<string> {
   await assertTables();
-  const prepared = await prepareAudit({ source: "admin" });
+  const lines: string[] = [];
+  const prepared = await prepareAudit({ source: "admin", log: (m) => lines.push(logLine(m)) });
   await insertAudit(prepared.meta, prepared.robotsText);
   try {
     await insertPool(prepared.meta.id, prepared.pool);
@@ -271,6 +295,7 @@ export async function startAudit(): Promise<string> {
     await deleteAudit(prepared.meta.id);
     throw err;
   }
+  await appendAuditLog(prepared.meta.id, [...lines, logLine(`Stored ${prepared.pool.length} pool URLs, ${prepared.sample.length} sampled.`)], true);
   return prepared.meta.id;
 }
 
@@ -321,6 +346,7 @@ export async function processAudit(auditId: string, deadlineMs: number): Promise
   if (audit.robots.crawlDelay) setHostGap(new URL(audit.site).host, audit.robots.crawlDelay * 1000);
 
   let checkedNow = 0;
+  const log: string[] = [];
   try {
     startChunk();
     const { data: pending, error } = await db
@@ -336,8 +362,10 @@ export async function processAudit(auditId: string, deadlineMs: number): Promise
       const c = await checkPage({ url: p.url, section: p.section, robotsAllowed: p.robots_allowed }, robots, nowIso);
       const { error: upErr } = await db.from("index_audit_urls").update(checkColumns(c)).eq("audit_id", auditId).eq("url", p.url);
       if (upErr) fail("save a page check", upErr);
+      if (c.status !== "done" || (c.httpStatus ?? 200) >= 400) log.push(logLine(`${c.status}${c.httpStatus ? ` ${c.httpStatus}` : ""} ${c.url}${c.error ? ` (${c.error})` : ""}`));
       checkedNow++;
     }
+    log.push(logLine(`Chunk: checked ${checkedNow} pages.`));
 
     const c = await counts(auditId);
     if (c.pending === 0) {
@@ -349,10 +377,15 @@ export async function processAudit(auditId: string, deadlineMs: number): Promise
         if (!data || data.length < 1000) break;
       }
       await finishAudit(auditId, auditPages(all.map(rowToCheck)));
+      log.push(logLine("Audit finished."));
       return { auditId, status: "done", total: c.total, checked: c.total, checkedNow };
     }
     return { auditId, status: "checking", total: c.total, checked: c.total - c.pending, checkedNow };
+  } catch (err) {
+    log.push(logLine(`Chunk failed: ${err instanceof Error ? err.message : String(err)}`));
+    throw err;
   } finally {
+    await appendAuditLog(auditId, log).catch((e) => console.error("Couldn't save the audit log:", e));
     await db.from("index_audits").update({ lease_until: null }).eq("id", auditId).eq("status", "checking");
   }
 }

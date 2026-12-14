@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { isAdmin } from "@/lib/admin";
 import { isDemoData } from "@/lib/config";
-import { SearchKeyMissingError } from "@/lib/actions/mention-gaps/serper";
+import { SearchKeyMissingError, SearchLimitError } from "@/lib/actions/mention-gaps/serper";
 import { GapBusyError, GapTablesMissingError, processRun, startRun, unfinishedRunId } from "@/lib/actions/mention-gaps/store";
 import { firstIssue } from "@/lib/validation";
 import { readJson, refreshData } from "../../runs/http";
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     if (progress.status === "done") refreshData();
     return Response.json(progress);
   } catch (err) {
-    if (err instanceof GapTablesMissingError || err instanceof GapBusyError || err instanceof SearchKeyMissingError) return Response.json({ error: err.message }, { status: 409 });
+    if (err instanceof GapTablesMissingError || err instanceof GapBusyError || err instanceof SearchKeyMissingError || err instanceof SearchLimitError) return Response.json({ error: err.message }, { status: 409 });
     console.error(err);
     return Response.json({ error: err instanceof Error ? err.message : "The run failed. Check the server log." }, { status: 500 });
   }

@@ -1,5 +1,11 @@
 import type { GapPage, GapPrivate } from "@/lib/actions/mention-gaps/types";
 
+const VENDOR_REASON_LABEL = {
+  "known vendor": "A sales or data tool company (hand-checked list)",
+  "tool name": "The domain matches a sales tool the radar found",
+  "lists own product": "The article lists the site’s own product",
+} as const;
+
 /** Ranked opportunities. Author and contact columns render only when privates are passed (admins). */
 export function OpportunityTable({ pages, privates }: { pages: GapPage[]; privates: GapPrivate[] | null }) {
   if (pages.length === 0) return <p className="text-sm text-muted-foreground">No opportunities match these filters.</p>;
@@ -39,7 +45,14 @@ export function OpportunityTable({ pages, privates }: { pages: GapPage[]; privat
                 </th>
                 <td className="py-3 pr-4">
                   {p.pageType}
-                  {p.vendorBlog ? <span className="mt-1 block w-fit rounded-sm border border-dashed border-foreground/50 px-1 text-[0.6875rem] leading-4">Vendor blog</span> : null}
+                  {p.vendorBlog ? (
+                    <span
+                      title={VENDOR_REASON_LABEL[p.vendorReason ?? "lists own product"]}
+                      className="mt-1 block w-fit rounded-sm border border-dashed border-foreground/50 px-1 text-[0.6875rem] leading-4"
+                    >
+                      Vendor blog
+                    </span>
+                  ) : null}
                 </td>
                 <td className="num py-3 pr-4 text-right">{p.bestPosition}</td>
                 <td className="py-3 pr-4">{p.competitors.join(", ")}</td>

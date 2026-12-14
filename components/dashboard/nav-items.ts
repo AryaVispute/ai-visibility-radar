@@ -1,4 +1,4 @@
-import { FileText, Gauge, Lightbulb, ListChecks, Megaphone, SearchCheck, type LucideIcon } from "lucide-react";
+import { FileText, Gauge, Lightbulb, ListChecks, Megaphone, MessagesSquare, SearchCheck, type LucideIcon } from "lucide-react";
 
 export interface NavItem {
   href: string;
@@ -27,6 +27,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/actions/index-health", label: "Index health", icon: SearchCheck },
       { href: "/actions/mention-gaps", label: "Mention gaps", icon: Megaphone },
+      { href: "/actions/community", label: "Community", icon: MessagesSquare },
     ],
   },
 ];
