@@ -15,7 +15,14 @@ export function decodeEntities(s: string): string {
   });
 }
 
-const clean = (s: string) => decodeEntities(s.replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
+/** One start or end tag, with quoted attributes that may contain ">" (e.g. data-action="click->x#y"). */
+export const TAG_BODY = `(?:[^>"']|"[^"]*"|'[^']*')*`;
+const TAG = new RegExp(`<[!/a-zA-Z]${TAG_BODY}>`, "g");
+
+/** Removes tags (attribute-aware). */
+export const stripTags = (s: string) => s.replace(TAG, " ");
+
+const clean = (s: string) => decodeEntities(stripTags(s)).replace(/\s+/g, " ").trim();
 
 /** Attributes of one start tag, lower-cased names. */
 export function parseAttrs(tag: string): Record<string, string> {
@@ -27,7 +34,7 @@ export function parseAttrs(tag: string): Record<string, string> {
 }
 
 function startTags(html: string, name: string): Record<string, string>[] {
-  return [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, "gi"))].map((m) => parseAttrs(m[0]));
+  return [...html.matchAll(new RegExp(`<${name}\\b${TAG_BODY}>`, "gi"))].map((m) => parseAttrs(m[0]));
 }
 
 function stripBlocks(html: string, names: string[]): string {

@@ -234,7 +234,7 @@ const CSV_COLUMNS: [string, (p: AuditedPage) => string | number | boolean | null
   ["checked_at", (p) => p.checkedAt],
 ];
 
-function cell(v: string | number | boolean | null): string {
+export function csvCell(v: string | number | boolean | null): string {
   if (v === null || v === undefined) return "";
   const s = String(v);
   // Quote when needed; neutralize spreadsheet formulas.
@@ -244,6 +244,6 @@ function cell(v: string | number | boolean | null): string {
 
 export function toCsv(pages: AuditedPage[]): string {
   const lines = [CSV_COLUMNS.map(([h]) => h).join(",")];
-  for (const p of [...pages].sort((a, b) => a.sampleRank - b.sampleRank)) lines.push(CSV_COLUMNS.map(([, f]) => cell(f(p))).join(","));
+  for (const p of [...pages].sort((a, b) => a.sampleRank - b.sampleRank)) lines.push(CSV_COLUMNS.map(([, f]) => csvCell(f(p))).join(","));
   return `${lines.join("\r\n")}\r\n`;
 }

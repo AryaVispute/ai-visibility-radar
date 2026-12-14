@@ -1063,3 +1063,85 @@ English.
 ```
 
 **Summary.** Confirmed the page reads the stored Supabase audit ("Loaded from Supabase", audit 95316dff). Added an "AI crawler access" panel: the audit now keeps the robots.txt text it read, and pure code (`lib/actions/index-audit/ai-crawlers.ts`) reports each of the 8 crawlers. Blocked: GPTBot, ClaudeBot, CCBot. Allowed: ChatGPT-User, OAI-SearchBot, Claude-User, PerplexityBot. Not mentioned, so it follows the * rules (allowed): Google-Extended. A plain-English note explains that the Cloudflare challenge (274 of 300 pages) may also stop allowed AI crawlers, which could help explain the 1.4% share (read live from the radar). It recommends checking Cloudflare's bot and AI-crawler settings, Security events and Search Console crawl stats. No user agent is spoofed. The snapshot got the same robots.txt text from the stored audit. Lint, 33 tests, findings:check and the build pass; the website check passes 35 of 35.
+
+---
+
+## 20
+
+```text
+Prompt 2 — Build module 2: Mention Gap Finder at /actions/mention-gaps.
+Same rules as before (real data only, nothing sent automatically, respect
+robots.txt, rate limits, free-only, no bypassing bot checks).
+
+Goal: find US web pages that recommend AeroLeads' competitors but not
+AeroLeads, so a person can pitch to be included. These are the pages AI
+models learn from, so this attacks the 1.4% directly.
+
+1. Keywords: 12-15 US buyer searches, e.g. "best email finder tools",
+   "Apollo alternatives", "Lusha alternatives", "ZoomInfo alternatives",
+   "best B2B contact database", "email finder for recruiters", plus the
+   gap questions from Radar's latest run.
+2. Search: check the CURRENT free options for a search API (e.g. Brave
+   Search API, Google Programmable Search, Serper, Tavily). Pick one that
+   is free without a payment method, US results. If it needs a key, STOP
+   and tell me exactly which account to create and which env var to add.
+   If no free option works, fall back to a starter list of US listicle URLs
+   I can review, and say so clearly in the UI.
+3. For the top results per keyword: fetch the page (skip if blocked), find
+   which tracked brands it mentions and whether AeroLeads is there,
+   classify it (listicle / review / comparison / directory / other), and
+   get the author name and the site's contact or "write for us" page ONLY
+   if they are published on the site. Never guess or generate email
+   addresses.
+4. Score each opportunity: competitors listed, AeroLeads missing,
+   search position, page type. Show the top 20.
+5. Draft one short, personal pitch per top opportunity with a free model:
+   mention the article's real title and the tools it lists, and use only
+   facts about AeroLeads taken from aeroleads.com pages you fetched. No
+   invented features, prices or claims. Add a UTM link
+   (utm_source=outreach&utm_content=<site>).
+6. Page: summary cards (pages checked, % missing AeroLeads, top
+   competitors present), the opportunity table with filters, a draft
+   viewer, and CSV export. Show author names and contact links to ADMINS
+   ONLY; visitors see the pages and counts.
+7. Add a short "With Ahrefs / a paid search API, I would…" section
+   (competitor backlinks, 100 keywords, deeper results).
+Store results in Supabase (new migration, tell me to run it), add
+"npm run actions:mention-gaps" and an admin "Run" button.
+
+Plan first. Then build, run it for real, show me a short simple-English
+summary (top 5 opportunities), run lint, build and webapp-testing, then
+commit and push.
+```
+
+**Summary.** Checked the current search APIs. Brave now needs a card, and Google's JSON API is closed to new users. Recommended Serper.dev (free signup credits, no card, real US Google positions) and stopped for the key, as asked.
+
+---
+
+## 21
+
+```text
+SERPER_API_KEY is added to .env.local and Vercel. Go ahead with your plan:
+build module 2, run it for real, then show me a short simple-English summary
+with the top 5 opportunities.
+
+Also confirm the "AI crawler access" panel from my earlier message is done
+on /actions/index-health. If not, add it in this same task.
+```
+
+**Summary.** Confirmed the AI crawler access panel was already live (prompt 19). Built the Mention Gap Finder at `/actions/mention-gaps`:
+- **Searches:** 12 fixed US buyer searches plus 6 radar gap questions, at most 20 Serper searches per run (US).
+- **Pages:** results from vendor sites and communities are dropped. Up to 100 pages are fetched politely with their own user agent.
+- **Per page:** tracked brands (exact casing or a link to their site), AeroLeads present or not, page type, a rough vendor-blog flag (scored 20 lower), and the author and contact or write-for-us page only as published on the page.
+- **Pitches:** a free model drafts one for each of the top 20, using the article's H1 title, the tools it lists, and AeroLeads facts quoted from 5 aeroleads.com pages. `verifyPitch` rejects unknown facts, stray numbers, prices without a pricing fact, emails, and a missing title or link. Each pitch has a UTM link.
+- **Page:** cards, brand bars, the opportunity table with type, site and competitor filters (URL params), an admin-only draft viewer, every page checked, the searches, a "With Ahrefs…" section, and a CSV export (private columns only for admins).
+- **Storage:** migration 0007 (not run yet) adds a public runs table and pages table, and an admin-only `mention_gap_contacts` table (RLS on, no policy). Also `npm run actions:mention-gaps` (and `--upload`) and an admin "Run" button that works in chunks.
+
+Fixes found while testing:
+- The CLI couldn't load gap questions from the cached data layer; it now uses `freshSnapshot()`.
+- Tags with `->` in attributes leaked code into the facts and text; tag stripping is now attribute-aware (shared with the index audit).
+- The homepage crowded out other facts; now at most 10 per page.
+- Page titles had a site suffix; the H1 is used instead.
+- Contact links were too loose; the stricter rule removed 30 wrong ones from the stored run.
+
+Real run: 18 searches, 177 results, 100 pages, 84 read. 62 of 68 pages that list competitors (91%) don't mention AeroLeads; 6 do. Apollo appears on 58 pages, ZoomInfo on 53, Lusha on 42. 16 of 20 drafts passed the checks and 4 were rejected. Lint, 49 tests, findings:check and the build pass; the website check passes 29 of 29.

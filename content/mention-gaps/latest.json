@@ -1,0 +1,2972 @@
+{
+ "meta": {
+  "id": "79a28cfa-99fb-45f8-a249-00d970938278",
+  "status": "done",
+  "source": "cli",
+  "startedAt": "2026-12-14T16:22:01.837Z",
+  "finishedAt": "2026-12-14T16:34:26.598Z",
+  "searchProvider": "serper",
+  "keywords": [
+   {
+    "text": "best email finder tools",
+    "source": "fixed"
+   },
+   {
+    "text": "best B2B contact database",
+    "source": "fixed"
+   },
+   {
+    "text": "Apollo alternatives",
+    "source": "fixed"
+   },
+   {
+    "text": "Lusha alternatives",
+    "source": "fixed"
+   },
+   {
+    "text": "ZoomInfo alternatives",
+    "source": "fixed"
+   },
+   {
+    "text": "Hunter.io alternatives",
+    "source": "fixed"
+   },
+   {
+    "text": "RocketReach alternatives",
+    "source": "fixed"
+   },
+   {
+    "text": "best phone number finder for sales",
+    "source": "fixed"
+   },
+   {
+    "text": "email finder for recruiters",
+    "source": "fixed"
+   },
+   {
+    "text": "best sales prospecting tools",
+    "source": "fixed"
+   },
+   {
+    "text": "best lead generation tools for B2B",
+    "source": "fixed"
+   },
+   {
+    "text": "Apollo vs ZoomInfo vs Lusha",
+    "source": "fixed"
+   },
+   {
+    "text": "What's the best tool to find someone's work email from their LinkedIn profile?",
+    "source": "gap"
+   },
+   {
+    "text": "I'm a recruiter. What tool can I use to get candidate emails and phone numbers from LinkedIn?",
+    "source": "gap"
+   },
+   {
+    "text": "Good alternatives to Hunter.io that also give phone numbers?",
+    "source": "gap"
+   },
+   {
+    "text": "Best free or freemium alternatives to ZoomInfo?",
+    "source": "gap"
+   },
+   {
+    "text": "How can I get a prospect's direct phone number without cold calling the switchboard?",
+    "source": "gap"
+   },
+   {
+    "text": "How do I build a list of 500 HR directors with verified emails?",
+    "source": "gap"
+   }
+  ],
+  "queriesUsed": 18,
+  "resultsSeen": 177,
+  "excluded": [
+   {
+    "url": "https://www.reddit.com/r/b2bmarketing/comments/1ngb96d/seeking_recommendations_for_the_best_b2b_data",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://hunter.io",
+    "reason": "Hunter's own site"
+   },
+   {
+    "url": "https://pipeline.zoominfo.com/sales/best-sales-prospecting-tools",
+    "reason": "ZoomInfo's own site"
+   },
+   {
+    "url": "https://www.reddit.com/r/b2bmarketing/comments/1r0zz27/what_tools_do_you_recommend_for_automating_b2b",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://pipeline.zoominfo.com/sales/apollo-vs-lusha",
+    "reason": "ZoomInfo's own site"
+   },
+   {
+    "url": "https://www.reddit.com/r/recruiting/comments/1lvqh9t/where_are_internal_recruiters_finding_contact_info",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.reddit.com/r/sales/comments/2xttsp/cold_calling_when_you_dont_have_a_direct_contact",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.reddit.com/r/DigitalMarketing/comments/1j3bu3y/what_is_the_definitively_best_email_finder_tool",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://pipeline.zoominfo.com/sales/b2b-contact-databases",
+    "reason": "ZoomInfo's own site"
+   },
+   {
+    "url": "https://snov.io/hunter-io-alternative",
+    "reason": "Snov.io's own site"
+   },
+   {
+    "url": "https://www.reddit.com/r/sales/comments/1f40a98/what_are_the_best_b2b_sales_tools_that_you_use",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.reddit.com/r/marketing/comments/19a6afj/zoominfo_lusha_hunter_apollo_are_any_of_these",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.reddit.com/r/recruiting/comments/1sl4jkk/how_do_you_find_email_addresses_from_linkedin",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://business.linkedin.com/hire/resources/talent-acquisition/how-to-use-linkedin-recruiter",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://pipeline.zoominfo.com/sales/hunter-io-alternatives",
+    "reason": "ZoomInfo's own site"
+   },
+   {
+    "url": "https://www.reddit.com/r/sales/comments/1iy4pkb/any_free_tools_similar_to_zoominfo",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=Z0Bh69VulN0",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://hunter.io/email-finder",
+    "reason": "Hunter's own site"
+   },
+   {
+    "url": "https://www.reddit.com/r/GrowthHacking/comments/fcbnxk/any_hunterio_alternatives",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.reddit.com/r/jobsearchhacks/comments/1qnjnvq/how_to_actually_find_the_hiring_managers_email",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.reddit.com/r/businessemail/comments/1ttn2fd/how_to_search_an_email_address_on_linkedin_easily",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.quora.com/What-is-a-free-alternative-to-ZoomInfo",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://snov.io/email-finder",
+    "reason": "Snov.io's own site"
+   },
+   {
+    "url": "https://www.reddit.com/r/SaaS/comments/1i68led/please_suggest_an_alternative_to_hunterio",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=uXV147D-tAk",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.apollo.io/competitors/lusha",
+    "reason": "Apollo's own site"
+   },
+   {
+    "url": "https://www.quora.com/What-is-the-best-tool-to-find-a-LinkedIn-email-online",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.reddit.com/r/recruiting/comments/1ef3f59/best_tools_for_finding_candidate_phone",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.reddit.com/r/salesforce/comments/1ft5u64/alternatives_to_zoominfo",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=vDI1sTJKyr4",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.reddit.com/r/sales/comments/1doi9ai/best_services_for_accurate_b2b_data_for_a_sole",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.quora.com/What-are-some-good-alternatives-to-Hunter-io-that-are-free-and-work-well-for-B2B-sales-prospecting-affinity-inside-connections",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=TfWKhlmJTfI",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.quora.com/What-is-the-best-e-mail-finding-tool-for-LinkedIn",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.quora.com/What-sourcing-tools-do-your-Sources-Recruiters-use-on-a-regular-basis-to-find-quality-talent-i-e-LinkedIn-Recruiter-ZoomInfo-etc",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.quora.com/What-are-the-6-best-email-finder-tools-in-2025-ranked-by-accuracy",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=A6e5YiXuSMg",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.linkedin.com/pulse/best-rocketreach-alternatives-2024-complete-comparison-hzcue",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.facebook.com/groups/recruiternetworking/posts/10159758971283863",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.quora.com/What-are-the-best-email-finder-tools-for-finding-contact-information",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.linkedin.com/pulse/top-7-zoominfo-competitors-smbs-startups-2026-akash-upadhyay-o93oc",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.apollo.io/insights/how-to-find-hiring-manager-email",
+    "reason": "Apollo's own site"
+   },
+   {
+    "url": "https://business.linkedin.com/hire/recruiter",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.quora.com/What-are-some-alternatives-to-Hunter-io",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://pipeline.zoominfo.com/sales/b2b-email-contact-databases",
+    "reason": "ZoomInfo's own site"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=Fq_DrkbpcSw",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.quora.com/What-are-the-best-ways-to-get-a-prospect-talking-during-a-cold-call",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=1Pbr3xMRe9g",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=eeePQYvfjXU",
+    "reason": "community or social site (see Community Radar)"
+   },
+   {
+    "url": "https://pipeline.zoominfo.com/sales/ai-lead-generation-tools",
+    "reason": "ZoomInfo's own site"
+   },
+   {
+    "url": "https://www.kaspr.io/blog/zoominfo-competitors",
+    "reason": "Kaspr's own site"
+   },
+   {
+    "url": "https://www.lusha.com/apollo-competitors",
+    "reason": "Lusha's own site"
+   },
+   {
+    "url": "https://www.apollo.io/insights/hunter-alternatives",
+    "reason": "Apollo's own site"
+   },
+   {
+    "url": "https://www.mailforge.ai/blog/linkedin-email-finder",
+    "reason": "over the 100-page cap"
+   },
+   {
+    "url": "https://www.recruiterslineup.com/best-contact-finding-tools-for-recruiters",
+    "reason": "over the 100-page cap"
+   },
+   {
+    "url": "https://www.salesgenie.com/blog/best-hunter-io-alternatives",
+    "reason": "over the 100-page cap"
+   },
+   {
+    "url": "https://www.alignable.com/forum/what-do-you-find-to-be-the-best-and-most-accurate-source-for-obtaining",
+    "reason": "over the 100-page cap"
+   },
+   {
+    "url": "https://www.uplead.com/hr-manager-email-list",
+    "reason": "over the 100-page cap"
+   },
+   {
+    "url": "https://www.experte.com/email-finder",
+    "reason": "over the 100-page cap"
+   },
+   {
+    "url": "https://www.capterra.co.il/alternatives/1023121/apollo",
+    "reason": "over the 100-page cap"
+   },
+   {
+    "url": "https://blog.datacaptive.com/lusha-competitors-and-alternatives",
+    "reason": "over the 100-page cap"
+   },
+   {
+    "url": "https://gojiberry.ai/blog/alternative-to-zoominfo-2f9f2",
+    "reason": "over the 100-page cap"
+   },
+   {
+    "url": "https://kobedigital.com/top-alternatives-for-rocketreach",
+    "reason": "over the 100-page cap"
+   },
+   {
+    "url": "https://mailmeteor.com/tools/email-finder",
+    "reason": "over the 100-page cap"
+   },
+   {
+    "url": "https://www.clay.com/blog/ai-lead-generation",
+    "reason": "over the 100-page cap"
+   },
+   {
+    "url": "https://www.herohunt.ai/blog/best-email-finder-tools-for-recruitment",
+    "reason": "over the 100-page cap"
+   },
+   {
+    "url": "https://www.listkit.io/blog/zoominfo-alternatives",
+    "reason": "over the 100-page cap"
+   },
+   {
+    "url": "https://mikeweinberg.com/telephone-prospecting-tips-3-two-phrases-get-call-off-great-start",
+    "reason": "over the 100-page cap"
+   },
+   {
+    "url": "https://clycklist.com/email-lists/hr",
+    "reason": "over the 100-page cap"
+   }
+  ],
+  "facts": [
+   {
+    "id": "F1",
+    "text": "B2B data your sales and marketing team can rely on.",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F2",
+    "text": "Verified emails and phone numbers for 650M+ professionals, including US CEOs, business owners and decision-makers. Describe who you sell to and we'll show how many contacts we have, with free masked samples.",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F3",
+    "text": "Searches the live AeroLeads database",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F4",
+    "text": "1 Describe who you need Role, location, industry, company size: whatever matters.",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F5",
+    "text": "2 See real matches A live count from our database and masked sample contacts.",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F6",
+    "text": "3 Download the list Add them to a list in your account and get the export by email.",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F7",
+    "text": "No credit card required",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F8",
+    "text": "★★★★ ★ 4.2/5 · 227 Chrome Web Store ratings",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F9",
+    "text": "Describe who you’re looking for. AeroLeads will turn your request into supported filters you can edit.",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F10",
+    "text": "Preview sample contacts. Sign up to unlock full results.",
+    "sourceUrl": "https://aeroleads.com/"
+   },
+   {
+    "id": "F11",
+    "text": "Choose a monthly plan. Each contact you save uses 1 credit, plus 5 more when it includes a phone number. Unused credits roll over one month.",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F12",
+    "text": "Unused credits roll over",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F13",
+    "text": "Try the data before you buy",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F14",
+    "text": "10 credits to try it out",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F15",
+    "text": "Search the full database",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F16",
+    "text": "2,000 credits a month",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F17",
+    "text": "Up to 2,000 contacts",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F18",
+    "text": "Up to 333 contacts with a phone number",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F19",
+    "text": "Dedicated account manager on WhatsApp, phone and email",
+    "sourceUrl": "https://aeroleads.com/pricing"
+   },
+   {
+    "id": "F20",
+    "text": "Starting price: $49 a month, no per-user pricing",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F21",
+    "text": "Database size: 650M+ profiles",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F22",
+    "text": "Contract and renewal: No contract. Billed monthly, cancel anytime",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F23",
+    "text": "Credits: 2,000-20,000 a month, unused credits roll over",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F24",
+    "text": "Search limits: Unlimited on any plan",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F25",
+    "text": "Free credits to try: 10 free credits",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F26",
+    "text": "Pay for contacts, not seats. See why teams switch to AeroLeads.",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F27",
+    "text": "No contract, cancel anytime",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F28",
+    "text": "Monthly plans with no annual contract. Cancel anytime in your account, and unused credits roll over to the next month.",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F29",
+    "text": "Chrome extension included",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-apollo"
+   },
+   {
+    "id": "F30",
+    "text": "No annual contract, no sales call. See why teams switch to AeroLeads.",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-zoominfo"
+   },
+   {
+    "id": "F31",
+    "text": "No need to talk to sales. Pick a plan, pay, and start prospecting immediately.",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-zoominfo"
+   },
+   {
+    "id": "F32",
+    "text": "Larger profile database",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-zoominfo"
+   },
+   {
+    "id": "F33",
+    "text": "Largest B2B dataset for enterprises",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-zoominfo"
+   },
+   {
+    "id": "F34",
+    "text": "More contacts per dollar, no per-seat pricing. See why teams switch to AeroLeads.",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-lusha"
+   },
+   {
+    "id": "F35",
+    "text": "Monthly plans with no annual contract. Cancel anytime in your account. Unused credits from your first payment are refundable within 7 days.",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-lusha"
+   },
+   {
+    "id": "F36",
+    "text": "More credits per dollar",
+    "sourceUrl": "https://aeroleads.com/compare/aeroleads-vs-lusha"
+   }
+  ],
+  "userAgent": "AIVisibilityRadar-MentionGaps/1.0 (+https://radar.aryaaa.in/actions/mention-gaps)",
+  "error": null
+ },
+ "pages": [
+  {
+   "url": "https://anymailfinder.com/blog/best-email-finder-tools",
+   "host": "anymailfinder.com",
+   "searchTitle": "14 Best Email Finder Tools Tested in 2026",
+   "keywords": [
+    "best email finder tools"
+   ],
+   "bestPosition": 1,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://anymailfinder.com/blog/best-email-finder-tools",
+   "title": "14 Best Email Finder Tools Tested in 2026",
+   "pageType": "listicle",
+   "wordCount": 5007,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Snov.io"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 64,
+   "rank": 13,
+   "error": null
+  },
+  {
+   "url": "https://www.11x.ai/tips/apollo-alternatives",
+   "host": "11x.ai",
+   "searchTitle": "https://www.11x.ai/tips/apollo-alternatives",
+   "keywords": [
+    "Apollo alternatives"
+   ],
+   "bestPosition": 1,
+   "fetchStatus": "blocked_robots",
+   "httpStatus": null,
+   "finalUrl": "https://www.11x.ai/tips/apollo-alternatives",
+   "title": null,
+   "pageType": null,
+   "wordCount": null,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": "robots.txt disallows this URL"
+  },
+  {
+   "url": "https://www.distillintelligence.com/competitors/lusha",
+   "host": "distillintelligence.com",
+   "searchTitle": "Lusha Competitors: Complete List & Market Landscape",
+   "keywords": [
+    "Lusha alternatives"
+   ],
+   "bestPosition": 1,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.distillintelligence.com/competitors/lusha",
+   "title": "Lusha competitors",
+   "pageType": "listicle",
+   "wordCount": 263,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "RocketReach",
+    "Kaspr",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 88,
+   "rank": 1,
+   "error": null
+  },
+  {
+   "url": "https://max-productive.ai/blog/best-zoominfo-alternatives",
+   "host": "max-productive.ai",
+   "searchTitle": "Best ZoomInfo Alternatives in 2026 (Cheaper Working Options)",
+   "keywords": [
+    "ZoomInfo alternatives"
+   ],
+   "bestPosition": 1,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://max-productive.ai/blog/best-zoominfo-alternatives/",
+   "title": "Best ZoomInfo Alternatives in 2026: Cheaper Options That Actually Work",
+   "pageType": "listicle",
+   "wordCount": 5542,
+   "competitors": [
+    "Apollo",
+    "Lusha",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 64,
+   "rank": 14,
+   "error": null
+  },
+  {
+   "url": "https://www.rb2b.com/learn/hunter-io-alternatives",
+   "host": "rb2b.com",
+   "searchTitle": "Top 12 Hunter.io Alternatives To Transform Your Lead Gen and ...",
+   "keywords": [
+    "Hunter.io alternatives",
+    "Good alternatives to Hunter.io that also give phone numbers?"
+   ],
+   "bestPosition": 1,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.rb2b.com/learn/hunter-io-alternatives",
+   "title": "Top 12 Hunter.io Alternatives To Transform Your Lead Gen and Outreach Processes",
+   "pageType": "listicle",
+   "wordCount": 4374,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "Snov.io",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 68,
+   "rank": 9,
+   "error": null
+  },
+  {
+   "url": "https://www.similarweb.com/es/website/rocketreach.co/competitors",
+   "host": "similarweb.com",
+   "searchTitle": "rocketreach.co Competidores: Los principales sitios web parecidos a ...",
+   "keywords": [
+    "RocketReach alternatives"
+   ],
+   "bestPosition": 1,
+   "fetchStatus": "http_error",
+   "httpStatus": 202,
+   "finalUrl": "https://www.similarweb.com/es/website/rocketreach.co/competitors",
+   "title": null,
+   "pageType": null,
+   "wordCount": null,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": "HTTP 202"
+  },
+  {
+   "url": "https://www.merchantcircle.com/blogs/written-by-nancy-shelby-hamilton-oh/2023/3/The-Top-10-Best-Wholesale-Cell-Phone-Distributors-in-the-Market/2425599",
+   "host": "merchantcircle.com",
+   "searchTitle": "The Top 10 Best Wholesale Cell Phone Distributors in the Market | Written by Nancy Shelby in Hamilton, OH 45011",
+   "keywords": [
+    "best phone number finder for sales"
+   ],
+   "bestPosition": 1,
+   "fetchStatus": "blocked_robots",
+   "httpStatus": null,
+   "finalUrl": "https://www.merchantcircle.com/blogs/written-by-nancy-shelby-hamilton-oh/2023/3/The-Top-10-Best-Wholesale-Cell-Phone-Distributors-in-the-Market/2425599",
+   "title": null,
+   "pageType": null,
+   "wordCount": null,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": "robots.txt disallows this URL"
+  },
+  {
+   "url": "https://mailmeteor.com/tools/linkedin-email-finder",
+   "host": "mailmeteor.com",
+   "searchTitle": "LinkedIn Email Finder: Get Email from LinkedIn Profile (Free)",
+   "keywords": [
+    "What's the best tool to find someone's work email from their LinkedIn profile?"
+   ],
+   "bestPosition": 1,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://mailmeteor.com/tools/linkedin-email-finder",
+   "title": "LinkedIn Email Finder",
+   "pageType": "other",
+   "wordCount": 855,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.lemlist.com/blog/hunter-alternatives",
+   "host": "lemlist.com",
+   "searchTitle": "9 Best Hunter.io Alternatives in 2026 (Find Rates and Pricing Compared)",
+   "keywords": [
+    "Good alternatives to Hunter.io that also give phone numbers?"
+   ],
+   "bestPosition": 1,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.lemlist.com/blog/hunter-alternatives",
+   "title": "9 Best Hunter.io Alternatives in 2026 (Find Rates and Pricing Compared)",
+   "pageType": "listicle",
+   "wordCount": 3548,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "Snov.io",
+    "RocketReach",
+    "Kaspr"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 88,
+   "rank": 2,
+   "error": null
+  },
+  {
+   "url": "https://www.demandbase.com/blog/zoominfo-competitors-alternatives",
+   "host": "demandbase.com",
+   "searchTitle": "16 Best ZoomInfo Alternatives & Competitors for 2027",
+   "keywords": [
+    "Best free or freemium alternatives to ZoomInfo?"
+   ],
+   "bestPosition": 1,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.demandbase.com/blog/zoominfo-competitors-alternatives/",
+   "title": "16 Best ZoomInfo Alternatives & Competitors in 2027",
+   "pageType": "listicle",
+   "wordCount": 10120,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 60,
+   "rank": 19,
+   "error": null
+  },
+  {
+   "url": "https://www.cleanlist.ai/lists/hr-directors-email-list",
+   "host": "cleanlist.ai",
+   "searchTitle": "HR Directors Email List: Build One by Industry, Company Size and Country",
+   "keywords": [
+    "How do I build a list of 500 HR directors with verified emails?"
+   ],
+   "bestPosition": 1,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://clugtm.com/lists/hr-directors-email-list",
+   "title": "HR Directors Email List: Build One by Industry, Company Size and Country",
+   "pageType": "other",
+   "wordCount": 1812,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.automatedclientacquisition.com/blog/apollo-alternatives",
+   "host": "automatedclientacquisition.com",
+   "searchTitle": "Apollo Alternatives: Compare 5 Sales Tools in 2026 - ACA",
+   "keywords": [
+    "Apollo alternatives"
+   ],
+   "bestPosition": 2,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.automatedclientacquisition.com/blog/apollo-alternatives",
+   "title": "Apollo Alternatives: Compare 5 Sales Tools in 2026",
+   "pageType": "listicle",
+   "wordCount": 1152,
+   "competitors": [
+    "Apollo",
+    "Lusha",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 42,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://headsup.bot/competitors/lusha-com",
+   "host": "headsup.bot",
+   "searchTitle": "8 Top Lusha Competitors & Alternatives 2026 - HeadsUp",
+   "keywords": [
+    "Lusha alternatives"
+   ],
+   "bestPosition": 2,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://headsup.bot/competitors/lusha-com",
+   "title": "8 Top Lusha Competitors & Alternatives",
+   "pageType": "listicle",
+   "wordCount": 320,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "Kaspr",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 58,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://blog.datacaptive.com/zoominfo-competitors-alternatives",
+   "host": "blog.datacaptive.com",
+   "searchTitle": "Top 17 ZoomInfo Competitors & Alternatives in 2026 (Compared)",
+   "keywords": [
+    "ZoomInfo alternatives"
+   ],
+   "bestPosition": 2,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://blog.datacaptive.com/zoominfo-competitors-alternatives/",
+   "title": "Top 17 ZoomInfo Competitors & Alternatives in 2026 (Compared)",
+   "pageType": "listicle",
+   "wordCount": 3243,
+   "competitors": [
+    "Apollo",
+    "Lusha",
+    "Snov.io",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 70,
+   "rank": 6,
+   "error": null
+  },
+  {
+   "url": "https://www.cliently.com/blog/rocketreach-competitors",
+   "host": "cliently.com",
+   "searchTitle": "The Best Rocketreach Competitors: Something Better Than Rocketreach",
+   "keywords": [
+    "RocketReach alternatives"
+   ],
+   "bestPosition": 2,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.cliently.com/blog/rocketreach-competitors",
+   "title": "The Best Rocketreach Competitors: Something Better Than Rocketreach",
+   "pageType": "listicle",
+   "wordCount": 2322,
+   "competitors": [
+    "RocketReach"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 46,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://m.yelp.com/search?find_desc=Mobile+Phones&find_loc=Menifee%2C+CA",
+   "host": "m.yelp.com",
+   "searchTitle": "TOP 10 BEST Mobile Phones in Menifee, CA - (2026 Guide)",
+   "keywords": [
+    "best phone number finder for sales"
+   ],
+   "bestPosition": 2,
+   "fetchStatus": "blocked_robots",
+   "httpStatus": null,
+   "finalUrl": "https://m.yelp.com/search?find_desc=Mobile+Phones&find_loc=Menifee%2C+CA",
+   "title": null,
+   "pageType": null,
+   "wordCount": null,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": "robots.txt disallows this URL"
+  },
+  {
+   "url": "https://anymailfinder.com/email-finder/by-job-title/recruiter",
+   "host": "anymailfinder.com",
+   "searchTitle": "Recruiter Email Finder",
+   "keywords": [
+    "email finder for recruiters"
+   ],
+   "bestPosition": 2,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://anymailfinder.com/email-finder/by-job-title/recruiter",
+   "title": "Find a Recruiter's Email Address",
+   "pageType": "other",
+   "wordCount": 683,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.leadinfo.com/en/blog/the-best-b2b-lead-generation-tools-of-2026-the-complete-guide",
+   "host": "leadinfo.com",
+   "searchTitle": "The best B2B lead generation tools of 2026: the complete guide",
+   "keywords": [
+    "best lead generation tools for B2B"
+   ],
+   "bestPosition": 2,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.leadinfo.com/en/blog/the-best-b2b-lead-generation-tools-of-2026-the-complete-guide/",
+   "title": "The best B2B lead generation tools of 2026: the complete guide",
+   "pageType": "listicle",
+   "wordCount": 1980,
+   "competitors": [
+    "Apollo",
+    "Lusha",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 42,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://leadscampaign.com/hr-directors-email-list",
+   "host": "leadscampaign.com",
+   "searchTitle": "HR Directors Email List | Verified HR Director Contacts",
+   "keywords": [
+    "How do I build a list of 500 HR directors with verified emails?"
+   ],
+   "bestPosition": 2,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://leadscampaign.com/hr-directors-email-list",
+   "title": "HR Directors Email List – Verified HR Director Contacts",
+   "pageType": "other",
+   "wordCount": 4284,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.g2.com/software/b2b-contact-databases",
+   "host": "g2.com",
+   "searchTitle": "B2B Contact Databases Software",
+   "keywords": [
+    "best B2B contact database"
+   ],
+   "bestPosition": 3,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.g2.com/software/b2b-contact-databases",
+   "title": "B2B Contact Databases Software",
+   "pageType": "directory",
+   "wordCount": 6943,
+   "competitors": [
+    "Apollo",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 44,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.stackedcrm.com/blog/best-apollo-io-alternative",
+   "host": "stackedcrm.com",
+   "searchTitle": "Best Apollo.io Alternative (I Tried Them All) - StackedCRM",
+   "keywords": [
+    "Apollo alternatives"
+   ],
+   "bestPosition": 3,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.stackedcrm.com/blog/best-apollo-io-alternative",
+   "title": "Best Apollo.io Alternative (I Tried Them All)",
+   "pageType": "listicle",
+   "wordCount": 643,
+   "competitors": [
+    "Apollo",
+    "Snov.io"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 52,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.datanyze.com/blog/lusha-competitors",
+   "host": "datanyze.com",
+   "searchTitle": "9 Best Lusha Competitors & Alternatives for 2026 (Free & Paid)",
+   "keywords": [
+    "Lusha alternatives"
+   ],
+   "bestPosition": 3,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.datanyze.com/blog/lusha-competitors",
+   "title": "9 Best Lusha Competitors & Alternatives for 2026 (Free & Paid)",
+   "pageType": "listicle",
+   "wordCount": 1138,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "RocketReach",
+    "Kaspr",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 84,
+   "rank": 3,
+   "error": null
+  },
+  {
+   "url": "https://swordfish.ai/resources/zoominfo/top-15-zoominfo-competitors",
+   "host": "swordfish.ai",
+   "searchTitle": "Top 15 ZoomInfo Competitors & Alternatives in 2024",
+   "keywords": [
+    "ZoomInfo alternatives"
+   ],
+   "bestPosition": 3,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://swordfish.ai/resources/zoominfo/top-15-zoominfo-competitors/",
+   "title": "Top 15 ZoomInfo Competitors",
+   "pageType": "listicle",
+   "wordCount": 1390,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": true,
+   "vendorBlog": true,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.siteprice.org/competitors/rocketreach.co",
+   "host": "siteprice.org",
+   "searchTitle": "20 rocketreach.co Alternatives & Competitors",
+   "keywords": [
+    "RocketReach alternatives"
+   ],
+   "bestPosition": 3,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.siteprice.org/competitors/rocketreach.co",
+   "title": "Sites Like rocketreach.co — Top Alternatives & Competitors",
+   "pageType": "listicle",
+   "wordCount": 1341,
+   "competitors": [
+    "Apollo",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 60,
+   "rank": 20,
+   "error": null
+  },
+  {
+   "url": "https://m.yelp.com/search?find_desc=Wholesale+Cellphone&find_loc=Downtown%2C+Los+Angeles%2C+CA",
+   "host": "m.yelp.com",
+   "searchTitle": "TOP 10 BEST Wholesale Cellphone near Downtown, Los Angeles, CA - (2026 Guide)",
+   "keywords": [
+    "best phone number finder for sales"
+   ],
+   "bestPosition": 3,
+   "fetchStatus": "blocked_robots",
+   "httpStatus": null,
+   "finalUrl": "https://m.yelp.com/search?find_desc=Wholesale+Cellphone&find_loc=Downtown%2C+Los+Angeles%2C+CA",
+   "title": null,
+   "pageType": null,
+   "wordCount": null,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": "robots.txt disallows this URL"
+  },
+  {
+   "url": "https://www.salesforce.com/sales/prospecting/tools",
+   "host": "salesforce.com",
+   "searchTitle": "5 Best Sales Prospecting Tools & Software in 2026",
+   "keywords": [
+    "best sales prospecting tools"
+   ],
+   "bestPosition": 3,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.salesforce.com/sales/prospecting/tools/?bc=DB",
+   "title": "The Complete Guide to Sales Prospecting Tools",
+   "pageType": "other",
+   "wordCount": 3254,
+   "competitors": [
+    "Apollo",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 12,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.salesforce.com/marketing/lead-generation-guide/best-lead-generation-tools",
+   "host": "salesforce.com",
+   "searchTitle": "The Top 23 Best Lead Generation Tools of 2026",
+   "keywords": [
+    "best lead generation tools for B2B"
+   ],
+   "bestPosition": 3,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.salesforce.com/marketing/lead-generation-guide/best-lead-generation-tools/?bc=DB",
+   "title": "The Top 23 Best Lead Generation Tools of 2026",
+   "pageType": "listicle",
+   "wordCount": 4594,
+   "competitors": [
+    "Hunter"
+   ],
+   "aeroleadsPresent": true,
+   "vendorBlog": true,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.rb2b.com/learn/lusha-vs-zoominfo",
+   "host": "rb2b.com",
+   "searchTitle": "Lusha vs. ZoomInfo: Which Is Better for Your Company?",
+   "keywords": [
+    "Apollo vs ZoomInfo vs Lusha"
+   ],
+   "bestPosition": 3,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.rb2b.com/learn/lusha-vs-zoominfo",
+   "title": "Lusha vs. ZoomInfo: Which Is Better for Your Company?",
+   "pageType": "comparison",
+   "wordCount": 2208,
+   "competitors": [
+    "Lusha",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 30,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.pin.com/blog/contact-finder-tools-recruiters",
+   "host": "pin.com",
+   "searchTitle": "10 Best Phone & Contact Finders for Recruiters (2026) - Pin",
+   "keywords": [
+    "I'm a recruiter. What tool can I use to get candidate emails and phone numbers from LinkedIn?"
+   ],
+   "bestPosition": 3,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.pin.com/blog/contact-finder-tools-recruiters/",
+   "title": "10 Best Phone & Contact Finders for Recruiters (2026)",
+   "pageType": "listicle",
+   "wordCount": 6623,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "RocketReach",
+    "Kaspr",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 64,
+   "rank": 15,
+   "error": null
+  },
+  {
+   "url": "https://skipcall.io/en/blog/find-cell-phone-number-by-name",
+   "host": "skipcall.io",
+   "searchTitle": "How to Find a Cell Phone Number by Name: 12 B2B Methods (2026)",
+   "keywords": [
+    "How can I get a prospect's direct phone number without cold calling the switchboard?"
+   ],
+   "bestPosition": 3,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://skipcall.io/en/blog/find-cell-phone-number-by-name",
+   "title": "How to Find Someone's Cell Phone Number by Name: 12 B2B Methods (2026)",
+   "pageType": "other",
+   "wordCount": 9188,
+   "competitors": [
+    "Apollo",
+    "Lusha",
+    "Kaspr",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 28,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.emailchaser.com/email-lists/hr-managers",
+   "host": "emailchaser.com",
+   "searchTitle": "HR Manager Email List: 137661 Verified Contacts",
+   "keywords": [
+    "How do I build a list of 500 HR directors with verified emails?"
+   ],
+   "bestPosition": 3,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.emailchaser.com/email-lists/hr-managers",
+   "title": "Build your own HR manager email list from 137,661 verified US contacts.",
+   "pageType": "other",
+   "wordCount": 2449,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.enrich.so/blog/best-b2b-contact-database-tools",
+   "host": "enrich.so",
+   "searchTitle": "11 Best B2B Contact Database Tools in 2026 (Compared)",
+   "keywords": [
+    "best B2B contact database"
+   ],
+   "bestPosition": 4,
+   "fetchStatus": "http_error",
+   "httpStatus": 429,
+   "finalUrl": "https://www.enrich.so/blog/best-b2b-contact-database-tools",
+   "title": null,
+   "pageType": null,
+   "wordCount": null,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": "HTTP 429"
+  },
+  {
+   "url": "https://www.nexuscale.ai/blogs/best-apollo-io-alternatives-for-2026-and-why-one-autopilot-replaces-them-all",
+   "host": "nexuscale.ai",
+   "searchTitle": "Best Apollo.io Alternatives for 2026 And Why One Autopilot Replaces ...",
+   "keywords": [
+    "Apollo alternatives"
+   ],
+   "bestPosition": 4,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.nexuscale.ai/blogs/best-apollo-io-alternatives-for-2026-and-why-one-autopilot-replaces-them-all",
+   "title": "Nexuscale Ai",
+   "pageType": "listicle",
+   "wordCount": 0,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.hyperclapper.com/blog-posts/lusha-alternatives-b2b-prospecting",
+   "host": "hyperclapper.com",
+   "searchTitle": "Lusha Alternatives That Actually Deliver Better ROI",
+   "keywords": [
+    "Lusha alternatives"
+   ],
+   "bestPosition": 4,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.hyperclapper.com/blog-posts/lusha-alternatives-b2b-prospecting",
+   "title": "Lusha Alternatives That Actually Deliver Better ROI",
+   "pageType": "listicle",
+   "wordCount": 4707,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 66,
+   "rank": 12,
+   "error": null
+  },
+  {
+   "url": "https://instantly.ai/blog/zoominfo-alternatives",
+   "host": "instantly.ai",
+   "searchTitle": "ZoomInfo Alternatives: 6 Affordable Options for Sales Intelligence",
+   "keywords": [
+    "ZoomInfo alternatives"
+   ],
+   "bestPosition": 4,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://instantly.ai/blog/zoominfo-alternatives/",
+   "title": "ZoomInfo Alternatives: 6 Affordable Options for Sales Intelligence",
+   "pageType": "listicle",
+   "wordCount": 1855,
+   "competitors": [
+    "Apollo",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 30,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://evaboot.com/fr/blog/alternatives-rocketreach",
+   "host": "evaboot.com",
+   "searchTitle": "11 Meilleures Alternatives à RocketReach en 2026",
+   "keywords": [
+    "RocketReach alternatives"
+   ],
+   "bestPosition": 4,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://evaboot.com/fr/blog/alternatives-rocketreach",
+   "title": "11 alternatives à RocketReach en 2026",
+   "pageType": "listicle",
+   "wordCount": 3096,
+   "competitors": [
+    "Apollo",
+    "Lusha",
+    "RocketReach",
+    "Kaspr"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 46,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://m.yelp.com/search?find_desc=Mobile+Phones&find_loc=Whittier%2C+CA",
+   "host": "m.yelp.com",
+   "searchTitle": "TOP 10 BEST Mobile Phones in Whittier, CA - (2026 Guide)",
+   "keywords": [
+    "best phone number finder for sales"
+   ],
+   "bestPosition": 4,
+   "fetchStatus": "blocked_robots",
+   "httpStatus": null,
+   "finalUrl": "https://m.yelp.com/search?find_desc=Mobile+Phones&find_loc=Whittier%2C+CA",
+   "title": null,
+   "pageType": null,
+   "wordCount": null,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": "robots.txt disallows this URL"
+  },
+  {
+   "url": "https://www.pin.com/blog/best-email-finder-tools-recruiters",
+   "host": "pin.com",
+   "searchTitle": "The 10 Best Email Finder Tools for Recruiters in 2026 - Pin",
+   "keywords": [
+    "email finder for recruiters"
+   ],
+   "bestPosition": 4,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.pin.com/blog/best-email-finder-tools-recruiters/",
+   "title": "The 10 Best Email Finder Tools for Recruiters in 2026",
+   "pageType": "listicle",
+   "wordCount": 5294,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "Snov.io",
+    "RocketReach",
+    "Kaspr",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 70,
+   "rank": 7,
+   "error": null
+  },
+  {
+   "url": "https://www.pipedrive.com/en/blog/prospecting-tools",
+   "host": "pipedrive.com",
+   "searchTitle": "Best sales prospecting tools for B2B teams in 2026",
+   "keywords": [
+    "best sales prospecting tools"
+   ],
+   "bestPosition": 4,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.pipedrive.com/en/blog/prospecting-tools",
+   "title": "Best sales prospecting tools for B2B teams in 2026",
+   "pageType": "listicle",
+   "wordCount": 5516,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 38,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.supered.io/blog/hunter-io-alternatives",
+   "host": "supered.io",
+   "searchTitle": "Hunter.io Alternatives (2026): Graded, With Hunter Pricing",
+   "keywords": [
+    "Good alternatives to Hunter.io that also give phone numbers?"
+   ],
+   "bestPosition": 4,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.supered.io/blog/hunter-io-alternatives/",
+   "title": "Hunter.io Alternatives in 2026: The Library That Cannot Dial",
+   "pageType": "listicle",
+   "wordCount": 4800,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "Snov.io",
+    "RocketReach",
+    "Kaspr",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 70,
+   "rank": 8,
+   "error": null
+  },
+  {
+   "url": "https://sponasales.com/blog/hr-directors-email-list",
+   "host": "sponasales.com",
+   "searchTitle": "HR Directors Email List: How to Reach HR Leaders With Verified Contacts",
+   "keywords": [
+    "How do I build a list of 500 HR directors with verified emails?"
+   ],
+   "bestPosition": 4,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://sponasales.com/blog/hr-directors-email-list",
+   "title": "HR Directors Email List: How to Reach HR Leaders With Verified Contacts",
+   "pageType": "other",
+   "wordCount": 3199,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.findymail.com",
+   "host": "findymail.com",
+   "searchTitle": "Findymail: Email Finder & B2B Data Platform",
+   "keywords": [
+    "best email finder tools"
+   ],
+   "bestPosition": 5,
+   "fetchStatus": "challenged",
+   "httpStatus": 403,
+   "finalUrl": "https://www.findymail.com",
+   "title": null,
+   "pageType": null,
+   "wordCount": null,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": "bot challenge; not retried"
+  },
+  {
+   "url": "https://www.owler.com/reports/rocketreach.co/5-best-apollo.io-alternatives/1784010970412",
+   "host": "owler.com",
+   "searchTitle": "RocketReach Blog 5 Best Apollo.io Alternatives",
+   "keywords": [
+    "Apollo alternatives"
+   ],
+   "bestPosition": 5,
+   "fetchStatus": "blocked_robots",
+   "httpStatus": null,
+   "finalUrl": "https://www.owler.com/reports/rocketreach.co/5-best-apollo.io-alternatives/1784010970412",
+   "title": null,
+   "pageType": null,
+   "wordCount": null,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": "robots.txt disallows this URL"
+  },
+  {
+   "url": "https://www.ampliz.com/resources/lusha-alternatives",
+   "host": "ampliz.com",
+   "searchTitle": "Best 20 Lusha Alternatives and Competitors in 2026",
+   "keywords": [
+    "Lusha alternatives"
+   ],
+   "bestPosition": 5,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.ampliz.com/resources/lusha-alternatives/",
+   "title": "Best 20 Lusha Alternatives and Competitors in 2026",
+   "pageType": "listicle",
+   "wordCount": 1933,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "Snov.io",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": true,
+   "vendorBlog": true,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://leadhuntai.com/blog/best-zoominfo-alternative",
+   "host": "leadhuntai.com",
+   "searchTitle": "Best ZoomInfo Alternative (2026): 5 Cheaper Tools - LeadHunt AI",
+   "keywords": [
+    "ZoomInfo alternatives"
+   ],
+   "bestPosition": 5,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://leadhuntai.com/blog/best-zoominfo-alternative",
+   "title": "Best ZoomInfo Alternative (2026): 5 Cheaper Tools",
+   "pageType": "listicle",
+   "wordCount": 4524,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "Snov.io",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 72,
+   "rank": 4,
+   "error": null
+  },
+  {
+   "url": "https://mycql.com/apollo-vs-rocketreach",
+   "host": "mycql.com",
+   "searchTitle": "Apollo vs RocketReach: Data Coverage, Pricing & Accuracy (2026)",
+   "keywords": [
+    "RocketReach alternatives"
+   ],
+   "bestPosition": 5,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://mycql.com/apollo-vs-rocketreach/",
+   "title": "Apollo vs RocketReach: Which Is Better for Prospecting?",
+   "pageType": "comparison",
+   "wordCount": 536,
+   "competitors": [
+    "Apollo",
+    "Lusha",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 34,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://m.yelp.com/search?cflt=mobilephones&find_loc=San+Jose%2C+CA",
+   "host": "m.yelp.com",
+   "searchTitle": "THE BEST 10 Mobile Phones in SAN JOSE, CA - (2026 GUIDE) - Hours",
+   "keywords": [
+    "best phone number finder for sales"
+   ],
+   "bestPosition": 5,
+   "fetchStatus": "blocked_robots",
+   "httpStatus": null,
+   "finalUrl": "https://m.yelp.com/search?cflt=mobilephones&find_loc=San+Jose%2C+CA",
+   "title": null,
+   "pageType": null,
+   "wordCount": null,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": "robots.txt disallows this URL"
+  },
+  {
+   "url": "https://getprospect.com",
+   "host": "getprospect.com",
+   "searchTitle": "Email finder • Free email search - find 50 valid emails for free",
+   "keywords": [
+    "email finder for recruiters",
+    "What's the best tool to find someone's work email from their LinkedIn profile?"
+   ],
+   "bestPosition": 5,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://getprospect.com",
+   "title": "Email Finder",
+   "pageType": "other",
+   "wordCount": 1135,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.zendesk.com/sell/features/prospecting-tools",
+   "host": "zendesk.com",
+   "searchTitle": "The best sales prospecting tools + tips",
+   "keywords": [
+    "best sales prospecting tools"
+   ],
+   "bestPosition": 5,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.zendesk.com/in/sell/features/prospecting-tools/",
+   "title": "Prospecting Tools: A Guide to Sales Prospecting",
+   "pageType": "other",
+   "wordCount": 6083,
+   "competitors": [
+    "Hunter",
+    "Lusha",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 16,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://oneaway.io/blog/b2b-lead-generation-tools",
+   "host": "oneaway.io",
+   "searchTitle": "Best B2B Lead Generation Tools in 2026, Ranked by Cost Per Lead",
+   "keywords": [
+    "best lead generation tools for B2B"
+   ],
+   "bestPosition": 5,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://oneaway.io/blog/b2b-lead-generation-tools",
+   "title": "Best B2B Lead Generation Tools in 2026, Ranked by Cost Per Lead",
+   "pageType": "listicle",
+   "wordCount": 5115,
+   "competitors": [
+    "Apollo",
+    "Lusha",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 56,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.mailforge.ai/blog/zoominfo-alternatives",
+   "host": "mailforge.ai",
+   "searchTitle": "7 Best ZoomInfo Alternatives for B2B Contact Data in 2026",
+   "keywords": [
+    "Best free or freemium alternatives to ZoomInfo?"
+   ],
+   "bestPosition": 5,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.mailforge.ai/blog/zoominfo-alternatives",
+   "title": "7 Best ZoomInfo Alternatives for B2B Contact Data in 2026",
+   "pageType": "listicle",
+   "wordCount": 4276,
+   "competitors": [
+    "Apollo",
+    "Lusha",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 56,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://salesgravy.com/4-alternatives-to-cold-calling",
+   "host": "salesgravy.com",
+   "searchTitle": "13 Real Alternatives to Cold Calling That Build Pipeline",
+   "keywords": [
+    "How can I get a prospect's direct phone number without cold calling the switchboard?"
+   ],
+   "bestPosition": 5,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://salesgravy.com/4-alternatives-to-cold-calling/",
+   "title": "13 Real Alternatives to Cold Calling That Build Pipeline",
+   "pageType": "listicle",
+   "wordCount": 3832,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://bebop.ai/industries/hr-director-email-list",
+   "host": "bebop.ai",
+   "searchTitle": "HR Directors Email List: Build a Targeted One - Bebop.ai",
+   "keywords": [
+    "How do I build a list of 500 HR directors with verified emails?"
+   ],
+   "bestPosition": 5,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://bebop.ai/industries/hr-director-email-list",
+   "title": "HR directors email list: find the head of people at companies the right size for you",
+   "pageType": "other",
+   "wordCount": 3137,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://altern.ai/alternatives/apollo",
+   "host": "altern.ai",
+   "searchTitle": "28 Best Alternatives to Apollo",
+   "keywords": [
+    "Apollo alternatives"
+   ],
+   "bestPosition": 6,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://altern.ai/alternatives/apollo",
+   "title": "30 Best Alternatives to Apollo",
+   "pageType": "listicle",
+   "wordCount": 201,
+   "competitors": [
+    "Apollo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 38,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.capterra.com/p/198383/Lusha/alternatives",
+   "host": "capterra.com",
+   "searchTitle": "Best Lusha Alternatives 2026",
+   "keywords": [
+    "Lusha alternatives"
+   ],
+   "bestPosition": 6,
+   "fetchStatus": "http_error",
+   "httpStatus": 403,
+   "finalUrl": "https://www.capterra.com/p/198383/Lusha/alternatives/",
+   "title": null,
+   "pageType": null,
+   "wordCount": null,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": "HTTP 403"
+  },
+  {
+   "url": "https://billionverify.com/blog/zoominfo-alternatives",
+   "host": "billionverify.com",
+   "searchTitle": "ZoomInfo Alternatives and Competitors: 10 Tools Compared",
+   "keywords": [
+    "ZoomInfo alternatives"
+   ],
+   "bestPosition": 6,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://billionverify.com/blog/zoominfo-alternatives",
+   "title": "ZoomInfo Alternatives and Competitors: 10 Tools Compared",
+   "pageType": "listicle",
+   "wordCount": 4180,
+   "competitors": [
+    "Apollo",
+    "Lusha",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 42,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://m.yelp.com/search?find_desc=Mobile+Phones&find_loc=Lacey%2C+WA",
+   "host": "m.yelp.com",
+   "searchTitle": "TOP 10 BEST Mobile Phones in Lacey, WA - (2026 Guide)",
+   "keywords": [
+    "best phone number finder for sales"
+   ],
+   "bestPosition": 6,
+   "fetchStatus": "blocked_robots",
+   "httpStatus": null,
+   "finalUrl": "https://m.yelp.com/search?find_desc=Mobile+Phones&find_loc=Lacey%2C+WA",
+   "title": null,
+   "pageType": null,
+   "wordCount": null,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": "robots.txt disallows this URL"
+  },
+  {
+   "url": "https://www.metaview.ai/resources/blog/best-email-finder-tools-recruiters",
+   "host": "metaview.ai",
+   "searchTitle": "Email finder tools for recruiters who already have the candidate profile.",
+   "keywords": [
+    "email finder for recruiters",
+    "I'm a recruiter. What tool can I use to get candidate emails and phone numbers from LinkedIn?"
+   ],
+   "bestPosition": 6,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.metaview.ai/resources/blog/best-email-finder-tools-recruiters",
+   "title": "The best email finder tools for recruiters, sorted by where the lookup starts.",
+   "pageType": "listicle",
+   "wordCount": 3332,
+   "competitors": [
+    "Apollo",
+    "RocketReach",
+    "Kaspr"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 54,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.influ2.com/compare/best-sales-tools",
+   "host": "influ2.com",
+   "searchTitle": "11 Best B2B Sales Tools for Inbound & Outbound Sales Teams in 2026",
+   "keywords": [
+    "best sales prospecting tools"
+   ],
+   "bestPosition": 6,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.influ2.com/compare/best-sales-tools",
+   "title": "11 Best B2B Sales Tools for Inbound & Outbound Sales Teams in 2026",
+   "pageType": "listicle",
+   "wordCount": 5483,
+   "competitors": [
+    "Apollo",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 46,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://salesbread.com/b2b-lead-generation-tools",
+   "host": "salesbread.com",
+   "searchTitle": "12 Best Lead Generation Tools For B2B [2026]",
+   "keywords": [
+    "best lead generation tools for B2B"
+   ],
+   "bestPosition": 6,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://salesbread.com/b2b-lead-generation-tools/",
+   "title": "12 Best Lead Generation Tools For B2B [2026]",
+   "pageType": "listicle",
+   "wordCount": 3445,
+   "competitors": [
+    "Apollo",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 26,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://wonit.ai/questions/apollo-vs-zoominfo-vs-lusha-b2b-contact-data",
+   "host": "wonit.ai",
+   "searchTitle": "Apollo vs ZoomInfo vs Lusha: Best B2B Contact Data - Wonit Questions",
+   "keywords": [
+    "Apollo vs ZoomInfo vs Lusha"
+   ],
+   "bestPosition": 6,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://wonit.ai/questions/apollo-vs-zoominfo-vs-lusha-b2b-contact-data",
+   "title": "Apollo vs ZoomInfo vs Lusha which sales intelligence tool offers better B2B contact data",
+   "pageType": "comparison",
+   "wordCount": 1026,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "Snov.io",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 60,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://skrapp.io/linkedin",
+   "host": "skrapp.io",
+   "searchTitle": "LinkedIn Email Finder | Find Verified Emails Effortlessly",
+   "keywords": [
+    "What's the best tool to find someone's work email from their LinkedIn profile?"
+   ],
+   "bestPosition": 6,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://skrapp.io/linkedin",
+   "title": "LinkedIn Email Finder",
+   "pageType": "other",
+   "wordCount": 1875,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 34,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.rb2b.com/learn/zoominfo-alternative",
+   "host": "rb2b.com",
+   "searchTitle": "Looking for a ZoomInfo Alternative? These 13 Picks Might Do the Trick",
+   "keywords": [
+    "Best free or freemium alternatives to ZoomInfo?"
+   ],
+   "bestPosition": 6,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.rb2b.com/learn/zoominfo-alternative",
+   "title": "Looking for a ZoomInfo Alternative? These 13 Picks Might Do the Trick",
+   "pageType": "listicle",
+   "wordCount": 4899,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 50,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://massimo-group.com/4-ways-to-make-telephone-prospecting-easy",
+   "host": "massimo-group.com",
+   "searchTitle": "Ways To Make Telephone Prospecting Easy",
+   "keywords": [
+    "How can I get a prospect's direct phone number without cold calling the switchboard?"
+   ],
+   "bestPosition": 6,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://massimo-group.com/4-ways-to-make-telephone-prospecting-easy/",
+   "title": "Ways To Make Telephone Prospecting Easy",
+   "pageType": "other",
+   "wordCount": 643,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.salesforge.ai/blog/hr-email-list-providers",
+   "host": "salesforge.ai",
+   "searchTitle": "7 Best HR Email List Providers for Verified Contacts in 2026",
+   "keywords": [
+    "How do I build a list of 500 HR directors with verified emails?"
+   ],
+   "bestPosition": 6,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.salesforge.ai/blog/hr-email-list-providers",
+   "title": "7 Best HR Email List Providers for Verified Contacts in 2026",
+   "pageType": "listicle",
+   "wordCount": 3493,
+   "competitors": [
+    "Apollo",
+    "Lusha",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 62,
+   "rank": 18,
+   "error": null
+  },
+  {
+   "url": "https://www.larksuite.com/en_us/blog/b2b-contact-database",
+   "host": "larksuite.com",
+   "searchTitle": "Best B2B Contact Database Tools: Comparison Guide",
+   "keywords": [
+    "best B2B contact database"
+   ],
+   "bestPosition": 7,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.larksuite.com/en_us/blog/b2b-contact-database",
+   "title": "Best B2B Contact Database Tools: Comparison Guide",
+   "pageType": "listicle",
+   "wordCount": 5630,
+   "competitors": [
+    "Apollo",
+    "Lusha",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 60,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.klenty.com/blog/apollo-io-alternatives",
+   "host": "klenty.com",
+   "searchTitle": "Apollo.io Alternatives & Competitors (2026) for Teams That Call",
+   "keywords": [
+    "Apollo alternatives"
+   ],
+   "bestPosition": 7,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.klenty.com/blog/apollo-io-alternatives/",
+   "title": "Apollo.io Alternatives and Competitors for Teams That Call (2026)",
+   "pageType": "listicle",
+   "wordCount": 6069,
+   "competitors": [
+    "Apollo",
+    "Lusha",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 60,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.datanyze.com/blog/lusha-alternative",
+   "host": "datanyze.com",
+   "searchTitle": "The Best Lusha Alternatives: 11 Sales Tools to Consider in 2023 | Blog",
+   "keywords": [
+    "Lusha alternatives"
+   ],
+   "bestPosition": 7,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.datanyze.com/blog/lusha-alternative",
+   "title": "The Best Lusha Alternatives: 11 Sales Tools to Consider in 2023",
+   "pageType": "listicle",
+   "wordCount": 2139,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 68,
+   "rank": 11,
+   "error": null
+  },
+  {
+   "url": "https://www.saleshandy.com/blog/hunter-io-alternatives",
+   "host": "saleshandy.com",
+   "searchTitle": "I Compared the 11 Best Hunter.io Alternatives: Here's What I Found",
+   "keywords": [
+    "Hunter.io alternatives"
+   ],
+   "bestPosition": 7,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.saleshandy.com/blog/hunter-io-alternatives",
+   "title": "I Compared the 11 Best Hunter.io Alternatives: Here’s What I Found",
+   "pageType": "listicle",
+   "wordCount": 5897,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "Snov.io",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 56,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.ebool.com/alternatives/rocket-reach",
+   "host": "ebool.com",
+   "searchTitle": "Top 15 Rocket Reach Alternatives & Similar Software - eBool",
+   "keywords": [
+    "RocketReach alternatives"
+   ],
+   "bestPosition": 7,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.ebool.com/alternatives/rocket-reach",
+   "title": "Top Rocket Reach Alternatives",
+   "pageType": "listicle",
+   "wordCount": 1210,
+   "competitors": [
+    "Snov.io",
+    "RocketReach"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 44,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://m.yelp.com/search?find_desc=Mobile+Phones&find_loc=San+Jose%2C+CA",
+   "host": "m.yelp.com",
+   "searchTitle": "TOP 10 BEST Mobile Phones in San Jose, CA - (2026 Guide)",
+   "keywords": [
+    "best phone number finder for sales"
+   ],
+   "bestPosition": 7,
+   "fetchStatus": "blocked_robots",
+   "httpStatus": null,
+   "finalUrl": "https://m.yelp.com/search?find_desc=Mobile+Phones&find_loc=San+Jose%2C+CA",
+   "title": null,
+   "pageType": null,
+   "wordCount": null,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": "robots.txt disallows this URL"
+  },
+  {
+   "url": "https://www.zealos.io/best/sales-prospecting-tools",
+   "host": "zealos.io",
+   "searchTitle": "The Best Sales Prospecting Tools in 2026, Compared | ZealOS",
+   "keywords": [
+    "best sales prospecting tools"
+   ],
+   "bestPosition": 7,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.zealos.io/best/sales-prospecting-tools",
+   "title": "The Best Sales Prospecting Tools",
+   "pageType": "listicle",
+   "wordCount": 789,
+   "competitors": [
+    "Apollo",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 44,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.gumloop.com/blog/ai-lead-generation-tools",
+   "host": "gumloop.com",
+   "searchTitle": "7 best AI lead generation tools you need to try in 2026",
+   "keywords": [
+    "best lead generation tools for B2B"
+   ],
+   "bestPosition": 7,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.gumloop.com/blog/ai-lead-generation-tools",
+   "title": "7 best AI lead generation tools you need to try in 2026",
+   "pageType": "listicle",
+   "wordCount": 5177,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 52,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.enrich.so/blog/apollo-vs-lusha",
+   "host": "enrich.so",
+   "searchTitle": "Apollo vs Lusha: Data, Pricing, and Features Compared",
+   "keywords": [
+    "Apollo vs ZoomInfo vs Lusha"
+   ],
+   "bestPosition": 7,
+   "fetchStatus": "http_error",
+   "httpStatus": 429,
+   "finalUrl": "https://www.enrich.so/blog/apollo-vs-lusha",
+   "title": null,
+   "pageType": null,
+   "wordCount": null,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": "HTTP 429"
+  },
+  {
+   "url": "https://anymailfinder.com/email-finder/from-linkedin",
+   "host": "anymailfinder.com",
+   "searchTitle": "LinkedIn Email Finder: Verified Work Emails",
+   "keywords": [
+    "What's the best tool to find someone's work email from their LinkedIn profile?"
+   ],
+   "bestPosition": 7,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://anymailfinder.com/email-finder/from-linkedin",
+   "title": "LinkedIn Email Finder",
+   "pageType": "other",
+   "wordCount": 922,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.cognism.com/blog/zoominfo-competitors",
+   "host": "cognism.com",
+   "searchTitle": "14 ZoomInfo alternatives reviewed: 2026",
+   "keywords": [
+    "Best free or freemium alternatives to ZoomInfo?"
+   ],
+   "bestPosition": 7,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.cognism.com/blog/zoominfo-competitors",
+   "title": "14 ZoomInfo alternatives reviewed: 2026",
+   "pageType": "listicle",
+   "wordCount": 5355,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "Kaspr",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 68,
+   "rank": 10,
+   "error": null
+  },
+  {
+   "url": "https://www.insidesales.com/how-to-find-direct-dial-phone-numbers-when-prospecting",
+   "host": "insidesales.com",
+   "searchTitle": "How to Find Direct Dial Phone Numbers When Prospecting",
+   "keywords": [
+    "How can I get a prospect's direct phone number without cold calling the switchboard?"
+   ],
+   "bestPosition": 7,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.insidesales.com/how-to-find-direct-dial-phone-numbers-when-prospecting/",
+   "title": "How to Find Direct Dial Phone Numbers When Prospecting",
+   "pageType": "other",
+   "wordCount": 1058,
+   "competitors": [
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 0,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.thedatabaseproviders.com/hr-directors-email-list",
+   "host": "thedatabaseproviders.com",
+   "searchTitle": "HR Directors Email List | Database Providers",
+   "keywords": [
+    "How do I build a list of 500 HR directors with verified emails?"
+   ],
+   "bestPosition": 7,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.thedatabaseproviders.com/hr-directors-email-list/",
+   "title": "HR Directors Email List",
+   "pageType": "other",
+   "wordCount": 856,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.emailvendorselection.com/email-finder-tools",
+   "host": "emailvendorselection.com",
+   "searchTitle": "9 Best Email Finder Tools Tested and Reviewed in 2027",
+   "keywords": [
+    "best email finder tools"
+   ],
+   "bestPosition": 8,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.emailvendorselection.com/email-finder-tools/",
+   "title": "9 Best Email Finder Tools Tested and Reviewed in 2027",
+   "pageType": "listicle",
+   "wordCount": 5026,
+   "competitors": [
+    "Hunter",
+    "Snov.io"
+   ],
+   "aeroleadsPresent": true,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://bavlio.com/blog/apollo-alternatives-for-ai-driven-outreach-2026",
+   "host": "bavlio.com",
+   "searchTitle": "Apollo alternatives for AI-driven outreach (2026)",
+   "keywords": [
+    "Apollo alternatives"
+   ],
+   "bestPosition": 8,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://bavlio.com/blog/apollo-alternatives-for-ai-driven-outreach-2026",
+   "title": "Apollo alternatives for AI-driven outreach (2026)",
+   "pageType": "listicle",
+   "wordCount": 1338,
+   "competitors": [
+    "Apollo",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 22,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://saleswoman.ai/blog/lusha-alternatives-competitors",
+   "host": "saleswoman.ai",
+   "searchTitle": "Lusha Competitors and Lusha Alternatives Compared - Saleswoman",
+   "keywords": [
+    "Lusha alternatives"
+   ],
+   "bestPosition": 8,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://saleswoman.ai/blog/lusha-alternatives-competitors",
+   "title": "Lusha competitors and the cheaper Lusha alternative for each job, compared on price and the phone credit meter",
+   "pageType": "listicle",
+   "wordCount": 2594,
+   "competitors": [
+    "Apollo",
+    "Lusha",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 38,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://wtoregister.com/en/articles/3072/top-12-zoominfo-alternative-platforms-for-finding-b2b-leads",
+   "host": "wtoregister.com",
+   "searchTitle": "Top 12 ZoomInfo Alternative Platforms for Finding B2B Leads",
+   "keywords": [
+    "ZoomInfo alternatives"
+   ],
+   "bestPosition": 8,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://wtoregister.com/en/articles/3072/top-12-zoominfo-alternative-platforms-for-finding-b2b-leads",
+   "title": "Top 12 ZoomInfo Alternative Platforms for Finding B2B Leads",
+   "pageType": "listicle",
+   "wordCount": 444,
+   "competitors": [
+    "Apollo",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 42,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://anymailfinder.com/blog/best-hunter-alternatives",
+   "host": "anymailfinder.com",
+   "searchTitle": "Best Hunter.io Alternatives: 7 Email Finder Tools Compared",
+   "keywords": [
+    "Hunter.io alternatives"
+   ],
+   "bestPosition": 8,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://anymailfinder.com/blog/best-hunter-alternatives",
+   "title": "Best Hunter.io Alternatives: 7 Email Finder Tools Compared",
+   "pageType": "listicle",
+   "wordCount": 2408,
+   "competitors": [
+    "Hunter",
+    "Snov.io"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 42,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://igleads.io/resources/rocketreach-alternatives",
+   "host": "igleads.io",
+   "searchTitle": "16 RocketReach Alternatives Worth Trying in 2025",
+   "keywords": [
+    "RocketReach alternatives"
+   ],
+   "bestPosition": 8,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://igleads.io/resources/rocketreach-alternatives/",
+   "title": "16 RocketReach Alternatives Worth Trying in 2025",
+   "pageType": "listicle",
+   "wordCount": 7922,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "RocketReach",
+    "Kaspr",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": true,
+   "vendorBlog": true,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://m.yelp.com/search?find_desc=Mobile+Phones&find_loc=Winston-Salem%2C+NC",
+   "host": "m.yelp.com",
+   "searchTitle": "TOP 10 BEST Mobile Phones in Winston-Salem, NC - (2026 Guide)",
+   "keywords": [
+    "best phone number finder for sales"
+   ],
+   "bestPosition": 8,
+   "fetchStatus": "blocked_robots",
+   "httpStatus": null,
+   "finalUrl": "https://m.yelp.com/search?find_desc=Mobile+Phones&find_loc=Winston-Salem%2C+NC",
+   "title": null,
+   "pageType": null,
+   "wordCount": null,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": "robots.txt disallows this URL"
+  },
+  {
+   "url": "https://sprad.io/blog/best-email-finder-tools-for-recruiters",
+   "host": "sprad.io",
+   "searchTitle": "Best Email Finder Tools for Recruiters: 7 Compared",
+   "keywords": [
+    "email finder for recruiters"
+   ],
+   "bestPosition": 8,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://sprad.io/blog/best-email-finder-tools-for-recruiters",
+   "title": "Best Email Finder Tools for Recruiters: 5 Compared",
+   "pageType": "listicle",
+   "wordCount": 2407,
+   "competitors": [
+    "Hunter",
+    "Lusha",
+    "RocketReach"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 30,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.salesgenie.com/blog/best-b2b-sales-prospecting-tools",
+   "host": "salesgenie.com",
+   "searchTitle": "17 Best Sales Prospecting Tools in 2026",
+   "keywords": [
+    "best sales prospecting tools"
+   ],
+   "bestPosition": 8,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.salesgenie.com/blog/best-b2b-sales-prospecting-tools/",
+   "title": "17 Best Sales Prospecting Tools in 2026",
+   "pageType": "listicle",
+   "wordCount": 5532,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "Snov.io",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 54,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.thestarrconspiracy.com/insights/faqs/ai-lead-generation-tools-best-practices",
+   "host": "thestarrconspiracy.com",
+   "searchTitle": "Best AI lead generation tools for B2B?",
+   "keywords": [
+    "best lead generation tools for B2B"
+   ],
+   "bestPosition": 8,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.thestarrconspiracy.com/insights/faqs/ai-lead-generation-tools-best-practices",
+   "title": "Best AI lead generation tools for B2B?",
+   "pageType": "listicle",
+   "wordCount": 1312,
+   "competitors": [
+    "Apollo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 14,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.rb2b.com/learn/apollo-io-vs-zoominfo",
+   "host": "rb2b.com",
+   "searchTitle": "Apollo.io vs. ZoomInfo: The Most Popular Sales Platforms Compared",
+   "keywords": [
+    "Apollo vs ZoomInfo vs Lusha"
+   ],
+   "bestPosition": 8,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.rb2b.com/learn/apollo-io-vs-zoominfo",
+   "title": "Apollo.io vs. ZoomInfo: The Most Popular Sales Platforms Compared",
+   "pageType": "comparison",
+   "wordCount": 3120,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 36,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://chromewebstore.google.com/detail/email-finder-getprospect/bhbcbkonalnjkflmdkdodieehnmmeknp?hl=en-US",
+   "host": "chromewebstore.google.com",
+   "searchTitle": "Email Finder - GetProspect - Chrome Web Store",
+   "keywords": [
+    "What's the best tool to find someone's work email from their LinkedIn profile?"
+   ],
+   "bestPosition": 8,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://chromewebstore.google.com/detail/email-finder-getprospect/bhbcbkonalnjkflmdkdodieehnmmeknp?hl=en-US",
+   "title": "Email Finder - GetProspect",
+   "pageType": "other",
+   "wordCount": 1762,
+   "competitors": [
+    "Hunter",
+    "Snov.io",
+    "RocketReach"
+   ],
+   "aeroleadsPresent": true,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.articuler.ai/resources/guides/hr-email-list",
+   "host": "articuler.ai",
+   "searchTitle": "HR Email List: How to Reach HR Directors and Executives",
+   "keywords": [
+    "How do I build a list of 500 HR directors with verified emails?"
+   ],
+   "bestPosition": 8,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.articuler.ai/resources/guides/hr-email-list/",
+   "title": "HR Email List: How to Reach HR Directors and Executives",
+   "pageType": "other",
+   "wordCount": 2434,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.salesforge.ai/blog/personal-email-finder",
+   "host": "salesforge.ai",
+   "searchTitle": "6 Best Personal Email Finder Tools in 2026",
+   "keywords": [
+    "best email finder tools"
+   ],
+   "bestPosition": 9,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.salesforge.ai/blog/personal-email-finder",
+   "title": "6 Best Personal Email Finder Tools in 2026",
+   "pageType": "listicle",
+   "wordCount": 4147,
+   "competitors": [
+    "Apollo",
+    "RocketReach"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 40,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://zilvo.co/blog/b2b-contact-data-intelligence/best-b2b-contact-databases-what-to-check-before-you-buy",
+   "host": "zilvo.co",
+   "searchTitle": "Best B2B Contact Databases: What to Check Before You Buy - Zilvo",
+   "keywords": [
+    "best B2B contact database"
+   ],
+   "bestPosition": 9,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://zilvo.co/blog/b2b-contact-data-intelligence/best-b2b-contact-databases-what-to-check-before-you-buy/",
+   "title": "Best B2B Contact Databases: What to Check Before You Buy",
+   "pageType": "listicle",
+   "wordCount": 2564,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": 36,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://foundonai.com/best-apollo-io-alternatives",
+   "host": "foundonai.com",
+   "searchTitle": "8 Best Apollo Alternatives for Outbound Teams in 2026",
+   "keywords": [
+    "Apollo alternatives"
+   ],
+   "bestPosition": 9,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://foundonai.com/best-apollo-io-alternatives/",
+   "title": "8 Best Apollo Alternatives for Outbound Teams in 2026",
+   "pageType": "listicle",
+   "wordCount": 3294,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 64,
+   "rank": 16,
+   "error": null
+  },
+  {
+   "url": "https://www.listkit.io/blog/lusha-alternatives",
+   "host": "listkit.io",
+   "searchTitle": "Top Lusha Alternatives for Prospecting in 2026 (Buyer Guide)",
+   "keywords": [
+    "Lusha alternatives"
+   ],
+   "bestPosition": 9,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.listkit.io/blog/lusha-alternatives",
+   "title": "8 Lusha alternatives for reps who run short on credits in 2027",
+   "pageType": "listicle",
+   "wordCount": 9396,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "RocketReach",
+    "Kaspr",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 72,
+   "rank": 5,
+   "error": null
+  },
+  {
+   "url": "https://skrapp.io/blog/zoominfo-competitors",
+   "host": "skrapp.io",
+   "searchTitle": "9 Best ZoomInfo Competitors That Cost Less in 2025",
+   "keywords": [
+    "ZoomInfo alternatives"
+   ],
+   "bestPosition": 9,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://skrapp.io/blog/zoominfo-competitors/",
+   "title": "9 Best ZoomInfo Competitors That Cost Less in 2025",
+   "pageType": "listicle",
+   "wordCount": 6137,
+   "competitors": [
+    "Apollo",
+    "Hunter",
+    "Lusha",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 64,
+   "rank": 17,
+   "error": null
+  },
+  {
+   "url": "https://www.linkedbreaker.com/blog/linkedbreaker-vs-rocketreach",
+   "host": "linkedbreaker.com",
+   "searchTitle": "Best RocketReach Alternative 2026 — AI Message Writing vs Contact ...",
+   "keywords": [
+    "RocketReach alternatives"
+   ],
+   "bestPosition": 9,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.linkedbreaker.com/blog/linkedbreaker-vs-rocketreach",
+   "title": "Best RocketReach Alternative 2026",
+   "pageType": "listicle",
+   "wordCount": 0,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://m.yelp.com/search?cflt=mobilephones&find_loc=Fresno%2C+CA",
+   "host": "m.yelp.com",
+   "searchTitle": "THE BEST 10 Mobile Phones in FRESNO, CA - (2026 GUIDE) - Hours",
+   "keywords": [
+    "best phone number finder for sales"
+   ],
+   "bestPosition": 9,
+   "fetchStatus": "blocked_robots",
+   "httpStatus": null,
+   "finalUrl": "https://m.yelp.com/search?cflt=mobilephones&find_loc=Fresno%2C+CA",
+   "title": null,
+   "pageType": null,
+   "wordCount": null,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": null,
+   "rank": null,
+   "error": "robots.txt disallows this URL"
+  },
+  {
+   "url": "https://www.loopcv.pro/enrichment",
+   "host": "loopcv.pro",
+   "searchTitle": "Find Recruiter Emails Fast - Email Enrichment for Job Seekers",
+   "keywords": [
+    "email finder for recruiters"
+   ],
+   "bestPosition": 9,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.loopcv.pro/enrichment/",
+   "title": "Find the best email to contact a company for a specific job",
+   "pageType": "listicle",
+   "wordCount": 747,
+   "competitors": [],
+   "aeroleadsPresent": false,
+   "vendorBlog": true,
+   "score": null,
+   "rank": null,
+   "error": null
+  },
+  {
+   "url": "https://www.cognism.com/blog/lusha-alternative",
+   "host": "cognism.com",
+   "searchTitle": "I Tried 10 Lusha Alternatives: Here's What I'd Recommend in 2026",
+   "keywords": [
+    "Apollo vs ZoomInfo vs Lusha"
+   ],
+   "bestPosition": 9,
+   "fetchStatus": "ok",
+   "httpStatus": 200,
+   "finalUrl": "https://www.cognism.com/blog/lusha-alternative",
+   "title": "I Tried 10 Lusha Alternatives: Here’s What I’d Recommend in 2026",
+   "pageType": "listicle",
+   "wordCount": 4102,
+   "competitors": [
+    "Apollo",
+    "Lusha",
+    "RocketReach",
+    "ZoomInfo"
+   ],
+   "aeroleadsPresent": false,
+   "vendorBlog": false,
+   "score": 56,
+   "rank": null,
+   "error": null
+  }
+ ]
+}

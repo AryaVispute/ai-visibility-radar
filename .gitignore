@@ -42,3 +42,6 @@ next-env.d.ts
 
 # allow the documented env template
 !.env.example
+
+# Radar Actions: admin-only outreach data (authors, contact links, pitch drafts). Never commit.
+/.private/

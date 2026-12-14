@@ -8,6 +8,8 @@
 import { LIVE_URL } from "../../site";
 
 export const USER_AGENT = `AIVisibilityRadar-IndexAudit/1.0 (+${LIVE_URL}/actions/index-health)`;
+/** Mention Gap Finder's crawler (module 2): same rules, its own name and info page. */
+export const MENTION_GAPS_USER_AGENT = `AIVisibilityRadar-MentionGaps/1.0 (+${LIVE_URL}/actions/mention-gaps)`;
 export const MIN_GAP_MS = 1000;
 const TIMEOUT_MS = 20_000;
 const MAX_BYTES = 12 * 1024 * 1024; // leaf sitemaps are ~6 MB
@@ -68,12 +70,12 @@ async function readCapped(res: Response): Promise<{ text: string; truncated: boo
 }
 
 /** One paced GET without following redirects. */
-export async function politeGet(url: string, accept = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"): Promise<FetchResult> {
+export async function politeGet(url: string, accept = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", userAgent = USER_AGENT): Promise<FetchResult> {
   await pace(new URL(url).host);
   const started = performance.now();
   const res = await fetch(url, {
     redirect: "manual",
-    headers: { "User-Agent": USER_AGENT, Accept: accept, "Accept-Language": "en-US,en;q=0.9" },
+    headers: { "User-Agent": userAgent, Accept: accept, "Accept-Language": "en-US,en;q=0.9" },
     signal: AbortSignal.timeout(TIMEOUT_MS),
     cache: "no-store",
   });

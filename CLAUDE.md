@@ -20,7 +20,8 @@ rule, classifies them with a free model and verifies the result; insights
   Gemini on the AI Studio free tier (no billing), Groq on the free plan.
 - The runner refuses any model with `is_free = false`, and stops a run with
   "Paid usage detected" if an OpenRouter response reports a cost above zero.
-- No web search (it costs money), no paid fallbacks, no "just this once".
+- No paid web search, no paid fallbacks, no "just this once". The only search API is
+  Serper's free signup credits (Radar Actions), capped at 20 searches per run.
 - Before adding a model, confirm it is free and set `daily_limit` under the
   provider's free limit with a safety margin.
 
@@ -43,7 +44,7 @@ app/                     routes only; thin pages that call lib/data.ts
   page.tsx               landing (ChapterRail, FitTitle, PinnedSteps)
   report/                public read-only report (ChapterRail, RunningHead <1024px)
   dashboard/             sidebar layout: overview, prompts, runs, runs/[id], insights
-  actions/               Radar Actions (same sidebar): index-health (+ export CSV route)
+  actions/               Radar Actions (same sidebar): index-health, mention-gaps (each + export CSV route)
 components/
   ui/                    shadcn primitives (generated; edit sparingly)
   *.tsx (root)           Aceternal components (notification-stack patched to monochrome)
@@ -79,6 +80,9 @@ supabase/migrations/     SQL, run manually in the Supabase SQL Editor
 lib/actions/index-audit/ Radar Actions module 1: robots, sitemap, fetcher, html, check, issues, audit, store, read
 content/index-audit/     latest.json: committed snapshot of the last CLI audit
 scripts/index-audit.ts   npm run actions:index-audit
+lib/actions/mention-gaps/ module 2: keywords, serper, page (brands/author/type/score), facts, pitch, run, store, read, report
+content/mention-gaps/    latest.json: public snapshot (no authors, contacts or drafts)
+scripts/mention-gaps.ts  npm run actions:mention-gaps
 scripts/seed.ts          npm run db:seed (idempotent; sets "active" only on first insert)
 scripts/run.ts           npm run radar:run (CLI runner)
 scripts/analyze.ts       npm run radar:analyze (analysis + insights)
@@ -185,12 +189,23 @@ Modules:
    bot challenge on the programmatic templates (/in/, /c/, /company/, /list/).
    "AI crawler access" panel (`ai-crawlers.ts`): reads the stored robots.txt text for 8 AI
    crawlers (allowed / blocked / not mentioned). Never spoofs a crawler's user agent.
-2. **Mention Gap Finder** (planned) `/actions/mention-gaps`. For ~20 US buyer keywords, find
-   pages that rank or get cited (sources from radar answers + free search APIs within free
-   quota) that mention competitors but not AeroLeads; group by site type (listicle, review
-   site, blog). Competitor backlinks only from free sources (pages citing competitors that
-   we can fetch). Author and contact found only on the page itself (byline, author page);
-   draft a pitch email per author for human review. Never guess emails, never send.
+2. **Mention Gap Finder** `/actions/mention-gaps` (built). Search: Serper.dev (Google, `gl=us`,
+   free signup credits with no card; Brave now needs a card, Google's JSON API is closed to new
+   users). Keywords: 12 fixed US buyer searches + up to 6 radar gap questions (uncached
+   `freshSnapshot()`), max 20 searches per run. Top 10 results each, vendor sites
+   (tracked brands' domains) and communities excluded, ≤100 pages fetched politely
+   (`AIVisibilityRadar-MentionGaps/1.0`). Per page: tracked brands (exact casing or a link to
+   their domain), AeroLeads present, page type, "vendor blog" heuristic (the site lists its own
+   product; −20 score), author and contact / write-for-us link only as published on the page.
+   Score = competitors×8 + position + type. Top 20 get a pitch drafted by a free model (Gemini
+   first, Groq fallback, logged as `insight` calls) from the article's H1, the tools it lists and
+   AeroLeads facts quoted from aeroleads.com marketing pages; `verifyPitch` rejects unknown fact
+   ids, stray numbers, prices without a pricing fact, emails, a missing title or link. UTM:
+   `utm_source=outreach&utm_content=<site>`. Migration 0007: `mention_gap_runs`,
+   `mention_gap_pages` (public read) and `mention_gap_contacts` (authors, contacts, drafts: RLS
+   on, no policy, admin only via service role). Public snapshot `content/mention-gaps/latest.json`;
+   admin data also in git-ignored `.private/mention-gaps-latest.json` until uploaded
+   (`npm run actions:mention-gaps -- --upload`). Admin "Run" button: `POST /api/actions/mention-gaps`.
 3. **Community Radar** (planned) `/actions/community`. Reddit (official API, free tier) and
    public Quora pages, US-heavy subreddits (r/sales, r/coldemail, r/startups, r/smallbusiness,
    r/Entrepreneur, r/b2bmarketing): threads asking how to find emails/phones or for Apollo /
@@ -238,6 +253,8 @@ Modules:
 - `npm run radar:weekly` — create/resume run → process → analyze → insights (GitHub Actions)
 - `npm run actions:index-audit` — Index Health Audit of aeroleads.com (`--sample N` ≤ 300, `--no-db`);
   saves to Supabase when migration 0006 is run, always writes content/index-audit/latest.json
+- `npm run actions:mention-gaps` — Mention Gap Finder (≤20 Serper searches, ~100 pages, 20 drafts);
+  `-- --upload` stores the last local run in Supabase after migration 0007
 - `/admin` — sign in with ADMIN_SECRET to edit prompts
 
 Never print values from `.env.local`; refer to variables by name only.

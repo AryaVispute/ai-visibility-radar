@@ -97,7 +97,7 @@ export async function callModel(
   c: Classifier,
   prompt: string,
   deadline: number,
-  meta: { runId: string; purpose: "classify" | "insight"; maxOutputTokens: number },
+  meta: { runId: string | null; purpose: "classify" | "insight"; maxOutputTokens: number },
 ): Promise<CallResult> {
   if (c.remaining <= 0) return { kind: "no_budget" };
   const gap = Math.ceil(60_000 / (ANALYSIS_RPM[c.model.provider] ?? 10));
