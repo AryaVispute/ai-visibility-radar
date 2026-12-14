@@ -379,7 +379,13 @@
    "17:44:57 redraft #15 reddit: skipped (Free model limits used up for today.)",
    "17:44:57 redraft #16 quora: skipped (Free model limits used up for today.)",
    "17:44:57 redraft #17 quora: skipped (Free model limits used up for today.)",
-   "17:44:57 redraft #19 reddit: skipped (Free model limits used up for today.)"
+   "17:44:57 redraft #19 reddit: skipped (Free model limits used up for today.)",
+   "18:12:48 redraft: rules re-applied, 0 off-topic threads dropped, 20 ranked",
+   "18:13:21 redraft #9 reddit: rejected (Draft rejected twice: reply wasn't valid JSON in the required shape.)",
+   "18:13:21 redraft #15 reddit: skipped (Free model limits used up for today.)",
+   "18:13:21 redraft #16 quora: skipped (Free model limits used up for today.)",
+   "18:13:21 redraft #17 quora: skipped (Free model limits used up for today.)",
+   "18:13:21 redraft #19 reddit: skipped (Free model limits used up for today.)"
   ],
   "error": null
  },
