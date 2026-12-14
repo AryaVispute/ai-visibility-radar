@@ -1281,3 +1281,9 @@ The upload stored run 79a28cfa again in Supabase: 100 pages and 100 contact reco
 > npm run actions:community -- --redraft
 
 The re-draft ran on 5 replies. #9 was rejected again (the model's reply wasn't valid JSON twice), and #15, #16, #17 and #19 were skipped because today's free model limits are still used up (Groq resets at 00:00 UTC, Gemini at 08:00 UTC). The local files were written, so 15 of 20 replies are still ready. Next: run `--redraft` again after the reset, then `--upload`.
+
+## 27
+
+> npm run actions:community -- --upload
+
+The upload stored Community run 20fe82fd in Supabase: 82 threads and 82 draft records (15 ready replies; the rest are threads below the top 20, plus 4 skipped and 1 rejected). The live and local community pages now read from Supabase instead of the snapshot. Visitors still see no drafts, and the public CSV has no draft column.
