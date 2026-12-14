@@ -18,6 +18,9 @@ export function SiteHeader() {
           <Link href="/report" className="hidden rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground sm:inline-block">
             Report
           </Link>
+          <Link href="/actions" className="hidden rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground sm:inline-block">
+            Actions
+          </Link>
           <Link href="/build-log" className="hidden rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-foreground lg:inline-block">
             Build log
           </Link>

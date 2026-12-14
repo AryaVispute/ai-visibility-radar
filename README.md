@@ -132,6 +132,25 @@ I decided this project would never pay for an AI model, so it can run every week
 
 Other useful commands: `npm test`, `npm run lint`, `npm run findings:check` (makes sure the findings text has no typed numbers), `npm run readme:results` (refreshes the key results above), and `npm run radar:weekly` (the whole run → analyze → insights pipeline in one go).
 
+## Radar Actions
+
+Radar measures AeroLeads' AI visibility. Actions improves it. AI answers repeat what the web says, so each tool fixes one reason AI models skip AeroLeads. Each tool makes a list and drafts for a person to approve; nothing is sent or posted automatically. All of it runs for $0.
+
+| Tool | What it does, in plain words | Live |
+|---|---|---|
+| **Index health** | Reads aeroleads.com the way a crawler does: robots.txt, sitemaps and a sample of up to 300 pages. Shows which pages crawlers can't read and why (for example a Cloudflare bot challenge), and what robots.txt tells each AI crawler. | [/actions/index-health](https://radar.aryaaa.in/actions/index-health) |
+| **Mention gaps** | Searches Google (US) for buyer questions, reads the pages that list Apollo, Lusha, ZoomInfo and others, and finds the ones that leave out AeroLeads. Independent sites come first, then other tool companies' blogs. Drafts a short pitch for each top page from facts on aeroleads.com. | [/actions/mention-gaps](https://radar.aryaaa.in/actions/mention-gaps) |
+| **Community** | Finds recent Reddit and Quora threads where people ask which email finder to use, from Google's results only (it never opens Reddit or Quora). Drafts a helpful reply for each, always ending with "Disclosure: I work at AeroLeads." | [/actions/community](https://radar.aryaaa.in/actions/community) |
+| **Growth plan** | The founder's marketing list in 7 groups, triaged (do now, later, skip) in his sheet's columns, with the live numbers from the three tools and a 30-day plan. | [/actions/growth-plan](https://radar.aryaaa.in/actions/growth-plan) |
+
+Start at [/actions](https://radar.aryaaa.in/actions) for the headline number of each tool. Visitors see results and counts. Authors, contact links, reply drafts and run logs are shown only to admins.
+
+| | |
+|---|---|
+| ![Radar actions](docs/screenshots/actions-light.png) | ![Growth plan](docs/screenshots/growth-plan-light.png) |
+| ![Mention gaps](docs/screenshots/mention-gaps-light.png) | ![Community](docs/screenshots/community-light.png) |
+| ![Index health](docs/screenshots/index-health-light.png) | ![Community, dark](docs/screenshots/community-dark.png) |
+
 ## Radar Actions: how to run it
 
 Three tools under `/actions` turn the radar's findings into work a person can review. Each one runs from the command line or from a **Run** button that only admins see (sign in at `/admin`). Nothing is posted or sent: the tools make lists and drafts.

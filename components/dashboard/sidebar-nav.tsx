@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { NAV_GROUPS } from "./nav-items";
 
 function isActive(pathname: string, href: string) {
-  return href === "/dashboard" ? pathname === href : pathname.startsWith(href);
+  return href === "/dashboard" || href === "/actions" ? pathname === href : pathname.startsWith(href);
 }
 
 interface SidebarNavProps {

@@ -87,6 +87,8 @@ lib/actions/community/   module 3: threads (queries, parsing, intent, score), re
 content/community/       latest.json: public snapshot (no drafts)
 scripts/community.ts     npm run actions:community
 lib/actions/vendors.ts   vendor-domain tagging; lib/actions/run-log.ts run logs
+lib/actions/summary.ts   headline numbers of all modules (pure); load.ts loads them (+ radar share)
+lib/actions/growth-plan/ tasks.ts: the founder's list in 7 groups + triage rows (words only)
 scripts/seed.ts          npm run db:seed (idempotent; sets "active" only on first insert)
 scripts/run.ts           npm run radar:run (CLI runner)
 scripts/analyze.ts       npm run radar:analyze (analysis + insights)
@@ -229,9 +231,13 @@ Modules:
    `utm_source=reddit|quora&utm_content=<community>`. Migration 0008: `community_runs`, `community_threads`
    (public read), `community_drafts` (admin only). Snapshot `content/community/latest.json`; drafts in
    `.private/community-latest.json` until `npm run actions:community -- --upload`.
-4. **Growth Plan** (planned) `/actions/plan`. The founder's task list summarized, each task
-   marked keep / skip / later with the reason, the prototype results from modules 1–3, and an
-   agent execution plan per task (inputs, steps, human approval point, cadence, cost $0).
+4. **Growth Plan** `/actions/growth-plan` (built): the report for the founder. His sheet summarized in 7
+   groups, a triage table in his column format (task, status Do now / Later / Skip, priority, next action,
+   accounts, agent access, agent plan) in `lib/actions/growth-plan/tasks.ts` (words only, no staff names or
+   personal accounts), the 3 built tools with live numbers, key findings, quick wins, polite skips, first 30 days.
+   Every number comes from `lib/actions/summary.ts` (`summarizeActions`, pure) via `lib/actions/load.ts`.
+   `/actions` is the Actions home (one card per module); the landing page has an "Actions" section and the
+   top menu an "Actions" link.
 
 ## Design system — strict black and white
 - Monochrome only: black, white, neutral grays. No brand colors, no gradients.

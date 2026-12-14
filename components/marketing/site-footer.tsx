@@ -12,6 +12,7 @@ export function SiteFooter() {
         </span>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1">
           <Link href="/report" className="hover:text-foreground">Report</Link>
+          <Link href="/actions" className="hover:text-foreground">Actions</Link>
           <Link href="/build-log" className="hover:text-foreground">Build log</Link>
           <a href={REPO_URL} className="hover:text-foreground">GitHub</a>
         </nav>

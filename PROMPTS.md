@@ -1242,3 +1242,30 @@ The reason is stored in `vendor_reason`. Independent sites now rank first, and t
 **Real run.** 12 searches, 120 results, 82 on-topic threads (55 Reddit, 27 Quora); 65 ask for a recommendation or compare tools, and none name AeroLeads. 15 of 20 replies passed the checks. 4 were skipped because today's free-model limits ran out, and 1 was rejected.
 
 **Checks.** Lint passes, 71 tests pass, findings:check is OK, the build passes, and the website checks pass (community 31/31, mention gaps 29/29).
+
+## 24
+
+> Prompt 4 — Start ONLY after module 3 is fully finished, checked and pushed. Same rules as before. If anything needs me (like a migration), finish everything else first, then wait and list what I must do in the morning.
+> 1. ACTIONS HOME at /actions: a short intro ("Radar measures AeroLeads' AI visibility; Actions improves it") and one card per module with its live headline number. Add "Actions" to the top menu, and a short Actions section on the landing page.
+> 2. GROWTH PLAN at /actions/growth-plan — the report I send the founder. Read his sheet: https://docs.google.com/spreadsheets/d/1HHbpkU7u-yUmOTNe926NpY7uW-u271VMBsTqHRfh4Sw/edit (Tasks tab). If you can't read it, use this summary: marketplaces and listings (Salesforce AppExchange - not listed yet, Zoho, Product Hunt, Chrome Web Store, 50+ directories); reviews (Chrome plugin, G2, Capterra, TrustRadius, 20 review sites); outreach (YC startups, users of Lusha/Hunter/LeadIQ, recruiters, conference and consulting firms, LinkedIn sales titles); SEO (Ahrefs, backlinks, pages getting indexed/deindexed, automated pages like RocketReach); web mentions for 100 keywords and competitor backlinks; communities (Reddit, Quora, Twitter, Facebook, YouTube, LinkedIn groups, webinars).
+> Sections, in plain simple English:
+> a. Summary in 3 sentences: AeroLeads is at 1.4% of AI recommendations, and the 3 tools attack why.
+> b. His list in 7 groups, one line each.
+> c. Triage table in HIS column format: task, Status (Do now / Later / Skip), Priority, Recommendation / next action, Accounts needed, Access an AI agent needs, Agent execution plan. Cover every group.
+> d. The 3 tasks I built and why: links to each module with live numbers (index audit, mention gaps, community radar).
+> e. Key findings: Cloudflare blocking 91% of crawler requests on programmatic pages (check Googlebot and AI crawlers), 91% of competitor lists missing AeroLeads, and the top community threads.
+> f. Quick wins not built: Salesforce AppExchange listing, automated review requests to happy users (G2, Chrome Web Store).
+> g. What I'd skip and why, politely: fake Quora accounts and vote manipulation (platform bans, trust), paying for links (Google penalties). Offer the honest alternative for each.
+> h. First 30 days if hired: weekly routine per tool, owner, and the number to watch (indexed pages, placements won, replies and signups via UTM links, Radar share of voice, paying customers).
+> All numbers from live data, never typed by hand.
+> 3. README: add a "Radar Actions" section (what each module does in plain words, how to run it, links), and update screenshots.
+> 4. FINAL CHECK: lint, tests, findings:check, production build, then the full browser check on every route (desktop + mobile, light + dark, visitor + admin), confirming visitors never see private data. Fix anything. Commit and push.
+> 5. Final message in short simple English: what's live (all links on https://radar.aryaaa.in), the key numbers, and the exact list of things I must do in the morning.
+
+**Actions home** (`/actions`): intro line, the radar's live share of AI recommendations, and one card per tool with its live headline number (index health, mention gaps, community, growth plan). "Actions" was added to the top menu and footer, an "Actions" section with the three live numbers was added to the landing page, and "All actions" and "Growth plan" were added to the sidebar.
+
+**Growth plan** (`/actions/growth-plan`): the founder's sheet was read (Tasks tab) and summarized in my own words, without staff names or personal accounts. Sections a–h: a 3-sentence summary, 7 groups, a 21-row triage table in his columns (9 do now, 7 later, 5 skip; built rows link to their tool), the 3 tools with live numbers, key findings, quick wins, polite skips with honest alternatives, and a first-30-days table (routine, owner, number to watch, today's value). Every number comes from `lib/actions/summary.ts`. On the data: 273 of 273 sampled generated pages (100%) and 274 of 300 sampled pages overall (91%) got a bot challenge. robots.txt allows Googlebot; Cloudflare's answer to the real Googlebot can't be tested without spoofing, so the page points to Cloudflare's verified-bot setting and Search Console.
+
+**README:** a new "Radar Actions" section (each tool in plain words, live links, screenshots). All screenshots were retaken (visitor view, light and dark), with 10 new ones for the Actions pages.
+
+**Final check:** lint, 71 tests, findings:check and the production build all pass. The full browser check passes (463 checks): 14 routes × desktop/mobile × light/dark × visitor/admin, no private strings for visitors, visitor CSVs without private columns, and admin APIs return 403 to visitors. One dev-only "instant navigation" notice on `/` for admins was already there before this change and is not an error.

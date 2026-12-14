@@ -10,6 +10,8 @@ import { PinnedSteps, type Step } from "@/components/pinned-steps";
 import { DemoBadge } from "@/components/shared/demo-badge";
 import { Button } from "@/components/ui/button";
 import { getDashboardStats, getGapList, getInsights, getModels, getPrompts, getRunDetail, getShareOfVoice } from "@/lib/data";
+import { getActionsSummary } from "@/lib/actions/load";
+import { pct } from "@/lib/format";
 import { NoRunsYet } from "@/components/shared/no-runs";
 import { ordinalPosition, pctOrDash } from "@/lib/format";
 import { OWN_BRAND } from "@/lib/types";
@@ -29,14 +31,31 @@ const ILLUSTRATIVE_GAP = {
 };
 
 export default async function LandingPage() {
-  const [stats, sov, gaps, insights, models, prompts] = await Promise.all([
+  const [stats, sov, gaps, insights, models, prompts, actions] = await Promise.all([
     getDashboardStats(),
     getShareOfVoice(),
     getGapList(),
     getInsights(),
     getModels(),
     getPrompts(),
+    getActionsSummary(),
   ]);
+  const a = actions;
+  const actionFigures = [
+    {
+      label: "of sampled generated pages show crawlers a bot challenge",
+      value: a.audit.programmatic ? pct(a.audit.programmaticChallenged / a.audit.programmatic, 0) : "–",
+      href: "/actions/index-health",
+      tool: "Index health",
+    },
+    {
+      label: "of Google’s competitor lists leave out AeroLeads",
+      value: a.gaps.withCompetitors ? pct(a.gaps.missing / a.gaps.withCompetitors, 0) : "–",
+      href: "/actions/mention-gaps",
+      tool: "Mention gaps",
+    },
+    { label: "recent Reddit and Quora threads ask which tool to use", value: String(a.community.buying), href: "/actions/community", tool: "Community" },
+  ];
   const run = stats ? await getRunDetail(stats.run.id) : null;
   const activePrompts = prompts.filter((p) => p.active);
 
@@ -173,6 +192,36 @@ export default async function LandingPage() {
                 <NoRunsYet className="max-w-2xl" />
               </>
             )}
+          </section>
+
+          <section id="actions" data-chapter="Actions" className="scroll-mt-16 border-t px-5 py-20 md:px-10 md:py-28">
+            <h2 className="max-w-[20ch] text-3xl font-semibold leading-tight tracking-tight md:text-5xl">Radar measures it. Actions improves it.</h2>
+            <p className="mt-5 max-w-[60ch] text-lg text-muted-foreground">
+              AI answers repeat what the web says. Three free tools find what to fix on the web, and draft the work for a person to approve. Nothing is sent or posted
+              automatically.
+            </p>
+            <dl className="mt-12 grid gap-x-6 gap-y-10 border-y py-10 md:grid-cols-3">
+              {actionFigures.map((f) => (
+                <div key={f.href}>
+                  <dt className="sr-only">{f.tool}</dt>
+                  <dd className="num text-5xl font-medium tracking-tight md:text-6xl">{f.value}</dd>
+                  <dd className="mt-3 max-w-[28ch] text-sm text-muted-foreground">{f.label}</dd>
+                  <dd className="mt-2 text-sm">
+                    <Link href={f.href} className="underline underline-offset-2 hover:no-underline">
+                      {f.tool}
+                    </Link>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="h-11 px-5">
+                <Link href="/actions">Open Radar actions</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="h-11 px-5">
+                <Link href="/actions/growth-plan">Read the growth plan</Link>
+              </Button>
+            </div>
           </section>
 
           <section data-chapter="Report" className="border-t px-5 py-20 md:px-10 md:py-32">
