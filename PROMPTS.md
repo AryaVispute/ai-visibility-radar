@@ -1275,3 +1275,9 @@ The reason is stored in `vendor_reason`. Independent sites now rank first, and t
 > npm run actions:mention-gaps -- --upload
 
 The upload stored run 79a28cfa again in Supabase: 100 pages and 100 contact records, now with vendor tags and the new order (independent sites first). The upload's table check passed, so migration 0008 is in place. The live site now shows 11 independent pages and 51 vendor blogs among the 62 pages missing AeroLeads; the top independent pages are max-productive.ai, foundonai.com and siteprice.org.
+
+## 26
+
+> npm run actions:community -- --redraft
+
+The re-draft ran on 5 replies. #9 was rejected again (the model's reply wasn't valid JSON twice), and #15, #16, #17 and #19 were skipped because today's free model limits are still used up (Groq resets at 00:00 UTC, Gemini at 08:00 UTC). The local files were written, so 15 of 20 replies are still ready. Next: run `--redraft` again after the reset, then `--upload`.
