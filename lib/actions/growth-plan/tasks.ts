@@ -7,7 +7,7 @@
 
 export type TaskStatus = "Do now" | "Later" | "Skip";
 export type TaskPriority = "High" | "Medium" | "Low";
-export type ModuleKey = "index-health" | "mention-gaps" | "community";
+export type ModuleKey = "index-health" | "mention-gaps" | "community" | "content";
 
 export interface TaskGroup {
   id: string;
@@ -240,7 +240,7 @@ export const TRIAGE: TriageRow[] = [
     recommendation: "Pages for Apollo, ZoomInfo and Lusha already exist on aeroleads.com/compare, and several pitch drafts quote them. Add the competitors that come up most in the gap lists and keep prices current.",
     accounts: "Website CMS",
     agentAccess: "Draft access to the CMS",
-    agentPlan: "Monthly: list the competitors named most in Mention Gaps and Community Radar, draft a fair comparison page, a person reviews.",
+    agentPlan: "Monthly: list the competitors named most in Mention Gaps, Community and Content, start from the Content Engine's comparison outline, a person reviews.",
   },
   {
     group: "social",
@@ -254,13 +254,14 @@ export const TRIAGE: TriageRow[] = [
   },
   {
     group: "social",
-    task: "Daily posts on Twitter, Facebook and YouTube",
-    status: "Later",
-    priority: "Low",
-    recommendation: "Post less, but better: one useful how-to a week, reused across channels.",
-    accounts: "Company social accounts, a scheduler",
-    agentAccess: "Draft-only access to the scheduler",
-    agentPlan: "Turn each week's best community answer into a short post; a person approves the schedule.",
+    task: "Daily posts on LinkedIn, YouTube and the blog",
+    status: "Do now",
+    priority: "Medium",
+    recommendation: "Post less, but better: one or two posts a day at most, each answering a question buyers are asking right now, reused across channels.",
+    accounts: "Company LinkedIn and YouTube accounts, the blog CMS",
+    agentAccess: "None: drafts only, a person publishes",
+    agentPlan: "Daily: the Content Engine picks the 5 best topics from Google, YouTube, Reddit and the radar, drafts 4 formats each, a person approves and publishes, and results feed the next run.",
+    built: "content",
   },
 ];
 
@@ -268,4 +269,5 @@ export const MODULES: Record<ModuleKey, { name: string; href: string }> = {
   "index-health": { name: "Index health", href: "/actions/index-health" },
   "mention-gaps": { name: "Mention gaps", href: "/actions/mention-gaps" },
   community: { name: "Community", href: "/actions/community" },
+  content: { name: "Content", href: "/actions/content" },
 };

@@ -75,6 +75,18 @@ export default async function GrowthPlanPage() {
       ),
     },
     {
+      tool: "Content",
+      href: MODULES.content.href,
+      week: "Daily: read today’s 5 ideas, approve and edit 1 or 2 drafts, publish them. Friday: enter views, clicks and signups so the next runs learn.",
+      owner: "Me; the founder approves the voice in week 1",
+      watch: "Clicks and signups per post (UTM), and the learned weights",
+      now: (
+        <>
+          <N>{s.content.topics}</N> topics today, top: {s.content.top[0]?.label ?? "–"}
+        </>
+      ),
+    },
+    {
       tool: "Radar",
       href: "/dashboard",
       week: "Weekly run (automatic), then read what changed and why.",
@@ -98,7 +110,7 @@ export default async function GrowthPlanPage() {
 
   return (
     <div className="space-y-8">
-      <PageHeader demo={false} title="Growth plan" description="The founder’s marketing list, triaged, with the three tools built so far and what to do in the first 30 days." />
+      <PageHeader demo={false} title="Growth plan" description="The founder’s marketing list, triaged, with the four tools built so far and what to do in the first 30 days." />
 
       {/* a. Summary */}
       <section aria-labelledby="summary-h" className="max-w-[72ch] space-y-3">
@@ -108,8 +120,8 @@ export default async function GrowthPlanPage() {
         <p className="text-lg leading-relaxed">
           AeroLeads gets <N>{sov}</N> of the recommendations AI models make when buyers ask for an email or phone finder. The main reasons are on the web, not in the
           models: crawlers can’t read most of AeroLeads’ generated pages (<N>{progShare}</N> got a bot challenge), and <N>{missShare}</N> of the lists that name
-          competitors leave AeroLeads out. The three tools attack those reasons: Index health finds what blocks crawlers, Mention gaps finds the lists to get onto, and
-          Community finds the people asking right now.
+          competitors leave AeroLeads out. The four tools attack those reasons: Index health finds what blocks crawlers, Mention gaps finds the lists to get onto,
+          Community finds the people asking right now, and Content turns what they ask into posts that answer it.
         </p>
       </section>
 
@@ -171,9 +183,9 @@ export default async function GrowthPlanPage() {
         </div>
       </Panel>
 
-      {/* d. The 3 tasks built */}
-      <Panel id="built" title="The three tasks I built, and why" description="Picked because each one attacks a reason AI models skip AeroLeads, runs for $0, and needs no access to AeroLeads’ accounts.">
-        <section aria-label="Live numbers" className="grid gap-4 md:grid-cols-3">
+      {/* d. The tasks built */}
+      <Panel id="built" title="The four tasks I built, and why" description="Picked because each one attacks a reason AI models skip AeroLeads, runs for $0, and needs no access to AeroLeads’ accounts.">
+        <section aria-label="Live numbers" className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <StatCard
             label="Index health"
             value={progShare}
@@ -201,6 +213,15 @@ export default async function GrowthPlanPage() {
               </>
             }
           />
+          <StatCard
+            label="Content"
+            value={s.content.topics}
+            detail={
+              <>
+                topics buyers raise today, from <N>{s.content.signals}</N> signals. <A href={MODULES.content.href}>Open today’s ideas</A>
+              </>
+            }
+          />
         </section>
         <ul className="mt-6 max-w-[75ch] space-y-2 text-sm">
           <li>
@@ -214,6 +235,10 @@ export default async function GrowthPlanPage() {
           <li>
             <span className="font-medium">Community:</span> Reddit and Quora threads are read by buyers today and used by AI models tomorrow. An honest, disclosed answer
             helps both.
+          </li>
+          <li>
+            <span className="font-medium">Content:</span> AI models learn from what gets published and linked. Posts that answer the questions buyers ask today (from
+            Google, YouTube, Reddit and the radar’s own gaps) put AeroLeads into those answers, and results decide what gets written next.
           </li>
         </ul>
       </Panel>
@@ -320,6 +345,7 @@ export default async function GrowthPlanPage() {
         </div>
         <p className="mt-4 text-xs text-muted-foreground">
           Numbers from the latest runs: audit {formatDate(s.audit.date)}, mention gaps {formatDate(s.gaps.date)}, community {formatDate(s.community.date)}
+          {s.content.date ? `, content ${formatDate(s.content.date)}` : ""}
           {share?.runLabel ? `, radar run “${share.runLabel}”` : ""}.
         </p>
       </Panel>

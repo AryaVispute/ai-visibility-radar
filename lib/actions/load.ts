@@ -2,20 +2,21 @@
 import "server-only";
 import { getDashboardStats } from "../data";
 import { getCommunity } from "./community/read";
+import { getContent } from "./content/read";
 import { getIndexAudit } from "./index-audit/read";
 import { getMentionGaps } from "./mention-gaps/read";
 import { summarizeActions } from "./summary";
 
 /** The three modules' headline numbers only (no radar data): for the landing page, which loads radar stats itself. */
 export async function getActionsSummary() {
-  const [audit, gaps, community] = await Promise.all([getIndexAudit(), getMentionGaps(), getCommunity()]);
-  return summarizeActions(audit.result, gaps.result, community.result);
+  const [audit, gaps, community, content] = await Promise.all([getIndexAudit(), getMentionGaps(), getCommunity(), getContent()]);
+  return summarizeActions(audit.result, gaps.result, community.result, content.result);
 }
 
 export async function getActionsOverview() {
-  const [audit, gaps, community, stats] = await Promise.all([getIndexAudit(), getMentionGaps(), getCommunity(), getDashboardStats()]);
+  const [audit, gaps, community, content, stats] = await Promise.all([getIndexAudit(), getMentionGaps(), getCommunity(), getContent(), getDashboardStats()]);
   return {
-    summary: summarizeActions(audit.result, gaps.result, community.result),
+    summary: summarizeActions(audit.result, gaps.result, community.result, content.result),
     /** AeroLeads' share of AI recommendations in the latest official run (null before any run). */
     share: stats ? { value: stats.ownShare.value, n: stats.ownShare.n, runLabel: stats.run.label } : null,
   };

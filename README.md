@@ -124,7 +124,7 @@ I decided this project would never pay for an AI model, so it can run every week
    - OpenRouter: create a key at openrouter.ai. No credits needed for free models.
    - Gemini: create a key in Google AI Studio and leave billing **off**.
    - Groq: create a key at console.groq.com on the free plan, with no payment method.
-4. **Add your settings:** `cp .env.example .env.local`, then fill in these variables: `DATA_SOURCE` (set it to `supabase`), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_SECRET`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `SERPER_API_KEY` (Radar Actions searches; free signup credits at serper.dev, no card), and optionally `APP_URL`.
+4. **Add your settings:** `cp .env.example .env.local`, then fill in these variables: `DATA_SOURCE` (set it to `supabase`), `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_SECRET`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `SERPER_API_KEY` (Radar Actions searches; free signup credits at serper.dev, no card), `YOUTUBE_API_KEY` (Content Engine; free YouTube Data API v3 key from Google Cloud, no billing), and optionally `APP_URL`.
 5. **Set up the database:** in the Supabase SQL Editor, run the files in `supabase/migrations/` in order, `0001_init.sql` through `0008_community_radar.sql`.
 6. **Add the questions, models and brands:** `npm run db:seed`
 7. **Start the site:** `npm run dev`, then open http://localhost:3000. Without `DATA_SOURCE=supabase` it shows demo data.
@@ -141,9 +141,10 @@ Radar measures AeroLeads' AI visibility. Actions improves it. AI answers repeat 
 | **Index health** | Reads aeroleads.com the way a crawler does: robots.txt, sitemaps and a sample of up to 300 pages. Shows which pages crawlers can't read and why (for example a Cloudflare bot challenge), and what robots.txt tells each AI crawler. | [/actions/index-health](https://radar.aryaaa.in/actions/index-health) |
 | **Mention gaps** | Searches Google (US) for buyer questions, reads the pages that list Apollo, Lusha, ZoomInfo and others, and finds the ones that leave out AeroLeads. Independent sites come first, then other tool companies' blogs. Drafts a short pitch for each top page from facts on aeroleads.com. | [/actions/mention-gaps](https://radar.aryaaa.in/actions/mention-gaps) |
 | **Community** | Finds recent Reddit and Quora threads where people ask which email finder to use, from Google's results only (it never opens Reddit or Quora). Drafts a helpful reply for each, always ending with "Disclosure: I work at AeroLeads." | [/actions/community](https://radar.aryaaa.in/actions/community) |
-| **Growth plan** | The founder's marketing list in 7 groups, triaged (do now, later, skip) in his sheet's columns, with the live numbers from the three tools and a 30-day plan. | [/actions/growth-plan](https://radar.aryaaa.in/actions/growth-plan) |
+| **Content** | Every day, reads what US buyers ask and watch: Google's "People also ask" and related searches, recent YouTube videos (official YouTube Data API), the Community threads and the radar's gap questions. Groups them into topics, scores each one (how many sources, how often, how recent, competitors named, AeroLeads missing), and drafts a LinkedIn post, a YouTube short, a blog outline and a Reddit answer for the 5 best. Admins approve, edit, schedule and publish them by hand, then enter views, clicks and signups; topic kinds and formats that do better get a higher weight in the next run. | [/actions/content](https://radar.aryaaa.in/actions/content) |
+| **Growth plan** | The founder's marketing list in 7 groups, triaged (do now, later, skip) in his sheet's columns, with the live numbers from the four tools and a 30-day plan. | [/actions/growth-plan](https://radar.aryaaa.in/actions/growth-plan) |
 
-Start at [/actions](https://radar.aryaaa.in/actions) for the headline number of each tool. Visitors see results and counts. Authors, contact links, reply drafts and run logs are shown only to admins.
+Start at [/actions](https://radar.aryaaa.in/actions) for the headline number of each tool and today's 5 best content ideas. Visitors see results, topics and scores. Authors, contact links, drafts, the content calendar, post results and run logs are shown only to admins.
 
 | | |
 |---|---|
@@ -153,15 +154,16 @@ Start at [/actions](https://radar.aryaaa.in/actions) for the headline number of 
 
 ## Radar Actions: how to run it
 
-Three tools under `/actions` turn the radar's findings into work a person can review. Each one runs from the command line or from a **Run** button that only admins see (sign in at `/admin`). Nothing is posted or sent: the tools make lists and drafts.
+Four tools under `/actions` turn the radar's findings into work a person can review. Each one runs from the command line or from a **Run** button that only admins see (sign in at `/admin`). Nothing is posted or sent: the tools make lists and drafts.
 
 | Tool | Page | Command | What it uses | Free limits per run |
 |---|---|---|---|---|
 | Index health | `/actions/index-health` | `npm run actions:index-audit` (`-- --sample 50`, `-- --no-db`) | aeroleads.com robots.txt, sitemaps, up to 300 pages | 1 request per second |
 | Mention gaps | `/actions/mention-gaps` | `npm run actions:mention-gaps` (`-- --rerank`, `-- --upload`) | Serper (Google, US), up to 100 result pages, free models | 20 searches, about 20 model calls |
-| Community | `/actions/community` | `npm run actions:community` (`-- --upload`) | Serper results for reddit.com and quora.com (pages never fetched), free models | 15 searches, about 20 model calls |
+| Community | `/actions/community` | `npm run actions:community` (`-- --upload`, `-- --redraft`, `-- --resolve-links`) | Serper results for reddit.com and quora.com (pages never fetched), free models | 15 searches, about 20 model calls |
+| Content | `/actions/content` | `npm run actions:content` (`-- --upload`, `-- --redraft`, `-- --regroup`) | Serper (Google, US: People also ask + related searches), YouTube Data API, Community threads, radar gap questions, free models | 12 Google searches, 6 YouTube searches (about 610 of 10,000 free daily units), 20 to 40 model calls |
 
-1. Run the migrations up to `0008_community_radar.sql` and set `SERPER_API_KEY`.
+1. Run the migrations up to `0009_content_engine.sql` and set `SERPER_API_KEY` (and `YOUTUBE_API_KEY` for Content).
 2. Run a command above. Each one prints a step-by-step log, saves it with the run, and writes a public snapshot to `content/<tool>/latest.json`. Admin-only data (authors, contact links, drafts) goes to the git-ignored `.private/` folder, and to Supabase tables that visitors can't read.
 3. If Supabase wasn't ready, store the last local run later with `-- --upload` (no new searches or model calls).
 4. Open the page. Visitors see results and counts; admins also see drafts, contacts, the run log and the Run button.
@@ -172,6 +174,9 @@ When something goes wrong, the tools stop with a plain message instead of workin
 - **Out of Serper credits or rate limited:** the run stops and says so. There is no paid fallback.
 - **The free models' daily limits are used up:** the remaining drafts are marked "skipped". The Run button resumes an unfinished run where it stopped.
 - **A migration is missing:** the page shows the committed snapshot, and the command says which migration to run.
+- **YouTube's free daily quota is used up:** the Content run continues with the videos it already has and says so in the log.
+
+**Daily content ideas (optional).** `.github/workflows/content-daily.yml` runs the Content Engine every day at 11:00 UTC (6 am US Eastern) and saves to Supabase for review. It's off until you set the repository variable `CONTENT_DAILY` to `true`, and needs the secrets `SERPER_API_KEY` and `YOUTUBE_API_KEY` next to the radar's. Serper's free credits are a one-time 2,500 searches, so a daily run (12 searches) lasts about 6 months; weekly is the cheaper choice. You can also start it by hand from the Actions tab.
 
 ## Limitations and what I'd do next
 

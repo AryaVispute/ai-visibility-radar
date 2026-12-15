@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { IdeaList } from "@/components/actions/content/idea-list";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { getActionsOverview } from "@/lib/actions/load";
 import { TRIAGE } from "@/lib/actions/growth-plan/tasks";
@@ -57,6 +58,18 @@ export default async function ActionsHome() {
       date: s.community.date,
     },
     {
+      href: "/actions/content",
+      name: "Content",
+      value: String(s.content.topics),
+      label: (
+        <>
+          topics buyers raise today, from <span className="num">{s.content.signals}</span> real questions, searches, videos and threads
+        </>
+      ),
+      body: "Daily trend signals from Google, YouTube, Reddit and Quora, grouped into topics, with drafts for the five best ideas and a learning loop from results.",
+      date: s.content.date,
+    },
+    {
       href: "/actions/growth-plan",
       name: "Growth plan",
       value: String(doNow),
@@ -81,6 +94,23 @@ export default async function ActionsHome() {
         </p>
         <p className="text-sm text-muted-foreground">Every number below is from the latest real run of each tool. Nothing is sent or posted automatically.</p>
       </section>
+
+      {s.content.top.length ? (
+        <section aria-labelledby="ideas-title" className="rounded-lg border p-5 md:p-6">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="ideas-title" className="text-lg font-semibold tracking-tight">
+              Today’s 5 best content ideas
+            </h2>
+            <p className="text-xs text-muted-foreground">
+              From the Content run of {formatDate(s.content.date)}.{" "}
+              <Link href="/actions/content#ideas" className="underline underline-offset-2 hover:no-underline">
+                See scores and sources
+              </Link>
+            </p>
+          </div>
+          <IdeaList topics={s.content.top} compact />
+        </section>
+      ) : null}
 
       <ul className="grid gap-4 md:grid-cols-2">
         {cards.map((c) => (

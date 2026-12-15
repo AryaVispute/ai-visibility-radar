@@ -1335,3 +1335,27 @@ The upload stored Community run 20fe82fd in Supabase: 82 threads and 82 draft re
 **4. "Loading radar actions":** it is screen-reader-only text (`sr-only`) in the loading state. A browser check shows it is never visible, and after load it's gone from the page, so it stays for accessibility.
 
 **Checks:** lint, 77 tests, findings:check and the production build pass. The browser check (desktop + mobile, visitor) passes: no example.com, no visible goto links, no draft text for visitors.
+
+## 30
+
+> Prompt 5 — Build module 4: Content Engine at /actions/content. Same rules: real data only, free-only, nothing posted automatically, production ready (error handling, tests, run logs, admin-protected actions), same design.
+> 1. Daily trend signals (US): Google "People also ask" and related searches from SERPER_API_KEY for our buyer keywords; latest Community Radar threads; Radar's gap questions; and top recent YouTube videos for those keywords via the official YouTube Data API (YOUTUBE_API_KEY; if missing, STOP and tell me how to get it). Cap searches per run.
+> 2. Group signals into topics. Score each: frequency across sources, recency, competitors present, AeroLeads missing, plus a learned weight from past performance (step 5).
+> 3. For the top 5 topics, draft: a LinkedIn post, a YouTube title + thumbnail text + 60-second script, a blog/comparison outline, and a Reddit answer with disclosure. Use only facts from aeroleads.com pages already fetched. Give each draft a quality score (hook, specificity, verified facts, clear CTA with UTM link) and reject unsupported claims.
+> 4. Admin: approve / edit / reject drafts, a simple content calendar, mark as published, and enter results (views, clicks, signups).
+> 5. Learning loop: topics and formats with better results get higher weights in the next run. Show the weights so it's explainable.
+> 6. Visitors see trends, topics and scores; drafts and results are admin-only. Add "npm run actions:content", an admin "Run" button, a daily schedule option, and a "Today's 5 best content ideas" card on /actions. Update the Growth Plan and README. Plan first. Then build, run for real, give me a short simple-English summary, run all checks, commit and push.
+>
+> (Follow-up) YOUTUBE_API_KEY is now in .env.local (and Vercel). Plan approved — go ahead: build, run it for real, check everything, then commit and push. Tell me when migration 0009 is ready to run.
+
+**Built:** `lib/actions/content/` covers signals, topics (rules + score), weights (learning loop), drafts (prompt, checks, quality score), youtube, run, store, read, report and validation. Also built: `/actions/content` (page, CSV export, admin server actions), `POST /api/actions/content` (admin Run button, resumable), `npm run actions:content` (`--upload`, `--redraft`, `--regroup`, `--schedule`), migration `0009_content_engine.sql` (drafts table admin-only), and `.github/workflows/content-daily.yml` (daily, off until `CONTENT_DAILY=true`). Serper gained `searchUsWithBoxes` ("People also ask" + related searches in the same call).
+
+**Scoring:** sources ≤30 + volume ≤20 + recency ≤20 + competitors ≤15 + AeroLeads missing 15, × the learned kind weight. The weight is (clicks + 5 × signups) / views against the overall rate, shrunk toward 1 until there are results (n/(n+3)), and clamped to 0.5–2. Kind and format weights are shown with their reasons.
+
+**Draft checks:** facts must come from the Mention Gap fact list, with exactly one UTM link. No other links or emails. No unsupported "best/#1"-type claims about AeroLeads, no stray numbers or prices. Reddit answers get the disclosure added by code. The quality score (hook, specificity, facts, CTA, 25 each) is stricter after a first pass gave 95–100 to everything.
+
+**Real run (2026-12-15):** 12 Google searches and 6 YouTube searches (about 610 quota units) gave 194 signals. 147 were on-topic, forming 28 topics. Top 5: Apollo vs ZoomInfo 84, Apollo alternatives 83, Apollo vs Lusha 80, Hunter alternatives 67, Free email finders 66. 11 of 20 drafts passed. 3 were rejected by the checks (a stray number, a bad reply shape, fact ids over the old cap). 6 were skipped because the free model limits ran out. `--redraft` finishes them tomorrow. Migration 0009 has not been run yet, so the page shows the committed snapshot and the drafts wait in `.private/`.
+
+**Also:** a "Today's 5 best content ideas" card and a Content card on `/actions`, a Content figure on the landing page, and a sidebar link. Growth Plan: the four tools built, the daily-posts row is now "Do now / Built: Content", and Content was added to the weekly routine. README, CLAUDE.md and `.env.example` (YOUTUBE_API_KEY) are updated. Signals list shows 25, the rest behind "Show all". Long tracking links in drafts wrap on mobile.
+
+**Checks:** lint, 94 tests (17 new), findings:check and the build pass. The browser check covered visitor and admin on desktop and mobile. Visitors see no drafts, calendar, results or run log, the API returns 403, the CSV has no draft columns, and nothing scrolls sideways.

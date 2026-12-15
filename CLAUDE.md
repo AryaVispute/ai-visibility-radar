@@ -21,7 +21,8 @@ rule, classifies them with a free model and verifies the result; insights
 - The runner refuses any model with `is_free = false`, and stops a run with
   "Paid usage detected" if an OpenRouter response reports a cost above zero.
 - No paid web search, no paid fallbacks, no "just this once". The only search API is
-  Serper's free signup credits (Radar Actions), capped at 20 searches per run (15 for Community Radar).
+  Serper's free signup credits (Radar Actions), capped at 20 searches per run (15 for Community Radar, 12 for
+  the Content Engine). YouTube Data API v3 (free quota, no billing) is used only by the Content Engine, ≤6 searches per run.
 - Before adding a model, confirm it is free and set `daily_limit` under the
   provider's free limit with a safety margin.
 
@@ -44,7 +45,7 @@ app/                     routes only; thin pages that call lib/data.ts
   page.tsx               landing (ChapterRail, FitTitle, PinnedSteps)
   report/                public read-only report (ChapterRail, RunningHead <1024px)
   dashboard/             sidebar layout: overview, prompts, runs, runs/[id], insights
-  actions/               Radar Actions (same sidebar): index-health, mention-gaps, community (each + export CSV route)
+  actions/               Radar Actions (same sidebar): index-health, mention-gaps, community, content (each + export CSV route)
 components/
   ui/                    shadcn primitives (generated; edit sparingly)
   *.tsx (root)           Aceternal components (notification-stack patched to monochrome)
@@ -86,6 +87,10 @@ scripts/mention-gaps.ts  npm run actions:mention-gaps
 lib/actions/community/   module 3: threads (queries, parsing, intent, score), reply, run, store, read, report
 content/community/       latest.json: public snapshot (no drafts)
 scripts/community.ts     npm run actions:community
+lib/actions/content/     module 4: signals, topics (rules + score), weights (learning loop), drafts (prompts, checks,
+                         quality), youtube, run, store, read, report, validation
+content/content-engine/  latest.json: public snapshot (signals, topics, scores, weights; no drafts)
+scripts/content.ts       npm run actions:content
 lib/actions/vendors.ts   vendor-domain tagging; lib/actions/run-log.ts run logs
 lib/actions/summary.ts   headline numbers of all modules (pure); load.ts loads them (+ radar share)
 lib/actions/growth-plan/ tasks.ts: the founder's list in 7 groups + triage rows (words only)
@@ -233,10 +238,29 @@ Modules:
    `utm_source=reddit|quora&utm_content=<community>`. Migration 0008: `community_runs`, `community_threads`
    (public read), `community_drafts` (admin only). Snapshot `content/community/latest.json`; drafts in
    `.private/community-latest.json` until `npm run actions:community -- --upload`.
-4. **Growth Plan** `/actions/growth-plan` (built): the report for the founder. His sheet summarized in 7
+4. **Content Engine** `/actions/content` (built). Signals (US): ≤12 Serper searches (the Mention Gap buyer keywords;
+   "People also ask" + related searches come in the same response), ≤6 YouTube Data API searches (last 180 days) + 1
+   videos.list call for views (~610 of 10,000 free units), the latest Community threads (intent ≠ other) and the radar's
+   gap questions. Topics by rules (`topics.ts`): kind (alternative / comparison / best / free / pricing / accuracy /
+   how_to / general) + subject (tool(s) or need); "Apollo"/"Hunter" need exact casing unless the search named them; a
+   topic needs 2+ signals; "general" topics are shown, never drafted. Score (0–100) = sources ≤30 + volume ≤20 + recency
+   ≤20 + competitors ≤15 + AeroLeads missing 15, × the learned kind weight. Top 5 get 4 drafts each (LinkedIn post,
+   YouTube title + thumbnail + 60 s script + description, blog/comparison outline, Reddit answer with the disclosure
+   added by code) from free models (Gemini first, Groq fallback) using only Mention Gap facts; `verifyDraft` rejects
+   unknown facts, missing/duplicate/extra links, emails, unsupported superlatives about AeroLeads, stray numbers and
+   prices; `qualityScore` = hook + specificity + facts + CTA (25 each). UTM `utm_source=<format>&utm_medium=content&
+   utm_campaign=content-engine&utm_content=<topic>`. Admin server actions (Zod, `isAdmin`): approve / edit (re-checked) /
+   reject, schedule, mark published, results (views, clicks, signups). Learning loop (`weights.ts`): rate = (clicks +
+   5 × signups) / views per topic kind and format, weight = 1 + n/(n+3) × (rate/overall − 1) clamped 0.5–2, stored with
+   each run and shown with its reason. Migration 0009: `content_runs`, `content_signals`, `content_topics` (public
+   read), `content_drafts` (admin only: drafts, review, calendar, results). Snapshot `content/content-engine/latest.json`;
+   drafts in `.private/content-latest.json` until `--upload` (refused if the stored run already has reviews). Daily
+   schedule: `.github/workflows/content-daily.yml`, off until the repo variable `CONTENT_DAILY=true`. `/actions` shows
+   "Today's 5 best content ideas".
+5. **Growth Plan** `/actions/growth-plan` (built): the report for the founder. His sheet summarized in 7
    groups, a triage table in his column format (task, status Do now / Later / Skip, priority, next action,
    accounts, agent access, agent plan) in `lib/actions/growth-plan/tasks.ts` (words only, no staff names or
-   personal accounts), the 3 built tools with live numbers, key findings, quick wins, polite skips, first 30 days.
+   personal accounts), the 4 built tools with live numbers, key findings, quick wins, polite skips, first 30 days.
    Every number comes from `lib/actions/summary.ts` (`summarizeActions`, pure) via `lib/actions/load.ts`.
    `/actions` is the Actions home (one card per module); the landing page has an "Actions" section and the
    top menu an "Actions" link.
@@ -283,6 +307,8 @@ Modules:
   `-- --upload` stores the last local run in Supabase; `-- --rerank` re-tags vendors and re-ranks it
 - `npm run actions:community` — Community Radar (≤15 Serper searches, 20 reply drafts); `-- --upload`,
   `-- --redraft`, `-- --resolve-links`
+- `npm run actions:content` — Content Engine (≤12 Serper + ≤6 YouTube searches, 20 drafts); `-- --upload`,
+  `-- --redraft`, `-- --regroup` (re-apply topic rules, no searches), `-- --schedule` (must save to Supabase)
 - `/admin` — sign in with ADMIN_SECRET to edit prompts
 
 Never print values from `.env.local`; refer to variables by name only.

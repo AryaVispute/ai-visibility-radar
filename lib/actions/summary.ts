@@ -5,6 +5,8 @@
 import { OWN_BRAND } from "../types";
 import type { CommunityResult, Thread } from "./community/types";
 import { buildCommunityReport } from "./community/report";
+import { buildContentReport } from "./content/report";
+import type { ContentResult, Topic } from "./content/types";
 import { aiCrawlerAccess } from "./index-audit/ai-crawlers";
 import { buildReport } from "./index-audit/issues";
 import { isAllowed, parseRobots } from "./index-audit/robots";
@@ -51,9 +53,19 @@ export interface ActionsSummary {
     topCompetitor: { brand: string; threads: number } | null;
     top: Thread[];
   };
+  content: {
+    date: string;
+    googleSearches: number;
+    youtubeSearches: number;
+    signals: number;
+    topics: number;
+    aeroleadsNamed: number;
+    /** Today's 5 best content ideas. */
+    top: Topic[];
+  };
 }
 
-export function summarizeActions(audit: AuditResult, gaps: GapResult, community: CommunityResult): ActionsSummary {
+export function summarizeActions(audit: AuditResult, gaps: GapResult, community: CommunityResult, content: ContentResult): ActionsSummary {
   const ar = buildReport(audit.pages);
   const prog = audit.pages.filter((p) => isProgrammaticSection(p.section));
   const robotsText = audit.meta.robots.text ?? null;
@@ -61,6 +73,7 @@ export function summarizeActions(audit: AuditResult, gaps: GapResult, community:
   const ai = robots ? aiCrawlerAccess(robots, audit.meta.site) : [];
   const gr = buildGapReport(gaps.pages);
   const cr = buildCommunityReport(community.threads);
+  const ct = buildContentReport(content);
   const topGap = gr.brandCounts.find((b) => b.brand !== OWN_BRAND && b.pages > 0) ?? null;
   return {
     audit: {
@@ -94,6 +107,15 @@ export function summarizeActions(audit: AuditResult, gaps: GapResult, community:
       aeroleadsNamed: cr.aeroleadsNamed,
       topCompetitor: cr.competitorCounts.find((c) => c.threads > 0) ?? null,
       top: cr.top.slice(0, 3),
+    },
+    content: {
+      date: content.meta.finishedAt ?? content.meta.startedAt,
+      googleSearches: content.meta.googleSearches,
+      youtubeSearches: content.meta.youtubeSearches,
+      signals: ct.signals,
+      topics: ct.topics,
+      aeroleadsNamed: ct.aeroleadsNamed,
+      top: ct.top,
     },
   };
 }

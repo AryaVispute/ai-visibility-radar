@@ -30,7 +30,35 @@ export interface SearchOptions {
 
 const TIMEOUT_MS = 20_000;
 
+export interface SearchBoxes {
+  hits: SearchHit[];
+  /** Google's "People also ask" questions, as returned. */
+  peopleAlsoAsk: { question: string; link: string | null }[];
+  /** Google's related searches, as returned. */
+  relatedSearches: string[];
+}
+
+/** One search: organic results plus the "People also ask" and related-searches boxes (same single request). */
+export async function searchUsWithBoxes(keyword: string, opts: SearchOptions = {}): Promise<SearchBoxes> {
+  const data = await serperRequest(keyword, opts);
+  return {
+    hits: organicHits(keyword, data.organic),
+    peopleAlsoAsk: (data.peopleAlsoAsk ?? []).filter((p) => typeof p.question === "string").map((p) => ({ question: p.question!, link: p.link ?? null })),
+    relatedSearches: (data.relatedSearches ?? []).map((r) => r.query).filter((q): q is string => typeof q === "string"),
+  };
+}
+
 export async function searchUs(keyword: string, opts: SearchOptions = {}): Promise<SearchHit[]> {
+  return organicHits(keyword, (await serperRequest(keyword, opts)).organic);
+}
+
+interface SerperResponse {
+  organic?: SerperOrganic[];
+  peopleAlsoAsk?: { question?: string; link?: string }[];
+  relatedSearches?: { query?: string }[];
+}
+
+async function serperRequest(keyword: string, opts: SearchOptions): Promise<SerperResponse> {
   const key = process.env.SERPER_API_KEY;
   if (!key) throw new SearchKeyMissingError();
   let res: Response;
@@ -52,8 +80,11 @@ export async function searchUs(keyword: string, opts: SearchOptions = {}): Promi
     if (res.status === 402 || /credit|quota/i.test(text)) throw new SearchLimitError("Serper's free credits are used up. The tool won't switch to a paid search.");
     throw new Error(`Serper search failed (HTTP ${res.status}): ${text}`);
   }
-  const data = (await res.json()) as { organic?: SerperOrganic[] };
-  return (data.organic ?? [])
+  return (await res.json()) as SerperResponse;
+}
+
+function organicHits(keyword: string, organic: SerperOrganic[] | undefined): SearchHit[] {
+  return (organic ?? [])
     .filter((o): o is Required<Pick<SerperOrganic, "link" | "position">> & SerperOrganic => typeof o.link === "string" && typeof o.position === "number")
     .map((o) => ({ keyword, position: o.position, url: o.link, title: o.title ?? "", snippet: o.snippet ?? "", date: o.date ?? null, displayedLink: o.displayedLink ?? null }));
 }

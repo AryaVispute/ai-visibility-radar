@@ -55,6 +55,7 @@ export default async function LandingPage() {
       tool: "Mention gaps",
     },
     { label: "recent Reddit and Quora threads ask which tool to use", value: String(a.community.buying), href: "/actions/community", tool: "Community" },
+    { label: "topics buyers raise today, with drafts for the best 5", value: String(a.content.topics), href: "/actions/content", tool: "Content" },
   ];
   const run = stats ? await getRunDetail(stats.run.id) : null;
   const activePrompts = prompts.filter((p) => p.active);
@@ -200,7 +201,7 @@ export default async function LandingPage() {
               AI answers repeat what the web says. Three free tools find what to fix on the web, and draft the work for a person to approve. Nothing is sent or posted
               automatically.
             </p>
-            <dl className="mt-12 grid gap-x-6 gap-y-10 border-y py-10 md:grid-cols-3">
+            <dl className="mt-12 grid gap-x-6 gap-y-10 border-y py-10 sm:grid-cols-2 lg:grid-cols-4">
               {actionFigures.map((f) => (
                 <div key={f.href}>
                   <dt className="sr-only">{f.tool}</dt>

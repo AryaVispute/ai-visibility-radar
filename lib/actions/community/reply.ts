@@ -55,9 +55,9 @@ export const replySchema = z.object({
 });
 export type Reply = z.infer<typeof replySchema>;
 
-const numbers = (s: string) => (s.match(/\d[\d,.]*/g) ?? []).map((n) => n.replace(/[,.]+$/, "").replace(/,/g, ""));
+export const numbers = (s: string) => (s.match(/\d[\d,.]*/g) ?? []).map((n) => n.replace(/[,.]+$/, "").replace(/,/g, ""));
 /** Numbers that are claims: everything except a bare small count ("2 options", "step 3"). */
-const claimNumbers = (s: string) =>
+export const claimNumbers = (s: string) =>
   [...s.matchAll(/\d[\d,.]*(\s*(%|x\b|k\b|m\b|\+|percent|million|billion))?/gi)]
     .filter((m) => !(/^[1-5]$/.test(m[0]) && !m[1]))
     .map((m) => m[0].replace(/\s*(%|x|k|m|\+|percent|million|billion)$/i, "").replace(/[,.]+$/, "").replace(/,/g, ""));
