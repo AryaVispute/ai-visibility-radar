@@ -1432,3 +1432,29 @@ The data part streams behind Suspense, so the page is prerendered.
 **Accessibility:** skip link and keyboard tabs. Reduced motion shows the end state, with no drift and no auto-advance.
 
 **Checks:** lint, 97 tests, findings:check and the build pass. Browser checks covered desktop and mobile, light and dark: no sideways scroll, no console errors, steps advance and stop on pick, the scroll link works, the bento links open their pages, pause works, the mobile menu works, and the module pages keep their sidebar.
+
+## 33
+
+> Two fixes on /actions, "What AI says today":
+> 1. One quote starts "f you want to find…" — the first letter is cut off.
+>    Fix the excerpt logic so quotes always start at a word boundary
+>    (and end cleanly).
+> 2. Remove "RocketReach vs Lusha vs AeroLeads: Data accuracy andpricing":
+>    it's a heading, not a recommendation, and it names AeroLeads. Only use
+>    lines that recommend a competitor and don't mention AeroLeads; skip
+>    headings and lines from prompts that name AeroLeads in the question.
+>    Fix missing spaces from markdown stripping (e.g. "andpricing").
+> Run checks, commit and push. Reply in short simple English.
+
+**Cause:** both lines come from a pasted manual answer whose stored text itself starts with "f you want" and contains "andpricing" (lost in copy-paste). So the picker in `lib/actions/excerpts.ts` no longer trusts the stored text:
+- **Start and end:** a line must start with a capital, a digit or an opening quote (`startsCleanly`). Trailing separators are trimmed, and a line ending on a dangling word ("and", "vs") or "…" is dropped (`endCleanly`).
+- **What's skipped:**
+  - any line that names AeroLeads;
+  - every answer to a prompt that names AeroLeads;
+  - headings (`isHeading`): markdown headings, all-bold lines, and bare titles without a sentence end such as "X vs Y: …";
+  - downsides that only compare ("Downside: … as robust as ZoomInfo's"), via `aboutBrand`: the line must lead with the brand or end on it.
+- **Spaces:** markdown markers or `<br>` between two letters now become a space ("and**pricing**" → "and pricing").
+
+With the live data, all 10 lines are clean competitor recommendations from 6 models.
+
+**Checks:** lint, 101 tests (4 new), findings:check and the build pass.
