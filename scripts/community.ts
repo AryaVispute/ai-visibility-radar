@@ -5,6 +5,8 @@
  *   npm run actions:community -- --upload store the last local run in Supabase (no new searches or model calls)
  *   npm run actions:community -- --redraft re-apply the current rules to the last local run (no searches), then draft
  *                                          replies only where a top thread has no passing draft
+ *   npm run actions:community -- --resolve-links  replace Google redirect links in the last local run with direct
+ *                                          reddit.com / quora.com URLs (≤15 exact-title searches); drop the rest
  * Uses only Google's title, snippet, URL and date: Reddit and Quora pages are never fetched.
  * Writes content/community/latest.json (public: threads and counts) and
  * .private/community-latest.json (git-ignored: reply drafts). Nothing is posted. Never prints keys.
@@ -12,15 +14,15 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { PRIVATE_FILE } from "../lib/actions/community/read";
-import { draftReply, emptyDraft, runInMemory } from "../lib/actions/community/run";
-import { isOnTopic, rankThreads, reassess } from "../lib/actions/community/threads";
+import { draftReply, emptyDraft, resolveRedirects, runInMemory } from "../lib/actions/community/run";
+import { MAX_SEARCHES, isOnTopic, rankThreads, reassess } from "../lib/actions/community/threads";
 import { loadPitchModels } from "../lib/actions/mention-gaps/run";
 import { logLine } from "../lib/actions/run-log";
 import { CommunityTablesMissingError, assertTables, deleteRun, saveRun } from "../lib/actions/community/store";
 import type { CommunityResult, ThreadDraft } from "../lib/actions/community/types";
 
 const SNAPSHOT = path.join(process.cwd(), "content/community/latest.json");
-const FLAGS = ["--upload", "--redraft"];
+const FLAGS = ["--upload", "--redraft", "--resolve-links"];
 
 async function readLocal() {
   const result = JSON.parse(await readFile(SNAPSHOT, "utf8")) as CommunityResult;
@@ -58,6 +60,33 @@ async function redraft() {
   console.log("Wrote the local files. Store them with --upload.");
 }
 
+async function resolveLinks() {
+  const { result, drafts } = await readLocal();
+  const lines: string[] = [];
+  const log = (m: string) => {
+    console.log(m);
+    lines.push(logLine(m));
+  };
+  const r = await resolveRedirects(result.threads, MAX_SEARCHES, new Date(result.meta.startedAt), log);
+  const urls = new Set(r.threads.map((t) => t.url));
+  const byUrl = new Map<string, ThreadDraft>();
+  for (const d of drafts) {
+    const url = r.resolved.get(d.url) ?? d.url;
+    if (!urls.has(url)) continue;
+    const prev = byUrl.get(url);
+    if (!prev || (prev.status !== "ok" && d.status === "ok")) byUrl.set(url, { ...d, url });
+  }
+  for (const t of r.threads) if (!byUrl.has(t.url)) byUrl.set(t.url, emptyDraft(t.url));
+  result.threads = r.threads;
+  result.meta.excluded = [...result.meta.excluded, ...r.dropped];
+  // queriesUsed stays the run's own searches (≤15); the lookups are a separate step, counted in the log.
+  result.meta.log = [...result.meta.log, ...lines];
+  await writeFile(SNAPSHOT, `${JSON.stringify(result, null, 1)}\n`);
+  await writeFile(PRIVATE_FILE, `${JSON.stringify({ runId: result.meta.id, drafts: [...byUrl.values()] }, null, 1)}\n`);
+  const top = r.threads.filter((t) => t.rank !== null);
+  console.log(`${r.threads.length} threads kept, ${top.length} ranked, ${top.filter((t) => byUrl.get(t.url)?.status !== "ok").length} need a draft (run --redraft), then --upload.`);
+}
+
 async function tablesReady(): Promise<boolean> {
   try {
     await assertTables();
@@ -70,8 +99,9 @@ async function tablesReady(): Promise<boolean> {
 
 async function main() {
   const unknown = process.argv.slice(2).filter((a) => !FLAGS.includes(a));
-  if (unknown.length) throw new Error(`Unknown option ${unknown[0]}. Use --upload or --redraft, or no option for a full run.`);
+  if (unknown.length) throw new Error(`Unknown option ${unknown[0]}. Use --upload, --redraft or --resolve-links, or no option for a full run.`);
   if (process.argv.includes("--redraft")) return redraft();
+  if (process.argv.includes("--resolve-links")) return resolveLinks();
   if (process.argv.includes("--upload")) {
     const { result, drafts } = await readLocal();
     const local = { drafts };

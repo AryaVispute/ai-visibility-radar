@@ -40,6 +40,7 @@ export const searchText = (q: CommunityQuery) => `site:${q.platform}.com ${q.tex
 /* ------------------------------------------------------------------ */
 
 const GOOGLE_REDIRECT = /^https:\/\/www\.google\.com\/goto\?/;
+export const isGoogleRedirect = (url: string) => GOOGLE_REDIRECT.test(url);
 
 /** Why a result isn't a thread we can use, or null. */
 export function threadExcludeReason(url: string, platform: Platform): string | null {
@@ -253,6 +254,82 @@ export function threadsFrom(hits: (SearchHit & { platform: Platform })[], now: D
     byKey.set(key, t);
   }
   return { threads: rankThreads([...byKey.values()]), excluded };
+}
+
+/* ------------------------------------------------------------------ */
+/* Google redirect links → direct thread URLs                           */
+/* ------------------------------------------------------------------ */
+
+const ELLIPSIS = /\s*(\.\.\.|…)\s*$/;
+const words = (t: string) => titleKey(cleanTitle(t).replace(ELLIPSIS, "")).split(" ").filter(Boolean);
+
+/**
+ * Exact-title search for a thread Google gave only as a redirect link. No time filter:
+ * without one, Google returns direct reddit.com / quora.com links.
+ */
+export function resolveQuery(t: Pick<Thread, "platform" | "title">): string {
+  const terms = cleanTitle(t.title).replace(ELLIPSIS, "").replace(/[^\p{L}\p{N}\s']/gu, " ").split(/\s+/).filter(Boolean);
+  return `site:${t.platform}.com "${terms.slice(0, 10).join(" ")}"`;
+}
+
+/**
+ * The direct URL among the hits whose title is the same as the thread's. Google cuts long titles,
+ * so a shorter title may be a prefix of the longer one (at least 4 words), but our title may be the
+ * shorter one only when Google cut it with "..." (a complete "What tools are you using?" must not
+ * match "What tools are you using on a daily basis"). Null when none match.
+ */
+export function matchDirectUrl(t: Pick<Thread, "platform" | "title">, hits: Pick<SearchHit, "url" | "title">[]): string | null {
+  const want = words(t.title);
+  const wantCut = ELLIPSIS.test(cleanTitle(t.title));
+  for (const h of hits) {
+    if (isGoogleRedirect(h.url) || threadExcludeReason(h.url, t.platform)) continue;
+    const got = words(h.title);
+    const n = Math.min(want.length, got.length);
+    if (n < 4 || want.slice(0, n).join(" ") !== got.slice(0, n).join(" ")) continue;
+    if (want.length < got.length && !wantCut) continue;
+    return canonicalThreadUrl(h.url);
+  }
+  return null;
+}
+
+/**
+ * Applies resolved URLs: a resolved thread gets its direct URL and community; a thread whose
+ * direct URL is already listed is merged into it; redirect-only threads are dropped (reason given).
+ */
+export function applyResolved(threads: Thread[], resolved: Map<string, string | null>): { threads: Thread[]; dropped: { url: string; reason: string }[] } {
+  const out: Thread[] = [];
+  const dropped: { url: string; reason: string }[] = [];
+  const byUrl = new Map<string, Thread>();
+  for (const t of threads) if (!isGoogleRedirect(t.url)) byUrl.set(t.url, t);
+  for (const t of threads) {
+    if (!isGoogleRedirect(t.url)) {
+      out.push(t);
+      continue;
+    }
+    const direct = resolved.get(t.url);
+    if (!direct) {
+      const label = `"${t.title.slice(0, 60)}"`;
+      dropped.push({ url: t.url, reason: resolved.has(t.url) ? `Google redirect link with no matching direct URL: ${label}` : `Google redirect link, not looked up (search cap): ${label}` });
+      continue;
+    }
+    const same = byUrl.get(direct);
+    if (same) {
+      for (const q of t.queries) if (!same.queries.includes(q)) same.queries.push(q);
+      same.bestPosition = Math.min(same.bestPosition, t.bestPosition);
+      continue;
+    }
+    const next = { ...t, url: direct, community: communityOf(direct, t.platform) };
+    byUrl.set(direct, next);
+    out.push(next);
+  }
+  return { threads: out, dropped };
+}
+
+const LOOKUP_LINE = /Redirect links: \d+ found, \d+ resolved with (\d+) searches/;
+
+/** Exact-title lookups that replaced redirect links, read from the run log (a full run or --resolve-links). */
+export function redirectLookups(log: string[]): number {
+  return log.reduce((n, line) => n + Number(LOOKUP_LINE.exec(line)?.[1] ?? 0), 0);
 }
 
 /** Top 20 by score; ties go to the better Google position. Threads with no buying intent aren't ranked. */

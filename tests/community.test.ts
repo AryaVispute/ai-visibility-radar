@@ -3,6 +3,10 @@ import { describe, it } from "node:test";
 import { DISCLOSURE, replyUtmLink, verifyReply, withDisclosure } from "../lib/actions/community/reply";
 import { buildCommunityReport, communityCsv, filterThreads } from "../lib/actions/community/report";
 import {
+  redirectLookups,
+  applyResolved,
+  matchDirectUrl,
+  resolveQuery,
   brandsIn,
   canonicalThreadUrl,
   cleanTitle,
@@ -126,6 +130,37 @@ describe("scoring and ranking", () => {
     assert.equal(threads.length, 1);
     assert.equal(threads[0].community, "r/sales");
     assert.deepEqual(threads[0].queries, ["q", "q2"]);
+  });
+});
+
+describe("redirect links", () => {
+  const goto = { ...thread, url: "https://www.google.com/goto?url=AAA", community: null, title: "any good free email finder tool? don't want to pay $200/mo ..." };
+  it("searches the exact title on the thread's site, without the ellipsis", () => {
+    assert.equal(resolveQuery(goto), `site:reddit.com "any good free email finder tool don't want to pay"`);
+  });
+  it("accepts only a direct thread URL whose title matches", () => {
+    const direct = "https://www.reddit.com/r/work/comments/1w4zet0/any_good_free_email_finder_tool/";
+    assert.equal(matchDirectUrl(goto, [{ url: "https://www.google.com/goto?url=BBB", title: goto.title }, { url: "https://www.reddit.com/r/sales/comments/x1/other/", title: "Best email finder? : r/sales" }]), null);
+    assert.equal(matchDirectUrl(goto, [{ url: direct, title: "any good free email finder tool? don't want to pay $200/mo for apollo : r/work" }]), direct.replace(/\/$/, ""));
+    assert.equal(matchDirectUrl(goto, [{ url: "https://www.reddit.com/r/work/", title: goto.title }]), null);
+    const full = { ...goto, title: "What tools are you using?" };
+    assert.equal(matchDirectUrl(full, [{ url: "https://www.reddit.com/r/SaaS/comments/1jz/what_tools/", title: "What tools are you using on a daily for work : r/SaaS" }]), null);
+    assert.ok(matchDirectUrl(full, [{ url: "https://www.reddit.com/r/SaaS/comments/1jz/what_tools/", title: "What tools are you using? : r/SaaS" }]));
+  });
+  it("counts lookups from the run log", () => {
+    assert.equal(redirectLookups(["x", "2026-12-15T03:00:00Z Redirect links: 71 found, 15 resolved with 15 searches, 56 dropped", "Redirect links: 2 found, 1 resolved with 2 searches, 1 dropped"]), 17);
+  });
+  it("swaps in resolved URLs, merges duplicates and drops the rest", () => {
+    const known = { ...thread, url: "https://www.reddit.com/r/sales/comments/abc/best" };
+    const other = { ...goto, url: "https://www.google.com/goto?url=CCC" };
+    const dup = { ...goto, url: "https://www.google.com/goto?url=DDD", queries: ["q9"] };
+    const skipped = { ...goto, url: "https://www.google.com/goto?url=EEE" };
+    const r = applyResolved([known, goto, other, dup, skipped], new Map([[goto.url, "https://www.reddit.com/r/work/comments/1w4zet0/x"], [other.url, null], [dup.url, known.url]]));
+    assert.deepEqual(r.threads.map((t) => t.url), [known.url, "https://www.reddit.com/r/work/comments/1w4zet0/x"]);
+    assert.equal(r.threads[1].community, "r/work");
+    assert.ok(r.threads[0].queries.includes("q9"));
+    assert.equal(r.dropped.length, 2);
+    assert.match(r.dropped[1].reason, /not looked up/);
   });
 });
 

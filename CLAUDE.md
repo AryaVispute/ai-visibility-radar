@@ -222,8 +222,10 @@ Modules:
 3. **Community Radar** `/actions/community` (built). Serper only (≤15 searches: 8 `site:reddit.com` + 4
    `site:quora.com`, US, Google's "past 6 months" filter). Reddit and Quora pages are NEVER fetched: only the
    result's title, snippet, URL, date and comment count. With a time filter Google returns many links as
-   `google.com/goto?` redirects; robots.txt disallows `/goto?`, so the tool never follows them (a person can
-   click them) and the community is shown only when the direct URL gives it. Per thread: platform, community,
+   `google.com/goto?` redirects; robots.txt disallows `/goto?`, so the tool never follows them. Instead each one
+   gets an exact-title `site:` search without the time filter (which returns direct links), using the searches left
+   under the cap (`-- --resolve-links` spends up to 15 on a stored run); a match needs the same title (a longer title
+   only if Google cut ours with "..."). Threads still without a direct URL are dropped. Per thread: platform, community,
    competitors (rules), intent (recommendation / comparison / complaint / other, rules), score = recency +
    intent + competitors + AeroLeads not named + position; "other" is never ranked. Top 20 get a reply drafted by a
    free model from AeroLeads facts reused from the latest Mention Gap run; `verifyReply` requires the exact line
@@ -279,7 +281,8 @@ Modules:
   saves to Supabase when migration 0006 is run, always writes content/index-audit/latest.json
 - `npm run actions:mention-gaps` — Mention Gap Finder (≤20 Serper searches, ~100 pages, 20 drafts);
   `-- --upload` stores the last local run in Supabase; `-- --rerank` re-tags vendors and re-ranks it
-- `npm run actions:community` — Community Radar (≤15 Serper searches, 20 reply drafts); `-- --upload`
+- `npm run actions:community` — Community Radar (≤15 Serper searches, 20 reply drafts); `-- --upload`,
+  `-- --redraft`, `-- --resolve-links`
 - `/admin` — sign in with ADMIN_SECRET to edit prompts
 
 Never print values from `.env.local`; refer to variables by name only.

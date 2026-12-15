@@ -12,7 +12,7 @@ export interface CommunityQuery {
 
 /** One thread as Google's search result shows it. Reddit and Quora pages are never fetched. */
 export interface Thread {
-  /** Direct thread URL, or Google's redirect link when Google gave only that (a person can open it; the tool never follows it). */
+  /** Direct thread URL. Google redirect links are replaced by an exact-title search, or the thread is dropped. */
   url: string;
   platform: Platform;
   /** "r/sales" when the URL shows it; null for Quora and redirect links. */

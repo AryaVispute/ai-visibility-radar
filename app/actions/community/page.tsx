@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { isAdmin } from "@/lib/admin";
 import { getCommunity, getCommunityDrafts } from "@/lib/actions/community/read";
 import { buildCommunityReport, filterThreads, INTENT_LABEL, type ThreadFilter } from "@/lib/actions/community/report";
-import { searchText } from "@/lib/actions/community/threads";
+import { isGoogleRedirect, redirectLookups, searchText } from "@/lib/actions/community/threads";
 import type { Intent, Platform } from "@/lib/actions/community/types";
 import { formatDate, formatTime, pct } from "@/lib/format";
 import { BRANDS, OWN_BRAND, type Brand } from "@/lib/types";
@@ -57,6 +57,7 @@ export default async function CommunityPage({ searchParams }: PageProps<"/action
   const shown = filterThreads(pool, filter);
   const topCompetitors = report.competitorCounts.filter((x) => x.threads > 0).slice(0, 3);
   const when = meta.finishedAt ?? meta.startedAt;
+  const lookups = redirectLookups(meta.log);
   const hasRun = threads.length > 0;
 
   return (
@@ -86,7 +87,13 @@ export default async function CommunityPage({ searchParams }: PageProps<"/action
         </p>
         {hasRun ? (
           <p className="text-muted-foreground">
-            Run on {formatDate(when)} at {formatTime(when)}: <span className="num">{meta.queriesUsed}</span> Google searches (US, {meta.recency}, via Serper),{" "}
+            Run on {formatDate(when)} at {formatTime(when)}: <span className="num">{meta.queriesUsed}</span> Google searches (US, {meta.recency}, via Serper)
+            {lookups > 0 ? (
+              <>
+                {" "}and <span className="num">{lookups}</span> exact-title lookups that replace Google redirect links with direct thread links
+              </>
+            ) : null}
+            ,{" "}
             <span className="num">{meta.resultsSeen}</span> results. {from === "supabase" ? "Loaded from Supabase." : "Loaded from the committed snapshot."}
             {note ? ` ${note}` : ""} Only Google’s title, snippet and link are used: Reddit and Quora pages are never fetched.
           </p>
@@ -193,12 +200,13 @@ export default async function CommunityPage({ searchParams }: PageProps<"/action
             {meta.excluded.length ? (
               <details className="mt-4">
                 <summary className="cursor-pointer text-sm">
-                  <span className="num">{meta.excluded.length}</span> results skipped (not a thread or question)
+                  <span className="num">{meta.excluded.length}</span> results skipped (not a thread or question, off-topic, or only a Google redirect link)
                 </summary>
                 <ul className="mt-3 space-y-1 text-xs text-muted-foreground">
                   {meta.excluded.map((e) => (
                     <li key={e.url} className="break-all">
-                      {e.reason}: {e.url}
+                      {e.reason}
+                      {isGoogleRedirect(e.url) ? null : `: ${e.url}`}
                     </li>
                   ))}
                 </ul>

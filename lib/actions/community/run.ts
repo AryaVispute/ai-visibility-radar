@@ -17,7 +17,7 @@ import { searchUs } from "../mention-gaps/serper";
 import type { AeroFact, GapResult, SearchHit } from "../mention-gaps/types";
 import { RunLog } from "../run-log";
 import { mentionsAero, REPLY_MAX_TOKENS, replyPrompt, replySchema, verifyReply, withDisclosure } from "./reply";
-import { QUERIES, RECENCY, searchText, threadsFrom } from "./threads";
+import { MAX_SEARCHES, QUERIES, RECENCY, applyResolved, isGoogleRedirect, matchDirectUrl, rankThreads, reassess, resolveQuery, searchText, threadsFrom } from "./threads";
 import type { CommunityQuery, CommunityRunMeta, Platform, Thread, ThreadDraft } from "./types";
 
 const nowIso = () => new Date().toISOString();
@@ -111,13 +111,43 @@ export function newMeta(source: CommunityRunMeta["source"]): CommunityRunMeta {
   };
 }
 
+/**
+ * Replaces Google redirect links with direct reddit.com / quora.com URLs: one exact-title search per
+ * thread (no time filter), at most `budget` searches, threads that can be ranked first, best score first.
+ * The redirect itself is never followed. Threads left without a direct URL are dropped. Returns re-ranked threads.
+ */
+export async function resolveRedirects(threads: Thread[], budget: number, now: Date, log: (m: string) => void = () => {}) {
+  const todo = threads
+    .filter((t) => isGoogleRedirect(t.url))
+    .sort((a, b) => Number(b.intent !== "other") - Number(a.intent !== "other") || b.score - a.score || a.bestPosition - b.bestPosition);
+  const resolved = new Map<string, string | null>();
+  let used = 0;
+  for (const t of todo) {
+    if (used >= budget) break;
+    const q = resolveQuery(t);
+    const hits = await searchUs(q);
+    used++;
+    const direct = matchDirectUrl(t, hits);
+    resolved.set(t.url, direct);
+    log(`  resolve ${q} → ${direct ?? "no matching direct URL"}`);
+  }
+  const { threads: kept, dropped } = applyResolved(threads, resolved);
+  const ok = [...resolved.values()].filter(Boolean).length;
+  log(`Redirect links: ${todo.length} found, ${ok} resolved with ${used} searches, ${dropped.length} dropped`);
+  return { threads: rankThreads(kept.map((t) => reassess(t, now))), dropped, resolved, searchesUsed: used };
+}
+
 /** Searches and builds the ranked thread list (no model calls). */
 export async function searchThreads(meta: CommunityRunMeta, log: (m: string) => void) {
   const hits = await runSearches(meta.queries, log);
-  const { threads, excluded } = threadsFrom(hits, new Date());
-  const ranked = threads.filter((t) => t.rank !== null).length;
-  log(`${hits.length} results → ${threads.length} unique threads, ${excluded.length} results excluded, ${ranked} ranked`);
-  return { threads, excluded, queriesUsed: meta.queries.length, resultsSeen: hits.length };
+  const now = new Date();
+  const built = threadsFrom(hits, now);
+  log(`${hits.length} results → ${built.threads.length} unique threads, ${built.excluded.length} results excluded`);
+  const r = await resolveRedirects(built.threads, MAX_SEARCHES - meta.queries.length, now, log);
+  const ranked = r.threads.filter((t) => t.rank !== null).length;
+  log(`${r.threads.length} threads with a direct URL, ${ranked} ranked`);
+  // Lookups are counted in the log (redirectLookups), so queriesUsed is the topic searches.
+  return { threads: r.threads, excluded: [...built.excluded, ...r.dropped], queriesUsed: meta.queries.length, resultsSeen: hits.length };
 }
 
 export async function runInMemory(print: (m: string) => void = () => {}) {
