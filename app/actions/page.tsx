@@ -1,137 +1,334 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { IdeaList } from "@/components/actions/content/idea-list";
-import { PageHeader } from "@/components/dashboard/page-header";
-import { getActionsOverview } from "@/lib/actions/load";
-import { TRIAGE } from "@/lib/actions/growth-plan/tasks";
-import { formatDate, pct, pctOrDash } from "@/lib/format";
+import { Suspense } from "react";
+import { ActionBento } from "@/components/actions/home/action-bento";
+import { ActionsNav } from "@/components/actions/home/actions-nav";
+import { CountUp } from "@/components/actions/home/count-up";
+import { ExcerptRow } from "@/components/actions/home/excerpt-row";
+import { HeroCard, type HeroAction } from "@/components/actions/home/hero-card";
+import {
+  HowItWorks,
+  type HowStep,
+} from "@/components/actions/home/how-it-works";
+import { MotionRoot } from "@/components/actions/home/motion-root";
+import { SiteFooter } from "@/components/marketing/site-footer";
+import { DemoBadge } from "@/components/shared/demo-badge";
+import { Button } from "@/components/ui/button";
+import { getActionsOverview, getAnswerExcerpts } from "@/lib/actions/load";
+import { getDashboardStats } from "@/lib/data";
+import { formatDate, pct } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Radar actions" };
+export const metadata: Metadata = {
+  title: "Radar actions",
+  description:
+    "AeroLeads gets a small share of AI recommendations. Four free tools find out why and draft the fixes for a person to approve.",
+};
 
-interface Card {
-  href: string;
-  name: string;
-  value: string;
-  label: React.ReactNode;
-  body: string;
-  date: string | null;
+const ratio = (part: number, whole: number) => (whole ? part / whole : null);
+
+export default function ActionsHome() {
+  return (
+    <MotionRoot>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:ring-2 focus:ring-ring"
+      >
+        Skip to content
+      </a>
+      <ActionsNav />
+      <main id="main">
+        <Suspense fallback={<HeroFallback />}>
+          <ActionsBody />
+        </Suspense>
+      </main>
+      <SiteFooter />
+    </MotionRoot>
+  );
 }
 
-export default async function ActionsHome() {
-  const { summary: s, share } = await getActionsOverview();
-  const doNow = TRIAGE.filter((t) => t.status === "Do now").length;
-  const cards: Card[] = [
+function HeroFallback() {
+  return (
+    <div
+      className="mx-auto grid min-h-[70vh] max-w-7xl gap-12 px-5 pt-14 md:px-10 md:pt-20 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]"
+      role="status"
+    >
+      <span className="sr-only">Loading radar actions</span>
+      <div className="space-y-4">
+        <div className="h-14 w-4/5 rounded-md bg-muted" />
+        <div className="h-14 w-3/5 rounded-md bg-muted" />
+      </div>
+      <div className="h-96 rounded-xl border" />
+    </div>
+  );
+}
+
+async function ActionsBody() {
+  const [{ summary: s, share }, stats, excerpts] = await Promise.all([
+    getActionsOverview(),
+    getDashboardStats(),
+    getAnswerExcerpts(),
+  ]);
+  const missRatio = ratio(s.gaps.missing, s.gaps.withCompetitors);
+  const challengedRatio = ratio(
+    s.audit.programmaticChallenged,
+    s.audit.programmatic,
+  );
+  const sharePct = share?.value ?? null;
+
+  const heroActions: HeroAction[] = [
     {
-      href: "/actions/index-health",
       name: "Index health",
-      value: s.audit.programmatic ? pct(s.audit.programmaticChallenged / s.audit.programmatic, 0) : "–",
-      label: (
-        <>
-          of sampled generated pages got a bot challenge (<span className="num">{s.audit.programmaticChallenged}</span> of <span className="num">{s.audit.programmatic}</span>)
-        </>
-      ),
-      body: "Can search engines and AI crawlers read aeroleads.com? An outside-in audit of robots.txt, sitemaps and a sample of pages.",
-      date: s.audit.date,
+      href: "/actions/index-health",
+      value: challengedRatio === null ? "–" : pct(challengedRatio, 0),
+      unit: "of generated pages challenged",
     },
     {
-      href: "/actions/mention-gaps",
       name: "Mention gaps",
-      value: s.gaps.withCompetitors ? pct(s.gaps.missing / s.gaps.withCompetitors, 0) : "–",
-      label: (
-        <>
-          of pages that list competitors leave out AeroLeads (<span className="num">{s.gaps.missing}</span> of <span className="num">{s.gaps.withCompetitors}</span>)
-        </>
-      ),
-      body: "US Google results for buyer searches, checked for competitors without AeroLeads, with a pitch draft for each top page.",
-      date: s.gaps.date,
+      href: "/actions/mention-gaps",
+      value: missRatio === null ? "–" : pct(missRatio, 0),
+      unit: "of lists skip AeroLeads",
     },
     {
-      href: "/actions/community",
       name: "Community",
+      href: "/actions/community",
       value: String(s.community.buying),
-      label: (
-        <>
-          recent Reddit and Quora threads asking which tool to use, of <span className="num">{s.community.threads}</span> found
-        </>
-      ),
-      body: "Threads where people ask for email finders or contact data, with a helpful, disclosed reply draft for each.",
-      date: s.community.date,
+      unit: "threads asking",
     },
     {
+      name: "Content engine",
       href: "/actions/content",
-      name: "Content",
       value: String(s.content.topics),
-      label: (
-        <>
-          topics buyers raise today, from <span className="num">{s.content.signals}</span> real questions, searches, videos and threads
-        </>
-      ),
-      body: "Daily trend signals from Google, YouTube, Reddit and Quora, grouped into topics, with drafts for the five best ideas and a learning loop from results.",
-      date: s.content.date,
+      unit: "topics today",
+    },
+  ];
+
+  const steps: HowStep[] = [
+    {
+      title: "Measure with Radar",
+      body: "Radar asks AI models the questions real buyers ask, reads every answer, and counts which tools each model recommends.",
+      facts: [
+        { value: String(stats?.promptsTotal ?? 0), label: "buyer questions" },
+        { value: String(stats?.modelCount ?? 0), label: "AI models" },
+        { value: String(share?.n ?? 0), label: "recommendations read" },
+      ],
     },
     {
-      href: "/actions/growth-plan",
-      name: "Growth plan",
-      value: String(doNow),
-      label: (
-        <>
-          tasks to do now, of <span className="num">{TRIAGE.length}</span> triaged from the founder’s list
-        </>
-      ),
-      body: "The founder’s marketing list in 7 groups: what to do now, later or skip, and how an agent would run each task.",
-      date: null,
+      title: "Find the gaps",
+      body: "AI answers repeat what the web says. The tools look where the web talks about email finders and AeroLeads is missing: crawler blocks, tool lists, threads and today’s questions.",
+      facts: [
+        { value: String(s.gaps.missing), label: "lists without AeroLeads" },
+        {
+          value: String(s.community.buying),
+          label: "threads asking for a tool",
+        },
+        { value: String(s.content.topics), label: "topics buyers raise today" },
+      ],
+    },
+    {
+      title: "Act with drafts a human approves",
+      body: "Each tool drafts the fix (a pitch, a reply, a post) from facts on aeroleads.com. A person reads, edits and sends it. Nothing is posted or sent on its own.",
+      facts: [
+        {
+          value: String(s.content.top.length * 4),
+          label: "content drafts today",
+        },
+        { value: "0", label: "posted automatically" },
+        { value: "$0", label: "cost per run" },
+      ],
+    },
+  ];
+
+  const tiles = [
+    {
+      value: sharePct === null ? null : sharePct * 100,
+      decimals: 1,
+      suffix: "%",
+      label: "AeroLeads’ share of AI recommendations",
+      n: share?.n,
+    },
+    {
+      value: missRatio === null ? null : missRatio * 100,
+      decimals: 0,
+      suffix: "%",
+      label: "of Google’s tool lists leave out AeroLeads",
+      n: s.gaps.withCompetitors,
+    },
+    {
+      value: s.community.threads,
+      decimals: 0,
+      suffix: "",
+      label: "recent Reddit and Quora threads found",
+    },
+    {
+      value: s.content.topics,
+      decimals: 0,
+      suffix: "",
+      label: "content topics found today",
     },
   ];
 
   return (
-    <div className="space-y-10">
-      <PageHeader demo={false} title="Radar actions" description="Radar measures AeroLeads’ AI visibility. Actions improves it." />
-
-      <section aria-label="Why" className="max-w-[68ch] space-y-3 border-l-2 border-foreground pl-4">
-        <p className="text-lg">
-          AeroLeads gets <span className="num font-semibold">{share ? pctOrDash(share.value) : "–"}</span> of the recommendations AI models make for email and phone
-          finders. AI answers repeat what the web says, so these tools fix the web: pages crawlers can read, the lists buyers trust, and the threads where people ask.
-        </p>
-        <p className="text-sm text-muted-foreground">Every number below is from the latest real run of each tool. Nothing is sent or posted automatically.</p>
+    <>
+      {/* Hero */}
+      <section className="px-5 pt-14 pb-20 md:px-10 md:pt-20 lg:pb-28">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
+          <div>
+            <h1 className="max-w-[16ch] text-[2.5rem] leading-[1.04] font-semibold tracking-[-0.03em] text-balance sm:text-6xl lg:text-[4.25rem]">
+              {sharePct === null ? (
+                "How AeroLeads gets into AI answers."
+              ) : (
+                <>
+                  AeroLeads gets{" "}
+                  <span className="font-mono font-medium tracking-[-0.09em] tabular-nums">
+                    {pct(sharePct, 1)}
+                  </span>{" "}
+                  of AI recommendations. Here’s how we fix it.
+                </>
+              )}
+            </h1>
+            <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-muted-foreground">
+              When buyers ask an AI model which email finder to use, it names
+              Apollo, Hunter or Lusha. Four free tools find out why, and draft
+              the fixes for a person to approve.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button asChild size="lg">
+                <a href="#actions">See the 4 actions</a>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link href="/actions/growth-plan">Read the growth plan</Link>
+              </Button>
+              <DemoBadge />
+            </div>
+          </div>
+          <HeroCard share={sharePct} n={share?.n ?? 0} actions={heroActions} />
+        </div>
       </section>
 
-      {s.content.top.length ? (
-        <section aria-labelledby="ideas-title" className="rounded-lg border p-5 md:p-6">
-          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="ideas-title" className="text-lg font-semibold tracking-tight">
-              Today’s 5 best content ideas
-            </h2>
-            <p className="text-xs text-muted-foreground">
-              From the Content run of {formatDate(s.content.date)}.{" "}
-              <Link href="/actions/content#ideas" className="underline underline-offset-2 hover:no-underline">
-                See scores and sources
-              </Link>
-            </p>
+      {/* What AI says today */}
+      {excerpts.length ? (
+        <section aria-labelledby="ai-says" className="border-t py-16 md:py-20">
+          <div className="px-5 md:px-10">
+            <div className="mx-auto mb-8 flex max-w-7xl flex-wrap items-end justify-between gap-3">
+              <h2
+                id="ai-says"
+                className="text-2xl font-semibold tracking-tight md:text-3xl"
+              >
+                What AI says today
+              </h2>
+              <p className="max-w-[52ch] text-sm text-muted-foreground">
+                Real lines from the latest radar run
+                {stats ? `, ${formatDate(stats.run.startedAt)}` : ""}. Each one
+                recommends a competitor.
+              </p>
+            </div>
           </div>
-          <IdeaList topics={s.content.top} compact />
+          <ExcerptRow excerpts={excerpts} />
         </section>
       ) : null}
 
-      <ul className="grid gap-4 md:grid-cols-2">
-        {cards.map((c) => (
-          <li key={c.href}>
-            <Link
-              href={c.href}
-              className="group flex h-full flex-col justify-between gap-8 rounded-lg border p-6 transition-colors hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+      {/* The 4 actions */}
+      <section
+        id="actions"
+        aria-labelledby="actions-title"
+        className="scroll-mt-24 border-t px-5 py-20 md:px-10 md:py-28"
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 grid gap-4 md:grid-cols-2 md:items-end">
+            <h2
+              id="actions-title"
+              className="max-w-[18ch] text-3xl font-semibold tracking-tight md:text-5xl md:leading-[1.05]"
             >
-              <div className="space-y-2">
-                <h2 className="text-lg font-semibold underline-offset-4 group-hover:underline">{c.name}</h2>
-                <p className="max-w-[48ch] text-sm text-muted-foreground">{c.body}</p>
+              Four actions, each fixing one reason AI skips AeroLeads.
+            </h2>
+            <p className="max-w-[50ch] text-muted-foreground md:justify-self-end">
+              Each tool runs for $0 on free sources, makes a list and drafts,
+              and leaves the sending to a person. Numbers are from each tool’s
+              latest run.
+            </p>
+          </div>
+          <ActionBento s={s} />
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section
+        aria-labelledby="how-title"
+        className="border-t px-5 py-20 md:px-10 md:py-28"
+      >
+        <div className="mx-auto max-w-7xl">
+          <h2
+            id="how-title"
+            className="mb-10 text-3xl font-semibold tracking-tight md:text-5xl"
+          >
+            How it works
+          </h2>
+          <HowItWorks steps={steps} />
+        </div>
+      </section>
+
+      {/* Numbers today */}
+      <section
+        aria-labelledby="numbers-title"
+        className="border-t px-5 py-20 md:px-10 md:py-24"
+      >
+        <div className="mx-auto max-w-7xl">
+          <h2 id="numbers-title" className="sr-only">
+            The numbers today
+          </h2>
+          <dl className="grid grid-cols-1 border-t border-l sm:grid-cols-2 lg:grid-cols-4">
+            {tiles.map((t) => (
+              <div
+                key={t.label}
+                className="flex flex-col justify-between gap-6 border-r border-b p-5 md:p-7"
+              >
+                <dt className="order-2 text-sm text-muted-foreground">
+                  {t.label}
+                  {t.n ? (
+                    <span className="mt-1 block font-mono text-xs tabular-nums">
+                      n = {t.n}
+                    </span>
+                  ) : null}
+                </dt>
+                <dd className="order-1 font-mono text-5xl font-medium tracking-tight tabular-nums md:text-6xl">
+                  {t.value === null ? (
+                    "–"
+                  ) : (
+                    <CountUp
+                      value={t.value}
+                      decimals={t.decimals}
+                      suffix={t.suffix}
+                    />
+                  )}
+                </dd>
               </div>
-              <div className="space-y-1.5">
-                <p className="num text-5xl font-medium leading-none tracking-tight">{c.value}</p>
-                <p className="text-sm">{c.label}</p>
-                {c.date ? <p className="text-xs text-muted-foreground">Last run {formatDate(c.date)}</p> : null}
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Call to action */}
+      <section
+        aria-labelledby="cta-title"
+        className="border-t px-5 py-24 md:px-10 md:py-32"
+      >
+        <div className="mx-auto max-w-3xl text-center">
+          <h2
+            id="cta-title"
+            className="text-3xl font-semibold tracking-tight text-balance md:text-5xl md:leading-[1.05]"
+          >
+            The plan for the next 30 days, with every number behind it.
+          </h2>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Button asChild size="lg">
+              <Link href="/actions/growth-plan">Read the growth plan</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/report">Open the report</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

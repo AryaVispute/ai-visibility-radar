@@ -109,6 +109,7 @@ I decided this project would never pay for an AI model, so it can run every week
 | Next.js 16 + TypeScript | The website and the server code |
 | Tailwind CSS + shadcn/ui | Styling and UI components (strict black and white) |
 | Recharts | Charts |
+| Motion + free Aceternity UI components | The /actions page: floating navbar, bento grid, drifting answer excerpts (all patched to black and white, still with reduced motion) |
 | Supabase (Postgres) | Stores questions, answers, brands and results. Visitors can only read. |
 | Zod | Checks every form and write before it reaches the database |
 | OpenRouter, Gemini, Groq | Free AI models that answer the questions and label brands |
@@ -144,7 +145,7 @@ Radar measures AeroLeads' AI visibility. Actions improves it. AI answers repeat 
 | **Content** | Every day, reads what US buyers ask and watch: Google's "People also ask" and related searches, recent YouTube videos (official YouTube Data API), the Community threads and the radar's gap questions. Groups them into topics, scores each one (how many sources, how often, how recent, competitors named, AeroLeads missing), and drafts a LinkedIn post, a YouTube short, a blog outline and a Reddit answer for the 5 best. Admins approve, edit, schedule and publish them by hand, then enter views, clicks and signups; topic kinds and formats that do better get a higher weight in the next run. | [/actions/content](https://radar.aryaaa.in/actions/content) |
 | **Growth plan** | The founder's marketing list in 7 groups, triaged (do now, later, skip) in his sheet's columns, with the live numbers from the four tools and a 30-day plan. | [/actions/growth-plan](https://radar.aryaaa.in/actions/growth-plan) |
 
-Start at [/actions](https://radar.aryaaa.in/actions) for the headline number of each tool and today's 5 best content ideas. Visitors see results, topics and scores. Authors, contact links, drafts, the content calendar, post results and run logs are shown only to admins.
+Start at [/actions](https://radar.aryaaa.in/actions), a one-page tour: AeroLeads' share of AI recommendations, real lines from AI answers that recommend competitors, the 4 tools with their live numbers, today's 5 best content ideas, and how it works. Visitors see results, topics and scores. Authors, contact links, drafts, the content calendar, post results and run logs are shown only to admins.
 
 | | |
 |---|---|

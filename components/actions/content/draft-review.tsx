@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
-import { editDraftAction, publishDraftAction, reviewDraftAction, saveResultsAction, scheduleDraftAction } from "@/app/actions/content/actions";
+import { editDraftAction, publishDraftAction, reviewDraftAction, saveResultsAction, scheduleDraftAction } from "@/app/actions/(modules)/content/actions";
 import { useNotify } from "@/components/dashboard/notices-provider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

@@ -1373,3 +1373,62 @@ The upload stored Community run 20fe82fd in Supabase: 82 threads and 82 draft re
 > anything left for me.
 
 **Upload:** run `cfb89611` is stored in Supabase (147 signals, 28 topics, 20 drafts). **Redraft:** all 9 missing drafts passed (quality 81–96), so **20 of 20 drafts are ready**. Uploaded again before any review existed. **Workflow:** skipped; `.github/` stays untracked and unpushed. **Live check:** visitors on desktop and mobile see topics and scores only. There are no drafts, calendar, results or run log, the API returns 403, the CSV has no draft columns, and nothing scrolls sideways. An admin sees all 20 drafts with working Approve buttons.
+
+## 32
+
+> Redesign /actions as a landing-style page. Inspiration (layout and feel
+> only): https://ui.aceternity.com/pages/ai-visibility-landing-page
+> That page is a PAID Aceternity Pro page: do NOT install it, copy its code,
+> or use its assets. Build our own version with FREE Aceternity components
+> (https://ui.aceternity.com/components — check each component's page for
+> its free install command) plus Motion, keeping our black and white design
+> system, light/dark mode, and the frontend-design skill.
+>
+> Sections, in order:
+> 1. Navbar that turns into a floating pill on scroll (links: Actions,
+>    Report, Dashboard, Growth plan, Build log).
+> 2. Hero: headline like "AeroLeads gets 1.4% of AI recommendations. Here's
+>    how we fix it." with a small animated dashboard card telling our real
+>    story: Radar check runs → AeroLeads at 1.4% → the 4 actions light up.
+>    Two buttons: "See the 4 actions" (scroll) and "Read the growth plan".
+> 3. "What AI says today": a slowly drifting row of SHORT real excerpts
+>    from Radar's latest run (model name + one line recommending
+>    competitors). Real data only, max ~20 words each.
+> 4. The 4 actions as a bento grid (the main section): Index health, Mention
+>    gaps, Community, Content engine. Each card: one-line purpose, its live
+>    headline number, a small tasteful hover animation, and a link to its
+>    page.
+> 5. How it works: 3 steps that auto-advance (Measure with Radar → Find the
+>    gaps → Act with drafts a human approves).
+> 6. Stat tiles with live numbers (share of voice, % lists missing
+>    AeroLeads, threads found, content ideas today) that count up on view.
+> 7. Final call to action: "Read the growth plan" + "Open the report", then
+>    the footer.
+> No pricing, no testimonials, no invented numbers or logos.
+>
+> Keep all existing module pages and data exactly as they are; only /actions
+> changes. Respect prefers-reduced-motion, keep it fast, fully responsive,
+> accessible. Plan first, then build, run lint, tests, build and
+> webapp-testing (desktop + mobile, light + dark), then commit and push.
+> Reply in short simple English.
+
+**Built:** `/actions` is now a landing page without the sidebar. Module pages moved into the route group `app/actions/(modules)/`, with the same URLs, sidebar and content. Free Aceternity components were installed with the shadcn CLI (`@aceternity/resizable-navbar`, `bento-grid`, `infinite-moving-cards`) and patched to black and white: no shadows or gradients, lucide icons instead of `@tabler/icons-react` (removed), Next links, real buttons, and clones hidden from screen readers. Added `motion`. No Pro code or assets.
+
+**Sections:**
+- Floating pill navbar.
+- Hero card: one orchestrated sequence. The radar check line fills, the real share counts up to 1.4% (n = 277), then the 4 actions light up with live numbers.
+- "What AI says today": 10 real lines (6–20 words) from the latest run, one model at a time, with the recommended brand underlined. Picked by `lib/actions/excerpts.ts` (pure, 3 tests) and shown with a pause button.
+- Bento grid: each card's picture is drawn from its real data, with CSS-only hover:
+  - Index health: sampled pages as squares, a scan line sweeps across.
+  - Mention gaps: real list titles, the empty AeroLeads slot fills in.
+  - Community: real threads, a reply line appears.
+  - Content: today's 5 ideas with scores, the 4 formats switch on.
+- Auto-advancing steps (tabs with arrow keys; they stop on hover, focus or pick).
+- Count-up tiles (server renders the final number).
+- Call to action and footer.
+
+The data part streams behind Suspense, so the page is prerendered.
+
+**Accessibility:** skip link and keyboard tabs. Reduced motion shows the end state, with no drift and no auto-advance.
+
+**Checks:** lint, 97 tests, findings:check and the build pass. Browser checks covered desktop and mobile, light and dark: no sideways scroll, no console errors, steps advance and stop on pick, the scroll link works, the bento links open their pages, pause works, the mobile menu works, and the module pages keep their sidebar.

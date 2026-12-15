@@ -33,6 +33,9 @@ rule, classifies them with a free model and verifies the result; insights
 - Supabase (`@supabase/supabase-js`; `@supabase/ssr` installed for future auth), Zod, server-only
 - Aceternal components (copied source in `components/`): chapter-rail,
   fit-title, pinned-steps, running-head, notification-stack
+- Motion (`motion/react`) + free Aceternity UI components installed with the shadcn CLI
+  (`@aceternity` registry, source in `components/ui/`, patched to monochrome): resizable-navbar,
+  bento-grid, infinite-moving-cards. Only on `/actions`. Never Aceternity Pro code or assets.
 
 Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` before
 using an unfamiliar API. Pages that read `searchParams`/`params` must sit inside a
@@ -45,7 +48,9 @@ app/                     routes only; thin pages that call lib/data.ts
   page.tsx               landing (ChapterRail, FitTitle, PinnedSteps)
   report/                public read-only report (ChapterRail, RunningHead <1024px)
   dashboard/             sidebar layout: overview, prompts, runs, runs/[id], insights
-  actions/               Radar Actions (same sidebar): index-health, mention-gaps, community, content (each + export CSV route)
+  actions/page.tsx       Actions landing page (own floating navbar, no sidebar)
+  actions/(modules)/     Radar Actions (same sidebar): index-health, mention-gaps, community, content, growth-plan
+                         (each + export CSV route); the route group keeps their URLs
 components/
   ui/                    shadcn primitives (generated; edit sparingly)
   *.tsx (root)           Aceternal components (notification-stack patched to monochrome)
@@ -92,7 +97,9 @@ lib/actions/content/     module 4: signals, topics (rules + score), weights (lea
 content/content-engine/  latest.json: public snapshot (signals, topics, scores, weights; no drafts)
 scripts/content.ts       npm run actions:content
 lib/actions/vendors.ts   vendor-domain tagging; lib/actions/run-log.ts run logs
-lib/actions/summary.ts   headline numbers of all modules (pure); load.ts loads them (+ radar share)
+lib/actions/summary.ts   headline numbers of all modules (pure); load.ts loads them (+ radar share, answer excerpts)
+lib/actions/excerpts.ts  real ≤20-word lines from the latest run recommending a competitor (pure, tested)
+components/actions/home/ /actions landing: hero card, excerpt row, bento, how-it-works, count-up (reduced motion = end state)
 lib/actions/growth-plan/ tasks.ts: the founder's list in 7 groups + triage rows (words only)
 scripts/seed.ts          npm run db:seed (idempotent; sets "active" only on first insert)
 scripts/run.ts           npm run radar:run (CLI runner)
@@ -262,7 +269,9 @@ Modules:
    accounts, agent access, agent plan) in `lib/actions/growth-plan/tasks.ts` (words only, no staff names or
    personal accounts), the 4 built tools with live numbers, key findings, quick wins, polite skips, first 30 days.
    Every number comes from `lib/actions/summary.ts` (`summarizeActions`, pure) via `lib/actions/load.ts`.
-   `/actions` is the Actions home (one card per module); the landing page has an "Actions" section and the
+   `/actions` is a landing page (floating pill navbar, animated hero card with the real share, drifting real
+   answer excerpts, bento of the 4 actions with live numbers and today's 5 content ideas, auto-advancing steps,
+   count-up stat tiles, call to action); the landing page has an "Actions" section and the
    top menu an "Actions" link.
 
 ## Design system — strict black and white
