@@ -1359,3 +1359,17 @@ The upload stored Community run 20fe82fd in Supabase: 82 threads and 82 draft re
 **Also:** a "Today's 5 best content ideas" card and a Content card on `/actions`, a Content figure on the landing page, and a sidebar link. Growth Plan: the four tools built, the daily-posts row is now "Do now / Built: Content", and Content was added to the weekly routine. README, CLAUDE.md and `.env.example` (YOUTUBE_API_KEY) are updated. Signals list shows 25, the rest behind "Show all". Long tracking links in drafts wrap on mobile.
 
 **Checks:** lint, 94 tests (17 new), findings:check and the build pass. The browser check covered visitor and admin on desktop and mobile. Visitors see no drafts, calendar, results or run log, the API returns 403, the CSV has no draft columns, and nothing scrolls sideways.
+
+## 31
+
+> Migration 0009 is done. Please:
+> 1. Upload today's content run so the review buttons work on the live site.
+> 2. Gemini's free limit has reset (08:00 UTC), so try redoing the missing
+>    drafts now. Upload again after.
+> 3. Skip the GitHub workflow and daily schedule for now.
+> 4. Check /actions/content on the live site as a visitor and as an admin,
+>    then make sure everything is committed and pushed.
+> Reply in short simple English: how many of the 20 drafts are ready, and
+> anything left for me.
+
+**Upload:** run `cfb89611` is stored in Supabase (147 signals, 28 topics, 20 drafts). **Redraft:** all 9 missing drafts passed (quality 81–96), so **20 of 20 drafts are ready**. Uploaded again before any review existed. **Workflow:** skipped; `.github/` stays untracked and unpushed. **Live check:** visitors on desktop and mobile see topics and scores only. There are no drafts, calendar, results or run log, the API returns 403, the CSV has no draft columns, and nothing scrolls sideways. An admin sees all 20 drafts with working Approve buttons.

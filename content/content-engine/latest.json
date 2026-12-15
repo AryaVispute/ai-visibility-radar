@@ -354,7 +354,16 @@
    "06:45:55 draft #5 Free email finders / blog: skipped (Free model limits used up for today.)",
    "06:45:55 draft #5 Free email finders / reddit: skipped (Free model limits used up for today.)",
    "06:45:55 Run finished.",
-   "06:46:04 regroup: 147 → 147 on-topic signals, 28 → 28 topics; top 5 comparison:Apollo|ZoomInfo, alternative:Apollo, comparison:Apollo|Lusha, alternative:Hunter, free:email → comparison:Apollo|ZoomInfo, alternative:Apollo, comparison:Apollo|Lusha, alternative:Hunter, free:email"
+   "06:46:04 regroup: 147 → 147 on-topic signals, 28 → 28 topics; top 5 comparison:Apollo|ZoomInfo, alternative:Apollo, comparison:Apollo|Lusha, alternative:Hunter, free:email → comparison:Apollo|ZoomInfo, alternative:Apollo, comparison:Apollo|Lusha, alternative:Hunter, free:email",
+   "08:14:52 redraft #1 Apollo vs ZoomInfo / blog: ok (quality 96)",
+   "08:15:04 redraft #2 Apollo alternatives / linkedin: ok (quality 96)",
+   "08:15:10 redraft #4 Hunter alternatives / linkedin: ok (quality 85)",
+   "08:15:16 redraft #4 Hunter alternatives / blog: ok (quality 95)",
+   "08:15:22 redraft #4 Hunter alternatives / reddit: ok (quality 85)",
+   "08:15:35 redraft #5 Free email finders / linkedin: ok (quality 82)",
+   "08:15:46 redraft #5 Free email finders / youtube: ok (quality 91)",
+   "08:15:57 redraft #5 Free email finders / blog: ok (quality 91)",
+   "08:16:04 redraft #5 Free email finders / reddit: ok (quality 81)"
   ],
   "error": null
  },
