@@ -1458,3 +1458,13 @@ The data part streams behind Suspense, so the page is prerendered.
 With the live data, all 10 lines are clean competitor recommendations from 6 models.
 
 **Checks:** lint, 101 tests (4 new), findings:check and the build pass.
+
+## 34
+
+> The live /actions page still shows both quote errors ("f you want…" and
+> "RocketReach vs Lusha vs AeroLeads … andpricing"). Check if the fix was
+> committed and pushed, and if the live page uses cached or stored data
+> that needs regenerating. Fix it, push, then check the LIVE page yourself
+> and confirm.
+
+**Checked, no code change needed.** The fix (`ff1b9ba`) is on `origin/main` and deployed. The excerpts are computed at render time from the radar data, so there's no stored copy to regenerate. On the live site, a real browser showed 10 clean quotes, with no "f you want", "andpricing" or "RocketReach vs Lusha", whether /actions was opened directly or reached from `/` or `/report`. The CDN HTML (HIT, age 16 s) and both RSC payloads used for in-app navigation (normal and prefetch) are clean too. The old quotes can only come from a browser tab that loaded the page before the deploy (Next.js keeps visited pages in memory) or from an earlier stale CDN copy, which has since been replaced. A hard refresh or a new tab shows the fixed version.
