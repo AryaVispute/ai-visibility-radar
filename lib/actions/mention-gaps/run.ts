@@ -7,7 +7,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { callModel, INSIGHT_PROVIDER_ORDER, loadClassifiers, nextClassifier } from "../../analysis/llm-classify";
-import { parseJsonObject } from "../../analysis/schema";
+import { parseModelJson } from "../../analysis/schema";
 import { freshSnapshot } from "../../data/supabase";
 import { buildGapList } from "../../data/views";
 import { dataSourceName } from "../../config";
@@ -284,14 +284,15 @@ export async function draftPitch(
       note = res.message.slice(0, 120);
       continue;
     }
-    try {
-      const pitch = pitchSchema.parse(parseJsonObject(res.text));
-      const reason = verifyPitch(pitch, input);
-      if (!reason) return { ...priv, pitchSubject: pitch.subject, pitchBody: pitch.body, pitchFactIds: pitch.fact_ids, pitchModel: c.model.displayName, pitchStatus: "ok", pitchNote: null };
-      note = reason;
-    } catch {
-      note = "reply wasn't valid JSON in the required shape";
+    const parsed = parseModelJson(res.text, pitchSchema);
+    if (!parsed.ok) {
+      note = parsed.reason;
+      continue;
     }
+    const pitch = parsed.value;
+    const reason = verifyPitch(pitch, input);
+    if (!reason) return { ...priv, pitchSubject: pitch.subject, pitchBody: pitch.body, pitchFactIds: pitch.fact_ids, pitchModel: c.model.displayName, pitchStatus: "ok", pitchNote: null };
+    note = reason;
   }
   return { ...priv, pitchStatus: "rejected", pitchNote: `Draft rejected twice: ${note}.` };
 }

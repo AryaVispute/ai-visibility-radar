@@ -9,7 +9,7 @@ import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { callModel, nextClassifier } from "../../analysis/llm-classify";
-import { parseJsonObject } from "../../analysis/schema";
+import { parseModelJson } from "../../analysis/schema";
 import { dataSourceName } from "../../config";
 import { getServerClient } from "../../supabase/server";
 import { loadPitchModels } from "../mention-gaps/run";
@@ -75,18 +75,18 @@ export async function draftReply(thread: Thread, facts: AeroFact[], classifiers:
       note = res.message.slice(0, 120);
       continue;
     }
-    try {
-      const parsed = replySchema.parse(parseJsonObject(res.text));
-      const reply = { ...parsed, reply: withDisclosure(parsed.reply) };
-      const reason = verifyReply(reply, input);
-      if (!reason) {
-        const text = reply.reply.trim();
-        return { ...base, reply: text, factIds: mentionsAero(text) ? reply.fact_ids : [], mentionsAeroLeads: mentionsAero(text), model: c.model.displayName, status: "ok" };
-      }
-      note = reason;
-    } catch {
-      note = "reply wasn't valid JSON in the required shape";
+    const parsed = parseModelJson(res.text, replySchema);
+    if (!parsed.ok) {
+      note = parsed.reason;
+      continue;
     }
+    const reply = { ...parsed.value, reply: withDisclosure(parsed.value.reply) };
+    const reason = verifyReply(reply, input);
+    if (!reason) {
+      const text = reply.reply.trim();
+      return { ...base, reply: text, factIds: mentionsAero(text) ? reply.fact_ids : [], mentionsAeroLeads: mentionsAero(text), model: c.model.displayName, status: "ok" };
+    }
+    note = reason;
   }
   return { ...base, status: "rejected", note: `Draft rejected twice: ${note}.` };
 }

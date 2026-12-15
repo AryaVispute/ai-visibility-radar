@@ -26,6 +26,20 @@ export function parseJsonObject(reply: string): unknown {
   return JSON.parse(cleaned.slice(start, end + 1));
 }
 
+/** Parses a model reply against a schema; returns the value or a plain reason (bad JSON vs wrong shape). */
+export function parseModelJson<T>(reply: string, schema: z.ZodType<T>): { ok: true; value: T } | { ok: false; reason: string } {
+  let json: unknown;
+  try {
+    json = parseJsonObject(reply);
+  } catch {
+    return { ok: false, reason: "reply wasn't a valid JSON object" };
+  }
+  const r = schema.safeParse(json);
+  if (r.success) return { ok: true, value: r.data };
+  const issue = r.error.issues[0];
+  return { ok: false, reason: `reply had the wrong shape (${issue.path.join(".") || "root"}: ${issue.message})` };
+}
+
 export function parseClassification(reply: string): LlmClassification {
   return llmClassificationSchema.parse(parseJsonObject(reply));
 }

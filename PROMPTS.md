@@ -1287,3 +1287,23 @@ The re-draft ran on 5 replies. #9 was rejected again (the model's reply wasn't v
 > npm run actions:community -- --upload
 
 The upload stored Community run 20fe82fd in Supabase: 82 threads and 82 draft records (15 ready replies; the rest are threads below the top 20, plus 4 skipped and 1 rejected). The live and local community pages now read from Supabase instead of the snapshot. Visitors still see no drafts, and the public CSV has no draft column.
+
+## 28
+
+> Good morning. Let's finish everything by 10 AM. In order:
+> 1. Run npm run actions:community -- --redraft (free limits have reset),
+>    then npm run actions:community -- --upload. Tell me how many of the
+>    20 replies are ready now.
+> 2. Continue Prompt 4 from where you stopped (Actions home, Growth Plan
+>    page, menu link, README, final full check), then commit and push.
+> 3. If anything needs me (a migration or upload), tell me immediately and
+>    keep working on the rest while you wait.
+> Keep progress messages short. At the end, give me in short simple English:
+> all live links on https://radar.aryaaa.in, the key numbers, and anything
+> left for me.
+
+**Re-draft:** after the reset, #9, #15, #16 and #19 passed, so **19 of 20 replies are ready**. #17 (Quora) was rejected each time. The old message ("wasn't valid JSON in the required shape") hid the real reason, so a small shared helper `parseModelJson` (`lib/analysis/schema.ts`) now says whether the reply was bad JSON or had the wrong shape (and which field). The community and mention-gap drafters use it, and the retry prompt passes the exact reason to the model. With that, #17's real reason showed: the draft used the number 10, which isn't in any fact or in the thread. The check is right, so #17 stays rejected. Writing that one reply by hand is fine.
+
+**Upload:** Community run 20fe82fd stored again in Supabase (82 threads, 82 draft records).
+
+**Prompt 4** was already finished and pushed (commit 91aa345). Lint, 71 tests, findings:check and the production build pass again; all 8 main live routes return 200.
